@@ -56,11 +56,9 @@ Bab-bab mengutip berkas berikut pada commit `37743b7`:
 - `docs/guide/effects.md`: kartu effects. [Verified at the pin: docs/guide/effects.md at 37743b7]
 - `docs/guide/examples.blood`: contoh guide. [Verified at the pin: docs/guide/examples.blood at 37743b7]
 - `docs/guide/language.md`: kartu language. [Verified at the pin: docs/guide/language.md at 37743b7]
-- `docs/guide/overview.md`: kartu overview. [Verified at the pin: docs/guide/overview.md at 37743b7]
 - `docs/guide/ownership.md`: kartu ownership. [Verified at the pin: docs/guide/ownership.md at 37743b7]
-- `docs/guide/std.md`: kartu signature std. [Verified at the pin: docs/guide/std.md at 37743b7]
 - `docs/guide/style.md`: kartu style. [Verified at the pin: docs/guide/style.md at 37743b7]
-- `docs/guide/topics.tsv`: registri topik guide. [Verified at the pin: docs/guide/topics.tsv at 37743b7]
+- `docs/guide/topics.tsv`: header-nya menyebut `overview`, `std`, dan `list` sebagai topik reserved yang disajikan langsung oleh `blood guide`. [Verified at the pin: docs/guide/topics.tsv at 37743b7]
 - `docs/guide/traps.md`: kartu traps. [Verified at the pin: docs/guide/traps.md at 37743b7]
 - `skills/blood/examples/bytes.blood`: contoh bytes upstream. [Verified at the pin: skills/blood/examples/bytes.blood at 37743b7]
 - `skills/blood/examples/defer.blood`: contoh defer upstream. [Verified at the pin: skills/blood/examples/defer.blood at 37743b7]
@@ -92,7 +90,7 @@ Outputnya adalah:
 
 ## Lisensi
 
-Teks buku ini memakai CC BY-SA 4.0. Sample dan tools memakai MIT. Berkas `LICENSE` dan `LICENSE-CODE` di repositori ini menyimpan teks lisensi lengkap, dan lampiran ini tidak menyalinnya. `docs/DECISIONS.md` ADR-003 mencatat pilihan ini. Alasannya adalah `nim-id` dan `nimony-id` memakai pilihan yang sama.
+Teks buku ini memakai CC BY-SA 4.0. Sample dan tools memakai MIT. Berkas `LICENSE` dan `LICENSE-CODE` di repositori ini menyimpan teks lisensi lengkap, dan lampiran ini tidak menyalinnya. Berkas repositori `docs/DECISIONS.md` (ADR-003) mencatat pilihan ini. Alasannya adalah `nim-id` dan `nimony-id` memakai pilihan yang sama.
 
 ## Samples
 

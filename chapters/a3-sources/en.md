@@ -56,11 +56,9 @@ The chapters cite these files at commit `37743b7`:
 - `docs/guide/effects.md`: the effects card. [Verified at the pin: docs/guide/effects.md at 37743b7]
 - `docs/guide/examples.blood`: the guide examples. [Verified at the pin: docs/guide/examples.blood at 37743b7]
 - `docs/guide/language.md`: the language card. [Verified at the pin: docs/guide/language.md at 37743b7]
-- `docs/guide/overview.md`: the overview card. [Verified at the pin: docs/guide/overview.md at 37743b7]
 - `docs/guide/ownership.md`: the ownership card. [Verified at the pin: docs/guide/ownership.md at 37743b7]
-- `docs/guide/std.md`: the std signature card. [Verified at the pin: docs/guide/std.md at 37743b7]
 - `docs/guide/style.md`: the style card. [Verified at the pin: docs/guide/style.md at 37743b7]
-- `docs/guide/topics.tsv`: the guide topic registry. [Verified at the pin: docs/guide/topics.tsv at 37743b7]
+- `docs/guide/topics.tsv`: its header names `overview`, `std`, and `list` as reserved topics that `blood guide` serves directly. [Verified at the pin: docs/guide/topics.tsv at 37743b7]
 - `docs/guide/traps.md`: the traps card. [Verified at the pin: docs/guide/traps.md at 37743b7]
 - `skills/blood/examples/bytes.blood`: the upstream bytes example. [Verified at the pin: skills/blood/examples/bytes.blood at 37743b7]
 - `skills/blood/examples/defer.blood`: the upstream defer example. [Verified at the pin: skills/blood/examples/defer.blood at 37743b7]
@@ -92,7 +90,7 @@ The output is:
 
 ## Licences
 
-The text of this book uses CC BY-SA 4.0. The samples and tools use MIT. The `LICENSE` and `LICENSE-CODE` files in this repository hold the full licence texts, and this appendix does not copy them. `docs/DECISIONS.md` ADR-003 records this choice. Its reason is that `nim-id` and `nimony-id` use the same choice.
+The text of this book uses CC BY-SA 4.0. The samples and tools use MIT. The `LICENSE` and `LICENSE-CODE` files in this repository hold the full licence texts, and this appendix does not copy them. The repository file `docs/DECISIONS.md` (ADR-003) records this choice. Its reason is that `nim-id` and `nimony-id` use the same choice.
 
 ## Samples
 
