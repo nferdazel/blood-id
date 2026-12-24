@@ -63,3 +63,13 @@ Tanggal: 2026-12-24.
 - **Keputusan:** reviewer untuk freeze bab adalah subagen kori/deepseek (`kori/deepseek/deepseek-v4-1-flash`), bukan reviewer manusia. Setiap bab dan lampiran, en dan id, mencatat `tech_review` dengan nama reviewer dan tanggal freeze di frontmatter. Klausa reviewer manusia di ADR-008 fase 3 tidak berlaku lagi.
 - **Alasan:** pemilik memutuskan ini di sesi pada 2026-12-24.
 - **Konsekuensi:** penulis bab dan reviewer sama-sama DeepSeek V4.1 Flash, jadi review ini tidak independen. Tidak ada reviewer manusia yang memeriksa bab sebelum freeze. Temuan reviewer disimpan di `docs/tasks/review/` dan dibaca Claude serta pemilik sebelum freeze.
+
+## ADR-011: Deploy statis blood.qouver.com di qouver1
+
+- **Keputusan:** situs buku di-deploy sebagai situs statis ke `qouver1`, mengikuti `nim-id` dan `nimony-id`. Pemicunya webhook `https://api.qouver.com/hooks/blood-id` (event `push`). Script `ops/scripts/deploy-static.sh` menunggu check `Gate` untuk SHA itu sebelum build. Setelah build, health check ke `https://blood.qouver.com/` menentukan symlink `web`. Kalau gagal, symlink dikembalikan.
+- **Target:** hanya `qouver1`, tempat webhook dan deploy `nim-id` dan `nimony-id` berjalan. `qouver2` adalah standby dan tidak ikut.
+- **Setup server:** `ops/scripts/setup-vps.sh` dijalankan sekali sebagai root di `qouver1`, atas permintaan pemilik pada 2026-12-24. AGENTS.md melarang `sudo`. Pemilik belum mengubah aturan itu, jadi pengecualian ini hanya berlaku untuk perintah tersebut.
+- **Secret:** secret webhook hanya ada di `webhook.json` di server (mode 600) dan di konfigurasi hook GitHub. Tidak ada di repo.
+- **Perubahan terkait:** `tools/build-pdf.sh` melewati penghitungan halaman kalau `pdfinfo` tidak ada. Server tidak punya poppler. PDF tetap dibuat dan disalin.
+- **Konsekuensi:** setiap push ke `main` memicu deploy. Semua commit di `main` ikut terdeploy setelah `Gate` lulus. Judul halaman Indonesia masih `Blood: A Pinned Guide` sampai ADR-004 memutuskan judul edisi Indonesia. Setelah itu, string health check di `deploy-static.sh` harus ikut diganti.
+- **Rollback:** backup `webhook.json` dan `Caddyfile` ada di server dengan tanggal. Deploy yang gagal health check mengembalikan symlink ke rilis sebelumnya.
