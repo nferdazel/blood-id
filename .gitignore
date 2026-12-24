@@ -1,0 +1,7 @@
+# Quarto render output and cache.
+_book/
+public/
+.quarto/
+.build/
+
+.DS_Store

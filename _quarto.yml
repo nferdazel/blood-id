@@ -1,0 +1,28 @@
+lang: en
+
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Blood: A Pinned Guide"
+  subtitle: "Learning the language against one fixed release"
+  author: "Fredianto"
+  date: "2026-12-24"
+  language: en
+  chapters:
+    - index.qmd
+    - chapters/01-what-blood-is/en.md
+    - chapters/02-pinned-toolchain/en.md
+  search: true
+  page-footer:
+    left: "CC BY-SA 4.0 · code samples MIT"
+
+format:
+  html:
+    lang: en
+    toc: true
+    toc-depth: 2
+    toc-title: "On this page"
+    code-copy: true
+    code-overflow: wrap

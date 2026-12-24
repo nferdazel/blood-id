@@ -1,0 +1,105 @@
+# class: A
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  # A class A file must never cancel the run a tag waits on.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+
+  # Golden CI/CD contract: the same script a laptop runs, in front of every
+  # expensive job. The script is a byte-identical copy of the server repo's
+  # ops/scripts/contract-check.sh.
+  preflight:
+    name: "Preflight: contract, scripts, secret scan"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: "Preflight: ./task gate"
+        run: ./task gate --no-hook
+
+  security:
+    name: "Security (gitleaks)"
+    needs: [preflight]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: "Check out"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The scanner walks history, so a shallow clone would only see the tip.
+          fetch-depth: 0
+
+      - name: "Supply chain: scan for committed secrets"
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # UNTESTED: this job has not run in CI. It installs Blood v0.0.21 from the
+  # pinned commit 37743b7, verifies the samples, and renders the book.
+  verify:
+    name: "Verify: samples and build (untested)"
+    needs: [preflight]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: "Check out"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: "Cache pinned Blood toolchain"
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.blood
+          key: blood-0.0.21-${{ runner.os }}-${{ runner.arch }}
+
+      - name: "Install pinned Blood 0.0.21 (untested)"
+        env:
+          BLOOD_PIN: 37743b769c9addf5c6ed0357caede6d6e8979992
+          BLOOD_TOOLCHAIN_VERSION: 0.0.21
+        run: |
+          curl -fsSL -o /tmp/blood-install.sh \
+            "https://raw.githubusercontent.com/anomalyco/blood/$BLOOD_PIN/tools/install/install.sh"
+          sh /tmp/blood-install.sh --version "$BLOOD_TOOLCHAIN_VERSION"
+
+      - name: "Cache Quarto runtime"
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cache/quarto
+            ~/.quarto
+          key: quarto-1.10.19-${{ runner.os }}-${{ runner.arch }}
+
+      - name: "Install Quarto 1.10.19"
+        uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2
+        with:
+          version: '1.10.19'
+
+      - name: "Verify samples"
+        run: ./task verify
+
+      - name: "Build book"
+        run: ./task build
+
+      - name: "Upload site"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: public
+          retention-days: 7

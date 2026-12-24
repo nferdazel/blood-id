@@ -1,0 +1,5 @@
+# Blood {.unnumbered}
+
+Blood adalah bahasa pemrograman sistem. Buku ini mengajarkan Blood terhadap satu rilis tetap, `v0.0.21`, pada commit `37743b769c9addf5c6ed0357caede6d6e8979992`.
+
+Setiap contoh kode dikompilasi dan dijalankan oleh `tools/verify-samples.sh` pada pin itu. Contoh yang hanya jalan di versi kompiler lain tidak dihitung.

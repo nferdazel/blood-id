@@ -1,0 +1,56 @@
+---
+chapter: 01
+title: What Blood Is
+job: Explain what Blood is, what the pin means, and what this book does not cover.
+blood_version: 0.0.21
+blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+toolchain: $BLOOD_HOME
+status: drafting
+tech_review:
+editorial_pass:
+samples: []
+glossary_added: []
+---
+
+# Apa Itu Blood
+
+## Untuk apa bab ini
+
+Bab ini menjelaskan apa itu Blood, apa arti pin, dan apa yang tidak dibahas buku ini. Bab-bab berikutnya bergantung pada fakta di sini.
+
+## Apa itu Blood
+
+Blood adalah bahasa pemrograman sistem. README pada commit `37743b7` menyatakan bahwa Blood dikompilasi ke kode native dan WebAssembly (`README.md:17`). Buku ini belum menguji target WebAssembly. Bab 2 menguji jalur native.
+
+README juga menyatakan bahwa Blood "masih pra-alfa dan akan banyak berubah, tanpa kompatibilitas mundur sebelum 1.0" (`README.md:14`). Rilis setelah `v0.0.21` dapat mengubah fakta apa pun di buku ini. Karena itu buku ini dikunci ke satu rilis.
+
+Buku ini memberi tanda pada setiap klaim dengan salah satu dari dua cara. Klaim **terverifikasi pada pin** berarti kami menjalankannya dengan `v0.0.21`, atau sumber pin menunjukkannya. Klaim **dinyatakan proyek** berarti README atau situs web menyatakannya, dan buku ini belum mengujinya.
+
+## Pin
+
+Buku ini memakai satu rilis: `v0.0.21`, dari commit `37743b769c9addf5c6ed0357caede6d6e8979992`. Catatan rilis di GitHub menyebut commit itu sebagai target rilis. Fakta ini terverifikasi pada pin.
+
+Setiap fakta di buku ini berlaku pada pin tersebut. Jika sebuah klaim belum diperiksa pada pin, buku ini menyatakannya.
+
+## Pertanyaan terbuka
+
+Binary yang terpasang melaporkan `blood 0.0.21 (#6a1e4800, store vintage #84dcf744)`. Kami belum bisa mencocokkan hash `6a1e4800` dengan commit di `anomalyco/blood`. GitHub tidak mengembalikan commit untuk awalan itu. Sampai hal ini jelas, buku ini tidak menganggap hash tersebut bagian dari pin. Nomor versi `0.0.21` adalah nilai yang dipakai buku ini.
+
+## Yang tidak dibahas buku ini
+
+Buku ini tidak membahas rilis setelah `v0.0.21`. Buku ini tidak menjelaskan internal kompiler.
+
+README juga mencantumkan pemeriksaan inkremental, keamanan memori tanpa pengumpul sampah, dan konkurensi terstruktur (`README.md` pada commit `37743b7`). Buku ini belum menguji klaim-klaim itu. Klaim tersebut tetap terbuka sampai sebuah sample membuktikannya pada pin.
+
+## Samples
+
+Bab ini tidak punya sample.
+
+## Cek
+
+1. Jalankan `~/.blood/bin/blood --version`. Outputnya diawali dengan `blood 0.0.21`.
+2. Jalankan `~/.blood/bin/blood --help`. Daftar perintah memuat `new`, `check`, `build`, `run`, dan `test`.
+
+## Chapter checklist
+
+draft 2026-12-24

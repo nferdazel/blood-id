@@ -1,0 +1,96 @@
+#!/usr/bin/env sh
+#
+# blood-id: single entry point for the book.
+#
+#   ./task build    render both editions into public/
+#   ./task verify   compile and run every sample at the pinned toolchain
+#   ./task check    verify then build (the gate before a commit)
+#   ./task version  print the book version from VERSION
+#   ./task gate     contract + shell syntax + secret scan + tool checks (<= 90 s)
+#   ./task gate-full gate + verify the samples + render the book
+#   ./task help
+#
+# Plain POSIX shell. The editorial frontmatter in chapters/NN-slug/{en,id}.md is
+# not valid Quarto YAML, so tools/build-site.sh stages copies with the
+# frontmatter stripped into .build/<lang> and renders one Quarto project per
+# language there. Sources are not modified.
+set -eu
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+cd "$ROOT"
+
+usage() {
+  cat <<'TXT'
+usage: ./task <command>
+
+  build    render both editions into public/
+  verify   compile and run every sample at the pinned toolchain
+  check    verify then build
+  version  print the book version (from VERSION)
+  gate     golden contract + shell syntax + secret scan + tool checks (<= 90 s)
+  gate-full gate + verify the samples + render the book (needs Quarto)
+  help     show this message
+
+environment:
+  QUARTO      path to the quarto binary (default: quarto on PATH,
+              then $HOME/.local/opt/bin/quarto); must be 1.10.19
+  BLOOD_HOME  pinned Blood toolchain install (default: $HOME/.blood)
+TXT
+}
+
+quarto_bin() {
+  if [ -n "${QUARTO:-}" ]; then
+    printf '%s\n' "$QUARTO"
+  elif command -v quarto >/dev/null 2>&1; then
+    command -v quarto
+  elif [ -x "$HOME/.local/opt/bin/quarto" ]; then
+    printf '%s\n' "$HOME/.local/opt/bin/quarto"
+  else
+    echo "requires 'quarto' on PATH, or set QUARTO=/path/to/quarto" >&2
+    exit 1
+  fi
+}
+
+verify() {
+  bash tools/verify-samples.sh
+}
+
+build() {
+  QUARTO="$(quarto_bin)" bash tools/build-site.sh
+}
+
+case "${1:-help}" in
+  build)
+    build
+    ;;
+  verify)
+    verify
+    ;;
+  check)
+    verify
+    build
+    ;;
+  version)
+    tr -d '[:space:]' < "$ROOT/VERSION"
+    echo
+    ;;
+  # Standard CI/CD v2.0: one gate implementation, shared byte-identically with
+  # every other repo. See task.d/gate.sh.
+  gate)
+    shift
+    sh "$ROOT/task.d/gate.sh" gate "$@"
+    ;;
+  gate-full)
+    shift
+    sh "$ROOT/task.d/gate.sh" gate-full "$@"
+    ;;
+  help|-h|--help)
+    usage
+    ;;
+  *)
+    echo "unknown command: $1" >&2
+    echo >&2
+    usage >&2
+    exit 2
+    ;;
+esac

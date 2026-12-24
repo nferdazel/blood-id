@@ -1,0 +1,6 @@
+// Syntax source: skills/blood/examples/hello.blood at commit 37743b7.
+namespace hello
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("hello from Blood 0.0.21\n")?
+}
