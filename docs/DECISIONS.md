@@ -83,3 +83,12 @@ Tanggal: 2026-12-24.
 - **`refs/original`:** dihapus pada 2026-12-24 atas konfirmasi pemilik. Ref itu berisi 13 commit bertanda tangan yang sebelumnya hanya dicapai dari sana. Commit yang sama masih ditunjuk checkpoint Orca `refs/orca/checkpoints/...`, jadi objeknya belum hilang sampai checkpoint itu dihapus atau `git gc` dijalankan.
 - **Jumlah bab:** 20 bab dan 4 lampiran, final. Sesuai ADR-009.
 - **Bab 01:** tetap `planned`, tidak di-freeze. Aturan OUTLINE mensyaratkan sample sebelum freeze, dan bab 01 belum punya sample.
+
+## ADR-013: Desain situs blood.qouver.com mengikuti sibling
+
+- **Keputusan:** `blood.qouver.com` memakai desain yang sama dengan `nimony.qouver.com` dan `nim.qouver.com`. Berkas `assets/ku.css` disalin tanpa perubahan dari `nimony-id`, dengan SHA-256 `231e92a061ec3b9e459848f9ebcf27d8e5fa2305a501b3b3517e5d7bb4597b5a`. Tiap halaman memuat skip link, sidebar dock, footer dengan tautan PDF dan bahasa, CSS berversi (`?v=`), dan halaman 404 yang disalin dari sibling dengan judul Blood.
+- **Alasan:** situs sebelumnya memakai tema Bootstrap bawaan Quarto, sehingga tidak seragam dengan dua situs buku lain di Qouver.
+- **Konsekuensi:** `tools/build-site.sh` gagal jika ada halaman tanpa `assets/ku.css?v=` atau tanpa skip link. Jika `ku.css` diperbarui, salin ulang dari `nimony-id`, perbarui hash di ADR ini, dan jalankan ulang build.
+- **Terbuka:** tipografi PDF (`assets/typst/typst-show.typ` dari sibling) belum disalin. Ini keputusan pemilik. PDF tetap memakai `tools/build-pdf.sh` dan `tools/cover-device.typ`.
+- **Verifikasi:** `./task gate` keluar 0 dengan `gate ok`. `./task verify` keluar 0 dengan `SUMMARY 23/23 passed, 0 failed`. `bash tools/build-site.sh` keluar 0 dengan `skip-link: 50 pages`.
+- **Status:** diusulkan (menunggu persetujuan pemilik).
