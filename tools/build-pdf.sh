@@ -66,7 +66,13 @@ mkdir -p "$root/public/en"
 cp "$id_pdf" "$root/public/book-id.pdf"
 cp "$en_pdf" "$root/public/en/book-en.pdf"
 
-for pdf in "$root/public/book-id.pdf" "$root/public/en/book-en.pdf"; do
-  pages="$(pdfinfo "$pdf" | awk -F': *' '/^Pages:/ { print $2 }')"
-  printf '%s: %s pages\n' "$pdf" "$pages"
-done
+# The page count is informational. Skip it when poppler is not installed,
+# so a host without pdfinfo (the VPS) still builds the PDFs.
+if command -v pdfinfo >/dev/null 2>&1; then
+  for pdf in "$root/public/book-id.pdf" "$root/public/en/book-en.pdf"; do
+    pages="$(pdfinfo "$pdf" | awk -F': *' '/^Pages:/ { print $2 }')"
+    printf '%s: %s pages\n' "$pdf" "$pages"
+  done
+else
+  echo "pdfinfo not found: page count skipped"
+fi
