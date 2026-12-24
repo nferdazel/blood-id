@@ -5,7 +5,7 @@ job: Recognize the common refusal codes and runtime traps, and name what Blood d
 blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
-status: drafting
+status: frozen
 tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/20-traps-current-gaps/gaps.blood"]

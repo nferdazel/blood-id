@@ -5,7 +5,7 @@ job: Define functions with tail returns, write `T.f` methods, pass inline closur
 blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
-status: drafting
+status: frozen
 tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/09-functions-methods-closures/functions.blood"]

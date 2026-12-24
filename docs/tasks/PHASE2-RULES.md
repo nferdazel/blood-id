@@ -24,6 +24,7 @@ Use the same keys, in the same order, as `chapters/02-pinned-toolchain/en.md`:
 - `title` is the English title in both files.
 - `job` is one English sentence. It is the same in both files.
 - `status` is `drafting` only if the chapter sample passes `./task verify` in this batch. Otherwise `planned`.
+- `status` is `frozen` when `tech_review` is set and the chapter sample passes `./task verify`. ADR-012 defines this value.
 - `tech_review` and `editorial_pass` stay empty.
 - `samples` lists the sample path, or `[]` when the chapter has no sample.
 - `glossary_added` lists the terms the chapter introduces, or `[]`.

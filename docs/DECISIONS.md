@@ -56,7 +56,7 @@ Tanggal: 2026-12-24.
 
 - **Keputusan:** fase 2 memakai 20 bab penuh (bab 1 dan 2 sudah ada, bab 3 sampai 20 baru) dan 4 lampiran. Angka 24 dari ADR-005 tidak dipakai.
 - **Alasan:** guide di binary punya 13 kartu topik. `OUTLINE.md` memetakan delapan kartu ke bab, melipat `style` dan `naming` ke bab dan glosarium, dan menunda empat kartu (`concurrency`, `ui`, `ffi`, `perf`). Setiap bab punya sumber di commit 37743b7.
-- **Status:** diterima sementara sesuai ADR-008. Menunggu persetujuan pemilik untuk angka 20.
+- **Status:** diterima. Angka 20 final, diputuskan Opus atas delegasi pemilik (lihat ADR-012).
 
 ## ADR-010: Reviewer freeze adalah subagen kori/deepseek
 
@@ -73,3 +73,13 @@ Tanggal: 2026-12-24.
 - **Perubahan terkait:** `tools/build-pdf.sh` melewati penghitungan halaman kalau `pdfinfo` tidak ada. Server tidak punya poppler. PDF tetap dibuat dan disalin.
 - **Konsekuensi:** setiap push ke `main` memicu deploy. Semua commit di `main` ikut terdeploy setelah `Gate` lulus. Judul halaman Indonesia masih `Blood: A Pinned Guide` sampai ADR-004 memutuskan judul edisi Indonesia. Setelah itu, string health check di `deploy-static.sh` harus ikut diganti.
 - **Rollback:** backup `webhook.json` dan `Caddyfile` ada di server dengan tanggal. Deploy yang gagal health check mengembalikan symlink ke rilis sebelumnya.
+
+## ADR-012: Status frozen dan keputusan atas item terbuka
+
+- **Dasar:** pemilik mendelegasikan keputusan item terbuka ke Opus pada 2026-12-24. Opus memutuskan dan menilai risiko setiap item. Pemilik bisa membalik keputusan kapan saja.
+- **Status `frozen`:** bab dan lampiran dengan `tech_review` terisi dan sample yang lulus `./task verify` berstatus `frozen`. Berlaku untuk bab 2 sampai 20 dan lampiran A1 sampai A4, en dan id. Bab 1 tetap `planned` karena belum punya sample.
+- **Judul edisi Indonesia:** tetap judul Inggris "Blood: A Pinned Guide", sampai pemilik memutuskan lain. Kalau diganti, ubah `tools/stage-book.sh`, string health check di `ops/scripts/deploy-static.sh`, dan ADR ini.
+- **Commit lama tanpa tanda tangan:** 13 commit di `main` tidak ter-sign. Tanda tangan itu hilang saat filter-branch menghapus trailer. Versi bertanda tangan masih ada di `refs/original`. Menulis ulang `main` untuk men-sign ulang butuh force-push, dan branch protection melarangnya, jadi keputusannya: dibiarkan.
+- **`refs/original`:** tidak dihapus sekarang. Menghapusnya tidak bisa dibatalkan, dan butuh konfirmasi pemilik.
+- **Jumlah bab:** 20 bab dan 4 lampiran, final. Sesuai ADR-009.
+- **Bab 01:** tetap `planned`, tidak di-freeze. Aturan OUTLINE mensyaratkan sample sebelum freeze, dan bab 01 belum punya sample.
