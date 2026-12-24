@@ -44,7 +44,13 @@ PASS samples/15-collections/collections.blood exit=0
 PASS samples/16-bytes-utf8/bytes.blood exit=0
 PASS samples/17-files-stdin-exit/files.blood exit=0
 PASS samples/20-traps-current-gaps/gaps.blood exit=0
-SUMMARY 17/17 passed, 0 failed
+PASS samples/18-packages-project-commands/hello_pkg check exit=0
+PASS samples/18-packages-project-commands/hello_pkg test exit=0
+PASS samples/18-packages-project-commands/hello_pkg run exit=0
+PASS samples/19-tests-test-layers/memfs_pkg check exit=0
+PASS samples/19-tests-test-layers/memfs_pkg test exit=0
+PASS samples/19-tests-test-layers/memfs_pkg run exit=0
+SUMMARY 23/23 passed, 0 failed
 ```
 [Verified at the pin: run in this batch, ./task verify]
 
@@ -69,19 +75,17 @@ SUMMARY 17/17 passed, 0 failed
 | 15 | Collections: Vec, Map, and Set | `samples/15-collections/collections.blood` | drafting |
 | 16 | Bytes and UTF-8 | `samples/16-bytes-utf8/bytes.blood` | drafting |
 | 17 | Files, Standard Input, and Exit Codes | `samples/17-files-stdin-exit/files.blood` | drafting |
-| 18 | Packages and the Project Commands | none yet | planned |
-| 19 | Tests and Test Layers | none yet | planned |
+| 18 | Packages and the Project Commands | `samples/18-packages-project-commands/hello_pkg` | drafting |
+| 19 | Tests and Test Layers | `samples/19-tests-test-layers/memfs_pkg` | drafting |
 | 20 | Traps and Current Gaps | `samples/20-traps-current-gaps/gaps.blood` | drafting |
 
-The verifier runs only `blood run` on files at depth 2 and does not run package or `test` commands. An owner-approved change to the verifier is needed first.
+The verifier runs single files at depth 2 and package directories at depth 3. Each package runs `check`, `test`, and `run`.
 
 ## What the verifier does not prove
 
 - `./task verify` checks exit code 0 only. It does not check printed text.
 - `./task verify` does not run a sample for a refusal, a trap, or a non-zero exit.
-- `./task verify` does not run `test` blocks.
-- `./task verify` does not run package commands.
-- Chapters 18 and 19 have no sample.
+- Package samples check only exit code 0 for each of the three steps.
 
 ## Checks
 

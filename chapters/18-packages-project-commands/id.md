@@ -5,10 +5,10 @@ job: Create a package with `blood new`, read `package.blood`, and run `blood che
 blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
-status: planned
+status: drafting
 tech_review:
 editorial_pass:
-samples: []
+samples: ["samples/18-packages-project-commands/hello_pkg"]
 glossary_added: []
 ---
 
@@ -16,7 +16,7 @@ glossary_added: []
 
 ## Untuk apa bab ini
 
-Bab ini membahas paket Blood dan perintah proyek yang bekerja pada paket. Bab 17 menjalankan satu berkas. Bab ini tidak punya sample, karena verifier buku ini hanya menjalankan berkas tunggal. Setiap klaim tentang perintah proyek ada di bagian "Tidak dijalankan oleh buku ini".
+Bab ini membahas paket Blood dan perintah proyek yang bekerja pada paket. Bab 17 menjalankan satu berkas. Sample bab ini adalah paket dengan `package.blood` dan `src/hello_pkg.blood`.
 
 ## Paket dan workspace
 
@@ -30,19 +30,65 @@ Manifest adalah berkas `package.blood`. Bentuk `Package` punya field seperti `na
 
 Hanya `name` yang wajib. Nama memuat sampai 128 huruf ASCII, angka, `_`, `-`, dan `.`, seperti `app` atau `ui.app`. Setiap bagian di antara titik dimulai dengan huruf atau `_`. [Verified at the pin: guide packages, "Manifest (`package.blood`)"]
 
+`package.blood` pada sample menetapkan `name: "hello_pkg"` dan `entry: "hello_pkg.main"`. [Verified at the pin: sample samples/18-packages-project-commands/hello_pkg]
+
+Field `entry` di `package.blood` menamai item tempat `blood run` memulai, misalnya `app.main`. [Verified at the pin: guide packages, "Manifest (`package.blood`)"]
+
+Pada run sample, `entry: "hello_pkg.main"` memulai `pub fn main()`. [Verified at the pin: sample samples/18-packages-project-commands/hello_pkg]
+
 ## Perintah proyek
 
-Perintah proyek adalah `blood new`, `blood check`, `blood build`, dan `blood run`. Bab ini tidak menjalankan satu pun perintah itu, dan perilakunya ada di bagian "Tidak dijalankan oleh buku ini".
+Pada paket sample, `blood check` keluar dengan kode 0. [Verified at the pin: sample samples/18-packages-project-commands/hello_pkg]
+
+Pada paket sample, `blood test` keluar dengan kode 0 dan menjalankan satu blok test. [Verified at the pin: sample samples/18-packages-project-commands/hello_pkg]
+
+Pada paket sample, `blood run` memulai entry lalu keluar dengan kode 0. [Verified at the pin: sample samples/18-packages-project-commands/hello_pkg]
+
+Sample hanya menjalankan `blood check`, `blood test`, dan `blood run`. `blood new` dan `blood build` ada di bagian "Tidak dijalankan oleh buku ini".
 
 ## Samples
 
-Bab ini belum punya sample.
+Sample ada di paket `samples/18-packages-project-commands/hello_pkg`:
+
+```blood
+// package.blood
+Package {
+    name: "hello_pkg"
+    entry: "hello_pkg.main"
+}
+```
+
+```blood
+// src/hello_pkg.blood
+// Syntax source: docs/guide/packages.md, docs/guide/testing.md, and skills/blood/examples/hello.blood at commit 37743b7.
+namespace hello_pkg
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("hello from hello_pkg\n")?
+}
+
+test "adds" { assert 1u64 + 1u64 == 2u64 }
+```
+
+Dari akar paket, `$BLOOD check`, `$BLOOD test`, dan `$BLOOD run` masing-masing keluar dengan kode 0. [Verified at the pin: sample samples/18-packages-project-commands/hello_pkg]
+
+- `$BLOOD run`, stdout:
+
+  ```text
+  hello from hello_pkg
+  ```
+
+- `./task verify` mencetak:
+
+  ```text
+  PASS samples/18-packages-project-commands/hello_pkg check exit=0
+  PASS samples/18-packages-project-commands/hello_pkg test exit=0
+  PASS samples/18-packages-project-commands/hello_pkg run exit=0
+  ```
 
 ## Tidak dijalankan oleh buku ini
 
 Mulai proyek dengan `blood new [PATH]`. Flag-nya adalah `--lib` dan `--workspace`. [Verified at the pin: guide packages, "Workspace and tests"]
-
-Field `entry` di `package.blood` menamai item tempat `blood run` memulai, misalnya `app.main`. [Verified at the pin: guide packages, "Manifest (`package.blood`)"]
 
 Sebuah proyek menjalankan `blood check`, lalu `blood test`, lalu `blood build app.main -o ./demo`. `blood build` membutuhkan Clang 16 atau lebih baru. [Verified at the pin: guide packages, "Workspace and tests"]
 
@@ -64,7 +110,7 @@ Berkas test memakai nama sibling seperti `foo_tests.blood`, `*_spec.blood`, atau
 
 ## Cek
 
-1. Dari akar repositori, jalankan `./task verify`. Harapan: `SUMMARY 17/17 passed, 0 failed`, kode keluar 0.
+1. Dari akar repositori, jalankan `./task verify`. Harapan: `SUMMARY 23/23 passed, 0 failed`, kode keluar 0.
 2. Jalankan `./task check`. Harapan: kode keluar 0, dan kedua edisi dirender.
 
 ## Chapter checklist

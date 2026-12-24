@@ -5,10 +5,10 @@ job: Write `test` blocks with `assert`, replace host services with test layers s
 blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
-status: planned
+status: drafting
 tech_review:
 editorial_pass:
-samples: []
+samples: ["samples/19-tests-test-layers/memfs_pkg"]
 glossary_added: []
 ---
 
@@ -16,23 +16,66 @@ glossary_added: []
 
 ## Untuk apa bab ini
 
-Bab ini membahas blok test, assertion, lapisan test, dan perintah `blood test`. Bab 14 menyediakan `provide`, dan bab 18 menyediakan paket. Bab ini tidak punya sample, karena verifier hanya menjalankan berkas tunggal. Setiap klaim tentang blok test, lapisan test, dan `blood test` ada di bagian "Tidak dijalankan oleh buku ini".
+Bab ini membahas blok test, assertion, lapisan test, dan perintah `blood test`. Bab 14 menyediakan `provide`, dan bab 18 menyediakan paket. Sample bab ini adalah paket dengan satu blok test.
 
 ## Blok test dan `assert`
 
-Blok `test` memeriksa perilaku dengan `assert`. Aturannya ada di bagian "Tidak dijalankan oleh buku ini".
+Blok `test` memeriksa perilaku dengan `assert`. Sample punya blok test inline yang memeriksa nilai hasil baca dari memory file system. [Verified at the pin: sample samples/19-tests-test-layers/memfs_pkg]
 
 ## Lapisan test
 
-Lapisan test mengganti host service, seperti `std.sys.MemFs`. Lapisannya ada di bagian "Tidak dijalankan oleh buku ini".
+Lapisan test mengganti host service, seperti `std.sys.MemFs`. `provide { std.sys.MemFs }` menyimpan `std.sys.Fs` di memori. [Verified at the pin: guide testing, "Test layers"]
+
+Di blok test sample, `provide { std.sys.MemFs }` menulis `/note.txt`, membacanya kembali dengan `read_text`, lalu memeriksa nilainya dengan `assert`. [Verified at the pin: sample samples/19-tests-test-layers/memfs_pkg]
 
 ## Jalankan test dengan `blood test`
 
-`blood test` menjalankan test. Flag-nya ada di bagian "Tidak dijalankan oleh buku ini".
+`blood test` menjalankan test. Pada paket sample, `blood test` keluar dengan kode 0 dan menjalankan satu test. [Verified at the pin: sample samples/19-tests-test-layers/memfs_pkg]
 
 ## Samples
 
-Bab ini belum punya sample.
+Sample ada di paket `samples/19-tests-test-layers/memfs_pkg`:
+
+```blood
+// package.blood
+Package {
+    name: "memfs_pkg"
+    entry: "memfs_pkg.main"
+}
+```
+
+```blood
+// src/memfs_pkg.blood
+// Syntax source: docs/guide/testing.md, docs/guide/std.md, and skills/blood/examples/memfs.blood at commit 37743b7.
+namespace memfs_pkg
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("hello from memfs_pkg\n")?
+}
+
+test "memfs round trip" {
+    provide { std.sys.MemFs } {
+        std.sys.Fs.write("/note.txt", b"hi")?
+        assert std.sys.Fs.read_text("/note.txt")? == "hi"
+    }
+}
+```
+
+Dari akar paket, `$BLOOD check`, `$BLOOD test`, dan `$BLOOD run` masing-masing keluar dengan kode 0. [Verified at the pin: sample samples/19-tests-test-layers/memfs_pkg]
+
+- `$BLOOD run`, stdout:
+
+  ```text
+  hello from memfs_pkg
+  ```
+
+- `./task verify` mencetak:
+
+  ```text
+  PASS samples/19-tests-test-layers/memfs_pkg check exit=0
+  PASS samples/19-tests-test-layers/memfs_pkg test exit=0
+  PASS samples/19-tests-test-layers/memfs_pkg run exit=0
+  ```
 
 ## Tidak dijalankan oleh buku ini
 
@@ -42,7 +85,7 @@ Bab ini belum punya sample.
 
 Helper-nya adalah `std.test.assert_eq(label, got, want)` dan `fail_msg(label)`. `dbg(expr)` mengembalikan nilai lalu mencetak ke stderr. Di Wasm fungsi ini tidak melakukan apa pun, dan di `--release` ia dibuang dengan `dbg_in_release`. [Verified at the pin: guide testing, "Tests and assertions"]
 
-`provide { std.sys.MemFs }` menyimpan `std.sys.Fs` di memori. `std.r#test.MemFs.new()` yang dimiliki punya `write`, `read_text`, `list`, dan `remove_tree`. [Verified at the pin: guide testing, "Test layers"]
+`std.r#test.MemFs.new()` yang dimiliki punya `write`, `read_text`, `list`, dan `remove_tree`. [Verified at the pin: guide testing, "Test layers"]
 
 `std.r#test.TempDir` adalah lapisan disk linear. Method `new()`, `with_prefix(p)`, dan `new_in(base, p)` membutuhkan `Fs`, dan dua yang pertama juga membutuhkan `Env`. Ketiganya gagal dengan `IoError`. Lapisan ini juga punya `t.path()`, `t.join(rel)`, `close(move t)`, dan `keep(move t) -> str`. [Verified at the pin: guide testing, "Test layers"]
 
@@ -70,7 +113,7 @@ Di luar pohon `package.blood` atau `workspace.blood`, `check`, `test`, dan `buil
 
 ## Cek
 
-1. Dari akar repositori, jalankan `./task verify`. Harapan: `SUMMARY 17/17 passed, 0 failed`, kode keluar 0.
+1. Dari akar repositori, jalankan `./task verify`. Harapan: `SUMMARY 23/23 passed, 0 failed`, kode keluar 0.
 2. Jalankan `./task check`. Harapan: kode keluar 0, dan kedua edisi dirender.
 
 ## Chapter checklist

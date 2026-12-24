@@ -1,0 +1,8 @@
+// Syntax source: docs/guide/packages.md, docs/guide/testing.md, and skills/blood/examples/hello.blood at commit 37743b7.
+namespace hello_pkg
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("hello from hello_pkg\n")?
+}
+
+test "adds" { assert 1u64 + 1u64 == 2u64 }

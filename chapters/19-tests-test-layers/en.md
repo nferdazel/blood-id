@@ -5,10 +5,10 @@ job: Write `test` blocks with `assert`, replace host services with test layers s
 blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
-status: planned
+status: drafting
 tech_review:
 editorial_pass:
-samples: []
+samples: ["samples/19-tests-test-layers/memfs_pkg"]
 glossary_added: []
 ---
 
@@ -16,23 +16,66 @@ glossary_added: []
 
 ## What this chapter is for
 
-This chapter covers test blocks, assertions, test layers, and the `blood test` command. Chapter 14 supplies `provide`, and chapter 18 supplies packages. This chapter has no sample, because the verifier runs single files only. Every claim about test blocks, test layers, and `blood test` is under "Not run by this book".
+This chapter covers test blocks, assertions, test layers, and the `blood test` command. Chapter 14 supplies `provide`, and chapter 18 supplies packages. The chapter sample is a package with one test block.
 
 ## Test blocks and `assert`
 
-A `test` block checks behavior with `assert`. The rules are under "Not run by this book".
+A `test` block checks behavior with `assert`. The sample has an inline test block that asserts a value read from the memory file system. [Verified at the pin: sample samples/19-tests-test-layers/memfs_pkg]
 
 ## Test layers
 
-A test layer replaces a host service, such as `std.sys.MemFs`. The layers are under "Not run by this book".
+A test layer replaces a host service, such as `std.sys.MemFs`. `provide { std.sys.MemFs }` keeps `std.sys.Fs` in memory. [Verified at the pin: guide testing, "Test layers"]
+
+In the sample test block, `provide { std.sys.MemFs }` writes `/note.txt`, reads it back with `read_text`, and checks the value with `assert`. [Verified at the pin: sample samples/19-tests-test-layers/memfs_pkg]
 
 ## Run tests with `blood test`
 
-`blood test` runs the tests. Its flags are under "Not run by this book".
+`blood test` runs the tests. On the sample package, `blood test` exits 0 and runs one test. [Verified at the pin: sample samples/19-tests-test-layers/memfs_pkg]
 
 ## Samples
 
-This chapter has no sample yet.
+The sample is the package `samples/19-tests-test-layers/memfs_pkg`:
+
+```blood
+// package.blood
+Package {
+    name: "memfs_pkg"
+    entry: "memfs_pkg.main"
+}
+```
+
+```blood
+// src/memfs_pkg.blood
+// Syntax source: docs/guide/testing.md, docs/guide/std.md, and skills/blood/examples/memfs.blood at commit 37743b7.
+namespace memfs_pkg
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("hello from memfs_pkg\n")?
+}
+
+test "memfs round trip" {
+    provide { std.sys.MemFs } {
+        std.sys.Fs.write("/note.txt", b"hi")?
+        assert std.sys.Fs.read_text("/note.txt")? == "hi"
+    }
+}
+```
+
+From the package root, `$BLOOD check`, `$BLOOD test`, and `$BLOOD run` each exit 0. [Verified at the pin: sample samples/19-tests-test-layers/memfs_pkg]
+
+- `$BLOOD run`, stdout:
+
+  ```text
+  hello from memfs_pkg
+  ```
+
+- `./task verify` prints:
+
+  ```text
+  PASS samples/19-tests-test-layers/memfs_pkg check exit=0
+  PASS samples/19-tests-test-layers/memfs_pkg test exit=0
+  PASS samples/19-tests-test-layers/memfs_pkg run exit=0
+  ```
 
 ## Not run by this book
 
@@ -42,7 +85,7 @@ An `assert <bool>` uses `RecordAsserts` in tests. A helper that uses it needs `n
 
 The helpers are `std.test.assert_eq(label, got, want)` and `fail_msg(label)`. `dbg(expr)` returns the value and prints to stderr. It does nothing on Wasm and is stripped in `--release` with `dbg_in_release`. [Verified at the pin: guide testing, "Tests and assertions"]
 
-`provide { std.sys.MemFs }` keeps `std.sys.Fs` in memory. An owned `std.r#test.MemFs.new()` has `write`, `read_text`, `list`, and `remove_tree`. [Verified at the pin: guide testing, "Test layers"]
+An owned `std.r#test.MemFs.new()` has `write`, `read_text`, `list`, and `remove_tree`. [Verified at the pin: guide testing, "Test layers"]
 
 `std.r#test.TempDir` is a linear disk layer. The methods `new()`, `with_prefix(p)`, and `new_in(base, p)` need `Fs`, and the first two also need `Env`. They fail `IoError`. The layer also has `t.path()`, `t.join(rel)`, `close(move t)`, and `keep(move t) -> str`. [Verified at the pin: guide testing, "Test layers"]
 
@@ -70,7 +113,7 @@ Outside a `package.blood` or `workspace.blood` tree, `check`, `test`, and `build
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `SUMMARY 17/17 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `SUMMARY 23/23 passed, 0 failed`, exit code 0.
 2. Run `./task check`. Expected: exit code 0, and both editions render.
 
 ## Chapter checklist

@@ -44,7 +44,13 @@ PASS samples/15-collections/collections.blood exit=0
 PASS samples/16-bytes-utf8/bytes.blood exit=0
 PASS samples/17-files-stdin-exit/files.blood exit=0
 PASS samples/20-traps-current-gaps/gaps.blood exit=0
-SUMMARY 17/17 passed, 0 failed
+PASS samples/18-packages-project-commands/hello_pkg check exit=0
+PASS samples/18-packages-project-commands/hello_pkg test exit=0
+PASS samples/18-packages-project-commands/hello_pkg run exit=0
+PASS samples/19-tests-test-layers/memfs_pkg check exit=0
+PASS samples/19-tests-test-layers/memfs_pkg test exit=0
+PASS samples/19-tests-test-layers/memfs_pkg run exit=0
+SUMMARY 23/23 passed, 0 failed
 ```
 [Verified at the pin: run in this batch, ./task verify]
 
@@ -69,19 +75,17 @@ SUMMARY 17/17 passed, 0 failed
 | 15 | Koleksi: Vec, Map, dan Set | `samples/15-collections/collections.blood` | drafting |
 | 16 | Byte dan UTF-8 | `samples/16-bytes-utf8/bytes.blood` | drafting |
 | 17 | Berkas, Input Standar, dan Kode Keluar | `samples/17-files-stdin-exit/files.blood` | drafting |
-| 18 | Paket dan Perintah Proyek | none yet | planned |
-| 19 | Test dan Lapisan Test | none yet | planned |
+| 18 | Paket dan Perintah Proyek | `samples/18-packages-project-commands/hello_pkg` | drafting |
+| 19 | Test dan Lapisan Test | `samples/19-tests-test-layers/memfs_pkg` | drafting |
 | 20 | Jebakan dan Celah Saat Ini | `samples/20-traps-current-gaps/gaps.blood` | drafting |
 
-Verifier hanya menjalankan `blood run` pada berkas di kedalaman 2 dan tidak menjalankan perintah package atau `test`. Perubahan verifier yang disetujui pemilik diperlukan lebih dulu.
+Verifier menjalankan berkas tunggal di kedalaman 2 dan direktori paket di kedalaman 3. Setiap paket menjalankan `check`, `test`, dan `run`.
 
 ## Yang tidak dibuktikan verifier
 
 - `./task verify` hanya memeriksa kode keluar 0. Perintah ini tidak memeriksa teks yang dicetak.
 - `./task verify` tidak menjalankan sample untuk refusal, trap, atau kode keluar bukan nol.
-- `./task verify` tidak menjalankan blok `test`.
-- `./task verify` tidak menjalankan perintah package.
-- Bab 18 dan 19 tidak punya sample.
+- Sample paket hanya memeriksa kode keluar 0 untuk setiap dari tiga langkah.
 
 ## Cek
 

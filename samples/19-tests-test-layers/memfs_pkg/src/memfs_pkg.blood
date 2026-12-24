@@ -1,0 +1,13 @@
+// Syntax source: docs/guide/testing.md, docs/guide/std.md, and skills/blood/examples/memfs.blood at commit 37743b7.
+namespace memfs_pkg
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("hello from memfs_pkg\n")?
+}
+
+test "memfs round trip" {
+    provide { std.sys.MemFs } {
+        std.sys.Fs.write("/note.txt", b"hi")?
+        assert std.sys.Fs.read_text("/note.txt")? == "hi"
+    }
+}

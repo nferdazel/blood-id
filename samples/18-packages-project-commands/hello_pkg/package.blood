@@ -1,0 +1,4 @@
+Package {
+    name: "hello_pkg"
+    entry: "hello_pkg.main"
+}

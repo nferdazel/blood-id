@@ -1,0 +1,4 @@
+Package {
+    name: "memfs_pkg"
+    entry: "memfs_pkg.main"
+}
