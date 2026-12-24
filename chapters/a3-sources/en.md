@@ -96,7 +96,7 @@ The output is:
 
 ## Licences
 
-The text of this book uses CC BY-SA 4.0. The samples and tools use MIT. The `LICENSE` and `LICENSE-CODE` files in this repository hold the full licence texts, and this appendix does not copy them. The repository file `docs/DECISIONS.md` (ADR-003) records this choice. Its reason is that `nim-id` and `nimony-id` use the same choice.
+The text of this book uses CC BY-SA 4.0. The samples and tools use MIT. The `LICENSE` and `LICENSE-CODE` files in this repository hold the full licence texts, and this appendix does not copy them. The repository file `docs/DECISIONS.md` (ADR-003) records this choice.
 
 ## Samples
 
