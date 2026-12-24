@@ -55,7 +55,7 @@ Tanggal: 2026-12-24.
 ## ADR-009: Cakupan fase 2
 
 - **Keputusan:** fase 2 memakai 20 bab penuh (bab 1 dan 2 sudah ada, bab 3 sampai 20 baru) dan 4 lampiran. Angka 24 dari ADR-005 tidak dipakai.
-- **Alasan:** guide di binary punya 13 kartu topik. `OUTLINE.md` memetakan delapan kartu ke bab, melipat `style` dan `naming` ke bab dan glosarium, dan menunda empat kartu (`concurrency`, `ui`, `ffi`, `perf`). Setiap bab punya sumber di commit 37743b7.
+- **Alasan:** guide di binary punya 13 kartu topik. `OUTLINE.md` memetakan delapan kartu ke bab, melipat `style` dan `naming` ke bab dan glosarium, dan menunda tiga kartu (`concurrency`, `ui`, `ffi`) serta alat profiling di kartu `perf`. Bab 4 memakai bagian `Budgets and overflow` dari kartu `perf`, yang sudah diverifikasi di pin. Setiap bab punya sumber di commit 37743b7.
 - **Status:** diterima. Angka 20 final, diputuskan Opus atas delegasi pemilik (lihat ADR-012).
 
 ## ADR-010: Reviewer freeze adalah subagen kori/deepseek
