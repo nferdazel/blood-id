@@ -1,0 +1,23 @@
+// Syntax source: skills/blood/examples/hello.blood at commit 37743b7.
+namespace strings_demo
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let name = "ada"
+    let plain = "$name"
+    let long = "len ${name.len()}"
+    let money = "$$5"
+    let raw = r#"a\nb"#
+    let text = "blood"
+    text.push("!")
+    let length = text.len()
+    let starts = text.starts_with("blood")
+    let replaced = text.replace("blood", "red")
+    std.sys.Stdio.write_out("plain=$plain\n")?
+    std.sys.Stdio.write_out("long=$long\n")?
+    std.sys.Stdio.write_out("money=$money\n")?
+    std.sys.Stdio.write_out("raw=$raw\n")?
+    std.sys.Stdio.write_out("text=$text\n")?
+    std.sys.Stdio.write_out("length=$length\n")?
+    std.sys.Stdio.write_out("starts=$starts\n")?
+    std.sys.Stdio.write_out("replaced=$replaced\n")?
+}

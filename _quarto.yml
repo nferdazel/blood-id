@@ -14,6 +14,9 @@ book:
     - index.qmd
     - chapters/01-what-blood-is/en.md
     - chapters/02-pinned-toolchain/en.md
+    - chapters/03-files-namespaces-names/en.md
+    - chapters/04-numbers-checked-arithmetic/en.md
+    - chapters/05-strings-interpolation/en.md
   search: true
   page-footer:
     left: "CC BY-SA 4.0 · code samples MIT"

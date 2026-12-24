@@ -1,0 +1,14 @@
+// Syntax source: skills/blood/examples/hello.blood at commit 37743b7.
+namespace school.roll
+
+pub fn label(name: str) -> str {
+    "student: $name"
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let name = "ada"
+    let count: u64 = 1
+    count = count + 1
+    let line = school.roll.label(name)
+    std.sys.Stdio.write_out("$line count=$count\n")?
+}
