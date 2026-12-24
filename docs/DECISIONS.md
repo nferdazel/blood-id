@@ -83,3 +83,12 @@ Tanggal: 2026-12-24.
 - **`refs/original`:** dihapus pada 2026-12-24 atas konfirmasi pemilik. Ref itu berisi 13 commit bertanda tangan yang sebelumnya hanya dicapai dari sana. Commit yang sama masih ditunjuk checkpoint Orca `refs/orca/checkpoints/...`, jadi objeknya belum hilang sampai checkpoint itu dihapus atau `git gc` dijalankan.
 - **Jumlah bab:** 20 bab dan 4 lampiran, final. Sesuai ADR-009.
 - **Bab 01:** tetap `planned`, tidak di-freeze. Aturan OUTLINE mensyaratkan sample sebelum freeze, dan bab 01 belum punya sample.
+
+## ADR-013: Desain situs blood.qouver.com mengikuti sibling
+
+- **Keputusan:** `blood.qouver.com` memakai desain yang sama dengan `nimony.qouver.com` dan `nim.qouver.com`. Berkas `assets/ku.css` disalin tanpa perubahan dari `nimony-id`, dengan SHA-256 `231e92a061ec3b9e459848f9ebcf27d8e5fa2305a501b3b3517e5d7bb4597b5a`. Tiap halaman memuat skip link, sidebar dock, footer dengan tautan PDF dan bahasa, CSS berversi (`?v=`), dan halaman 404 yang disalin dari sibling dengan judul Blood.
+- **Alasan:** situs sebelumnya memakai tema Bootstrap bawaan Quarto, sehingga tidak seragam dengan dua situs buku lain di Qouver.
+- **Konsekuensi:** `tools/build-site.sh` gagal jika ada halaman tanpa `assets/ku.css?v=` atau tanpa skip link. Jika `ku.css` diperbarui, salin ulang dari `nimony-id`, perbarui hash di ADR ini, dan jalankan ulang build.
+- **PDF:** PDF memakai `assets/typst/typst-show.typ` dari sibling dengan metadata Blood. Ukuran trim 178 x 233 mm. Sampul menampilkan pin Blood (`37743b7`) dan versi dari `VERSION`. `tools/cover-device.typ` dihapus. Nama PDF mengikuti sibling: `Blood-A-Pinned-Guide.pdf` di akar dan di `en/`. Paket `orange-book` 0.7.1 berasal dari instalasi Quarto yang dipin. Tidak ada dependency baru. Nama lama `book-id.pdf` dan `book-en.pdf` sudah tidak ada. Situs live tidak punya tautan PDF ke nama lama itu.
+- **Verifikasi:** `./task gate` keluar 0 dengan `gate ok`. `./task verify` keluar 0 dengan `SUMMARY 23/23 passed, 0 failed`. `tools/build-site.sh` keluar 0. `tools/build-pdf.sh` keluar 0 dengan 112 halaman (Indonesia) dan 109 halaman (English), ukuran 504.567 x 660.472 pt (178 x 233 mm).
+- **Status:** diterima pemilik (2026-12-24).
