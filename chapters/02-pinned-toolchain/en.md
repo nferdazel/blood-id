@@ -20,7 +20,7 @@ This chapter installs the pinned Blood toolchain and runs one sample. It also sh
 
 ## Install the pinned toolchain
 
-Run these commands. The installer comes from commit `37743b7`, not from the `HEAD` branch, which can change.
+Run these commands. The installer comes from commit `37743b7`, not from the `HEAD` branch, which can change. [Verified at the pin: tools/install/install.sh at 37743b7]
 
 ```sh
 curl -fsSL -o /tmp/blood-install.sh https://raw.githubusercontent.com/anomalyco/blood/37743b769c9addf5c6ed0357caede6d6e8979992/tools/install/install.sh
@@ -28,9 +28,9 @@ sh /tmp/blood-install.sh --version 0.0.21
 ~/.blood/bin/blood --version
 ```
 
-The installer writes the toolchain under `~/.blood`. It does not edit your shell profile. It prints a `PATH` line, and you add that line yourself if you want to type `blood` without the full path.
+The installer writes the toolchain under `~/.blood`. It does not edit your shell profile. It prints a `PATH` line, and you add that line yourself if you want to type `blood` without the full path. [Verified at the pin: tools/install/install.sh at 37743b7]
 
-The last command prints the version line. The first part is `blood 0.0.21`. The hash in parentheses is an open question, explained in chapter 1.
+The last command prints the version line. The first part is `blood 0.0.21`. The hash in parentheses is an open question, explained in chapter 1. [Verified at the pin: run in this batch, $BLOOD --version]
 
 ```text
 blood 0.0.21 (#6a1e4800, store vintage #84dcf744)
@@ -42,7 +42,7 @@ Set `BLOOD_HOME` when the toolchain is not in `~/.blood`. `./task verify` reads 
 
 ## The commands this book uses
 
-`blood --help` lists the verbs. This book uses five of them:
+`blood --help` lists the verbs. This book uses five of them: [Verified at the pin: run in this batch, $BLOOD --help]
 
 | Action | Command |
 | --- | --- |
@@ -52,9 +52,9 @@ Set `BLOOD_HOME` when the toolchain is not in `~/.blood`. `./task verify` reads 
 | Run an entry or a script | `blood run [ENTRY \| FILE.blood]` |
 | Run the tests | `blood test [TARGET...]` |
 
-The package command is `blood new`. The help output has no `create` command.
+The package command is `blood new`. The help output has no `create` command. [Verified at the pin: run in this batch, $BLOOD --help]
 
-`blood guide language` says that each `.blood` file belongs to one package. This book uses the `.blood` extension for every sample.
+`blood guide language` says that each `.blood` file belongs to one package. This book uses the `.blood` extension for every sample. [Verified at the pin: guide language, "Blood Language"]
 
 ## The sample
 
@@ -69,7 +69,7 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
 }
 ```
 
-The upstream example at commit `37743b7` also defines a `greet` function and a `test` block. This sample leaves both out. It keeps the syntax of `main` and prints one fixed line.
+The upstream example at commit `37743b7` also defines a `greet` function and a `test` block. This sample leaves both out. It keeps the syntax of `main` and prints one fixed line. [Verified at the pin: skills/blood/examples/hello.blood at 37743b7]
 
 Run it:
 

@@ -20,7 +20,7 @@ Bab ini memasang toolchain Blood yang disematkan dan menjalankan satu sample. Ba
 
 ## Pasang toolchain yang disematkan
 
-Jalankan perintah ini. Installer diambil dari commit `37743b7`, bukan dari cabang `HEAD` yang bisa berubah.
+Jalankan perintah ini. Installer diambil dari commit `37743b7`, bukan dari cabang `HEAD` yang bisa berubah. [Verified at the pin: tools/install/install.sh at 37743b7]
 
 ```sh
 curl -fsSL -o /tmp/blood-install.sh https://raw.githubusercontent.com/anomalyco/blood/37743b769c9addf5c6ed0357caede6d6e8979992/tools/install/install.sh
@@ -28,9 +28,9 @@ sh /tmp/blood-install.sh --version 0.0.21
 ~/.blood/bin/blood --version
 ```
 
-Installer menaruh toolchain di `~/.blood`. Installer tidak mengubah profil shell Anda. Installer mencetak baris `PATH`, dan Anda yang menambahkannya bila ingin mengetik `blood` tanpa path lengkap.
+Installer menaruh toolchain di `~/.blood`. Installer tidak mengubah profil shell Anda. Installer mencetak baris `PATH`, dan Anda yang menambahkannya bila ingin mengetik `blood` tanpa path lengkap. [Verified at the pin: tools/install/install.sh at 37743b7]
 
-Perintah terakhir mencetak baris versi. Bagian awalnya adalah `blood 0.0.21`. Hash di dalam kurung adalah pertanyaan terbuka, yang dijelaskan di bab 1.
+Perintah terakhir mencetak baris versi. Bagian awalnya adalah `blood 0.0.21`. Hash di dalam kurung adalah pertanyaan terbuka, yang dijelaskan di bab 1. [Verified at the pin: run in this batch, $BLOOD --version]
 
 ```text
 blood 0.0.21 (#6a1e4800, store vintage #84dcf744)
@@ -42,7 +42,7 @@ Atur `BLOOD_HOME` bila toolchain tidak ada di `~/.blood`. `./task verify` membac
 
 ## Perintah yang dipakai buku ini
 
-`blood --help` mencantumkan perintah utamanya. Buku ini memakai lima di antaranya:
+`blood --help` mencantumkan perintah utamanya. Buku ini memakai lima di antaranya: [Verified at the pin: run in this batch, $BLOOD --help]
 
 | Aksi | Perintah |
 | --- | --- |
@@ -52,9 +52,9 @@ Atur `BLOOD_HOME` bila toolchain tidak ada di `~/.blood`. `./task verify` membac
 | Menjalankan entry atau skrip | `blood run [ENTRY \| FILE.blood]` |
 | Menjalankan test | `blood test [TARGET...]` |
 
-Perintah untuk membuat paket adalah `blood new`. Output `blood --help` tidak punya perintah `create`.
+Perintah untuk membuat paket adalah `blood new`. Output `blood --help` tidak punya perintah `create`. [Verified at the pin: run in this batch, $BLOOD --help]
 
-`blood guide language` menyatakan bahwa setiap berkas `.blood` termasuk satu paket. Buku ini memakai ekstensi `.blood` untuk setiap sample.
+`blood guide language` menyatakan bahwa setiap berkas `.blood` termasuk satu paket. Buku ini memakai ekstensi `.blood` untuk setiap sample. [Verified at the pin: guide language, "Blood Language"]
 
 ## Sample
 
@@ -69,7 +69,7 @@ pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
 }
 ```
 
-Contoh upstream pada commit `37743b7` juga mendefinisikan fungsi `greet` dan blok `test`. Sample ini tidak memuat keduanya. Sample ini mempertahankan syntax `main` dan mencetak satu baris tetap.
+Contoh upstream pada commit `37743b7` juga mendefinisikan fungsi `greet` dan blok `test`. Sample ini tidak memuat keduanya. Sample ini mempertahankan syntax `main` dan mencetak satu baris tetap. [Verified at the pin: skills/blood/examples/hello.blood at 37743b7]
 
 Jalankan:
 

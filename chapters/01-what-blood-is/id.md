@@ -20,27 +20,27 @@ Bab ini menjelaskan apa itu Blood, apa arti pin, dan apa yang tidak dibahas buku
 
 ## Apa itu Blood
 
-Blood adalah bahasa pemrograman sistem. README pada commit `37743b7` menyatakan bahwa Blood dikompilasi ke kode native dan WebAssembly (`README.md:17`). Buku ini belum menguji target WebAssembly. Bab 2 menguji jalur native.
+Blood adalah bahasa pemrograman sistem. README pada commit `37743b7` menyatakan bahwa Blood dikompilasi ke kode native dan WebAssembly (`README.md:17`). Buku ini belum menguji target WebAssembly. Bab 2 menguji jalur native. [Stated by the project: README.md at 37743b7]
 
-README juga menyatakan bahwa Blood "masih pra-alfa dan akan banyak berubah, tanpa kompatibilitas mundur sebelum 1.0" (`README.md:14`). Rilis setelah `v0.0.21` dapat mengubah fakta apa pun di buku ini. Karena itu buku ini dikunci ke satu rilis.
+README juga menyatakan bahwa Blood "masih pra-alfa dan akan banyak berubah, tanpa kompatibilitas mundur sebelum 1.0" (`README.md:14`). Rilis setelah `v0.0.21` dapat mengubah fakta apa pun di buku ini. Karena itu buku ini dikunci ke satu rilis. [Stated by the project: README.md at 37743b7]
 
 Buku ini memberi tanda pada setiap klaim dengan salah satu dari dua cara. Klaim **terverifikasi pada pin** berarti kami menjalankannya dengan `v0.0.21`, atau sumber pin menunjukkannya. Klaim **dinyatakan proyek** berarti README atau situs web menyatakannya, dan buku ini belum mengujinya.
 
 ## Pin
 
-Buku ini memakai satu rilis: `v0.0.21`, dari commit `37743b769c9addf5c6ed0357caede6d6e8979992`. Catatan rilis di GitHub menyebut commit itu sebagai target rilis. Fakta ini terverifikasi pada pin.
+Buku ini memakai satu rilis: `v0.0.21`, dari commit `37743b769c9addf5c6ed0357caede6d6e8979992`. Catatan rilis di GitHub menyebut commit itu sebagai target rilis. Fakta ini terverifikasi pada pin. [Verified at the pin: release record v0.0.21]
 
 Setiap fakta di buku ini berlaku pada pin tersebut. Jika sebuah klaim belum diperiksa pada pin, buku ini menyatakannya.
 
 ## Pertanyaan terbuka
 
-Binary yang terpasang melaporkan `blood 0.0.21 (#6a1e4800, store vintage #84dcf744)`. Kami belum bisa mencocokkan hash `6a1e4800` dengan commit di `anomalyco/blood`. GitHub tidak mengembalikan commit untuk awalan itu. Sampai hal ini jelas, buku ini tidak menganggap hash tersebut bagian dari pin. Nomor versi `0.0.21` adalah nilai yang dipakai buku ini.
+Binary yang terpasang melaporkan `blood 0.0.21 (#6a1e4800, store vintage #84dcf744)`. Kami belum bisa mencocokkan hash `6a1e4800` dengan commit di `anomalyco/blood`. GitHub tidak mengembalikan commit untuk awalan itu. Sampai hal ini jelas, buku ini tidak menganggap hash tersebut bagian dari pin. Nomor versi `0.0.21` adalah nilai yang dipakai buku ini. [Open: hash not matched to a commit at the pin]
 
 ## Yang tidak dibahas buku ini
 
-Buku ini tidak membahas rilis setelah `v0.0.21`. Buku ini tidak menjelaskan internal kompiler.
+Buku ini tidak membahas rilis setelah `v0.0.21`. Buku ini tidak menjelaskan internal kompiler. Buku ini juga tidak membahas UI native dan terminal, FFI dan WebAssembly, konkurensi, tooling performa, dan `pkg/verify`.
 
-README juga mencantumkan pemeriksaan inkremental, keamanan memori tanpa pengumpul sampah, dan konkurensi terstruktur (`README.md` pada commit `37743b7`). Buku ini belum menguji klaim-klaim itu. Klaim tersebut tetap terbuka sampai sebuah sample membuktikannya pada pin.
+README juga mencantumkan pemeriksaan inkremental, keamanan memori tanpa pengumpul sampah, dan konkurensi terstruktur (`README.md` pada commit `37743b7`). Buku ini belum menguji klaim-klaim itu. Klaim tersebut tetap terbuka sampai sebuah sample membuktikannya pada pin. [Stated by the project: README.md at 37743b7]
 
 ## Samples
 
