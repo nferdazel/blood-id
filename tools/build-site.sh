@@ -38,10 +38,17 @@ stage_book() {
   [ -f "$preface" ] || die "preface missing: index.$lang.qmd"
   cp "$preface" "$stage/index.qmd"
 
+  # The Indonesian subtitle lives here only. _quarto.yml keeps the English subtitle.
+  case "$lang" in
+    id) subtitle='Belajar bahasanya pada satu rilis yang tetap' ;;
+    *)  subtitle='Learning the language against one fixed release' ;;
+  esac
+
   sed -e "s|/en\.md\$|/$lang.md|" \
       -e "s|^lang: en\$|lang: $lang|" \
       -e "s|^  language: en\$|  language: $lang|" \
       -e "s|^    lang: en\$|    lang: $lang|" \
+      -e "s|^  subtitle: .*\$|  subtitle: \"$subtitle\"|" \
       "$root/_quarto.yml" > "$stage/_quarto.yml"
 
   for src in "$root"/chapters/*/"$lang".md; do
