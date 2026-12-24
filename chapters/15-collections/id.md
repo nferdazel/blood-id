@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/15-collections/collections.blood"]
 glossary_added: ["Vec", "Map", "Set", "insertion order", "comprehension"]
@@ -44,7 +44,7 @@ Sample memanggil `v.get(0)?` dan `v.get_view(1)`. Outputnya `get=10 view=20`. [V
 
 ## Iterasi tanpa .iter()
 
-`Map.iter()` dan `Vec.iter()` tidak ada. Untuk map, gunakan `for_each`. Untuk urutan nilai, gunakan loop `for`, `Vec.map`, `Vec.filter`, atau `Vec.fold`. [Verified at the pin: guide traps, "Not here yet"]
+`Map.iter()` dan `Vec.iter()` tidak ada. Untuk map, gunakan `for_each`. Untuk urutan nilai, gunakan loop `for`, `Vec.map`, `Vec.filter`, atau `Vec.fold`. [Verified at the pin: guide traps, "Not here yet"; Verified at the pin: guide language, "Loops"]
 
 `for x in vec` meminjam vector. `for x in move xs` mengambil kepemilikan. [Verified at the pin: guide traps, "Clone and ownership traps"]
 
@@ -61,7 +61,7 @@ Sample memakai `let names = [e.name.clone() for e in entries if e.ok]` pada tiga
 Sample ada di `samples/15-collections/collections.blood`:
 
 ```blood
-// Syntax source: docs/guide/std.md, docs/guide/style.md, and skills/blood/examples/top3.blood at commit 37743b7.
+// Syntax source: docs/guide/style.md and skills/blood/examples/top3.blood at commit 37743b7, and blood guide std (served by the pinned binary).
 namespace collections_demo
 
 pub struct Entry { name: str, ok: bool }
@@ -134,7 +134,7 @@ Sample tidak memakai jaringan, berkas, atau input. [Verified at the pin: sample 
 
 ## Cek
 
-1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/15-collections/collections.blood` dan `SUMMARY 16/16 passed, 0 failed`, kode keluar 0.
+1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/15-collections/collections.blood` dan baris `SUMMARY` terakhir yang berakhir dengan `0 failed`. Kode keluar 0.
 2. Jalankan `$BLOOD run samples/15-collections/collections.blood`. Harapan stdout: `vec=10,20, get=10 view=20`, `map=b=2,a=1,c=3,`, `set=z,a,m,`, `comp=ann,cy,`, dan kode keluar 0.
 
 ## Chapter checklist

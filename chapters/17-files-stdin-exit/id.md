@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/17-files-stdin-exit/files.blood"]
 glossary_added: ["file system", "memory filesystem", "exit code", "standard input"]
@@ -63,7 +63,7 @@ Sample tidak membaca input standar. [Verified at the pin: sample files.blood]
 Sample ada di `samples/17-files-stdin-exit/files.blood`:
 
 ```blood
-// Syntax source: docs/guide/std.md, docs/guide/effects.md, and skills/blood/examples/memfs.blood at commit 37743b7.
+// Syntax source: docs/guide/effects.md and skills/blood/examples/memfs.blood at commit 37743b7, and blood guide std (served by the pinned binary).
 namespace files_demo
 
 pub fn main() -> u8 needs { std.sys.Stdio } {
@@ -108,17 +108,21 @@ Sample tidak memakai stdin, jaringan, atau berkas nyata. [Verified at the pin: s
   PASS samples/17-files-stdin-exit/files.blood exit=0
   ```
 
-Verifier punya tiga batas untuk bab ini. Kode keluar bukan nol dari `main` menggagalkan verifier. Pembacaan input standar bisa menggantung, karena verifier tidak mengalihkan input standar. Penulisan berkas nyata meninggalkan berkas. Sample memakai `provide { std.sys.MemFs }`, tidak membaca input standar, dan mengembalikan 0. [Verified at the pin: sample files.blood]
+Skrip verifier `tools/verify-samples.sh` punya dua batas untuk bab ini. Kode keluar bukan nol dari `main` membuat `tools/verify-samples.sh` melaporkan `FAIL`. Pembacaan input standar bisa menggantung, karena `tools/verify-samples.sh` tidak mengalihkan input standar.
+
+Sample memakai `provide { std.sys.MemFs }`, tidak membaca input standar, dan mengembalikan 0. [Verified at the pin: sample files.blood]
 
 ## Tidak dijalankan oleh buku ini
 
-Kode keluar bukan nol dari `main` hanya diajarkan dari kartu effects. Buku ini tidak menjalankan sample yang mengembalikan status keluar bukan nol, karena verifier menganggap kode keluar bukan nol sebagai `FAIL`. [Verified at the pin: guide effects, "Failures, `?`, `??`, try/catch"]
+Kode keluar bukan nol dari `main` hanya diajarkan dari kartu effects. [Verified at the pin: guide effects, "Failures, `?`, `??`, try/catch"]
+
+Buku ini tidak menjalankan sample yang mengembalikan status keluar bukan nol, karena `tools/verify-samples.sh` menganggap kode keluar bukan nol sebagai `FAIL`.
 
 `Env.arg(u64)` dan `std.os.env(str)` tidak ada di sample. Buku ini tidak menjalankan sample dengan keduanya. [Verified at the pin: guide std, "std.sys.Stdio/Env"]
 
 ## Cek
 
-1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/17-files-stdin-exit/files.blood` dan `SUMMARY 16/16 passed, 0 failed`, kode keluar 0.
+1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/17-files-stdin-exit/files.blood` dan baris `SUMMARY` terakhir yang berakhir dengan `0 failed`. Kode keluar 0.
 2. Jalankan `$BLOOD run samples/17-files-stdin-exit/files.blood`. Harapan stdout: `exists=true bytes=5 text=hello args=0 mode=none`, dan kode keluar 0.
 
 ## Chapter checklist

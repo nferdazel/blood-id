@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/16-bytes-utf8/bytes.blood"]
 glossary_added: ["bytes", "byte literal", "buffer", "UTF-8 validation", "framing"]
@@ -153,7 +153,7 @@ Kartu bytes menyebut `Fs.read_text` gagal dengan `Malformed` pada input non-UTF-
 
 ## Cek
 
-1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/16-bytes-utf8/bytes.blood` dan `SUMMARY 16/16 passed, 0 failed`, kode keluar 0.
+1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/16-bytes-utf8/bytes.blood` dan baris `SUMMARY` terakhir yang berakhir dengan `0 failed`. Kode keluar 0.
 2. Jalankan `$BLOOD run samples/16-bytes-utf8/bytes.blood`. Harapan stdout: `fixed=3 owned=3 joined=id:42abc head=id first=one checked=malformed tag=97 rest=2 frame=9`, dan kode keluar 0.
 
 ## Chapter checklist

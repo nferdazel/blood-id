@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/14-services-provide/services.blood"]
 glossary_added: ["service", "needs", "provide", "layer"]
@@ -43,7 +43,7 @@ Contoh guide upstream memastikan bahwa `std.sys.Clock.now()` bernilai 0 di bawah
 Sample ada di `samples/14-services-provide/services.blood`:
 
 ```blood
-// Syntax source: docs/guide/effects.md and docs/guide/overview.md at commit 37743b7.
+// Syntax source: docs/guide/effects.md at commit 37743b7, and blood guide overview (served by the pinned binary).
 namespace services_demo
 
 /// `stamp` declares the `std.sys.Clock` service in its signature.
@@ -86,11 +86,11 @@ Sample menjalankan `provide { std.sys.Clock.Fixed }` dari `main`. Pada run ini, 
 
 `service_wiring` adalah penolakan untuk kapabilitas `provide` yang tidak bisa dipegang fungsi, atau untuk provider yang tidak ada. `missing_provider` adalah penolakan untuk layer yang membutuhkan service yang tidak disediakan. [Verified at the pin: guide effects, "Diagnostic codes"]
 
-Kartu effects menyebut `main` sebagai root. Kartu itu menandai `provide { std.sys.Host }` sebagai roots-only. Contoh di pin memakai `provide { std.sys.Clock.Fixed }` hanya di dalam blok `test`. Tidak ada contoh di pin yang menyediakan `std.sys.Clock.Fixed` dari `main`. [Verified at the pin: guide effects, "Services and provide"; Verified at the pin: docs/guide/examples.blood at 37743b7; Verified at the pin: run in this batch, grep -rn "Clock.Fixed" over the upstream examples and guide at 37743b7; Verified at the pin: sample services.blood]
+Kartu effects menyebut `main` sebagai root. Kartu itu menandai `provide { std.sys.Host }` sebagai roots-only. Di `docs/guide/examples.blood` pada pin, `provide { std.sys.Clock.Fixed }` muncul di dalam `test "clock"`. [Verified at the pin: guide effects, "Services and provide"; Verified at the pin: docs/guide/examples.blood at 37743b7]
 
 ## Cek
 
-1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/14-services-provide/services.blood` dan `SUMMARY 13/13 passed, 0 failed`, kode keluar 0.
+1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/14-services-provide/services.blood` dan baris `SUMMARY` terakhir yang berakhir dengan `0 failed`. Kode keluar 0.
 2. Jalankan `$BLOOD run samples/14-services-provide/services.blood`. Harapan: `now=0` dan kode keluar 0.
 
 ## Chapter checklist

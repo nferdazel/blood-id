@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/11-views-slices/views.blood"]
 glossary_added: ["view", "slice", "lender", "owner"]
@@ -20,7 +20,7 @@ This chapter borrows part of a value with `s[a..b]` and `view T`, and turns a vi
 
 ## Views and slices
 
-A slice `s[a..b]` is a view into its lender. On a `str` it has type `view str`. [Verified at the pin: guide bytes, "Views and slices"; Verified at the pin: guide ownership, "Words"]
+A slice `s[a..b]` is a view into its lender. On a `str` it has type `view str`. [Verified at the pin: guide bytes, "Views and slices"; Verified at the pin: guide ownership, "Words"; Verified at the pin: guide std, "str/std.text"]
 
 The sample writes `let w: view str = s[0..2]`. [Verified at the pin: sample views.blood]
 
@@ -34,14 +34,14 @@ The sample prints `width=3` for `width(text[0..3])` and `qty=5` for `qty_of(l)`.
 
 `.to_owned()` turns a `view str` or `view T` into an owner. A slice uses `.to_vec()`. [Verified at the pin: guide ownership, "Words"]
 
-The sample function `owned_head` takes a `view str` value and returns an owned `str` with `.to_owned()`. The line `tail=bl` shows the result. [Verified at the pin: sample views.blood; Verified at the pin: guide ownership, "Clone ladder"]
+The sample function `owned_head` takes a `str`, creates a `view str` slice with `s[0..2]`, and returns an owned `str` with `.to_owned()`. The line `tail=bl` shows the result. [Verified at the pin: sample views.blood; Verified at the pin: guide ownership, "Clone ladder"]
 
 ## The sample
 
 The sample is `samples/11-views-slices/views.blood`:
 
 ```blood
-// Syntax source: docs/guide/ownership.md, docs/guide/bytes.md, and docs/guide/std.md at commit 37743b7.
+// Syntax source: docs/guide/ownership.md and docs/guide/bytes.md at commit 37743b7, and blood guide std (served by the pinned binary).
 namespace views_demo
 
 pub struct Line {
@@ -110,7 +110,7 @@ A slice `s[a..b]` on a `str` traps with `utf8_boundary` when a boundary is not a
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/11-views-slices/views.blood` and `SUMMARY 10/10 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/11-views-slices/views.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 2. Run `$BLOOD run samples/11-views-slices/views.blood`. Expected: the three lines under Samples and exit code 0.
 
 ## Chapter checklist

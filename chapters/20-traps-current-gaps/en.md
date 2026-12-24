@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/20-traps-current-gaps/gaps.blood"]
 glossary_added: ["trap", "refusal"]
@@ -20,7 +20,7 @@ This chapter lists the common refusals and runtime traps at the pin. It also nam
 
 ## Accepted replacements
 
-Blood has no `+` for strings. `str.push(t)` appends text. [Verified at the pin: guide traps, "Not here yet"; Verified at the pin: sample gaps.blood]
+Blood has no `+` for strings. `s.push(t)` appends text. [Verified at the pin: guide language, "Types & ownership"; Verified at the pin: sample gaps.blood]
 
 Blood has no `as`. Write a conversion method such as `n.to_u64()`. [Verified at the pin: guide traps, "Not here yet"; Verified at the pin: sample gaps.blood]
 
@@ -59,7 +59,7 @@ This chapter records these statements and makes no claim that Blood is safe.
 The sample is `samples/20-traps-current-gaps/gaps.blood`:
 
 ```blood
-// Syntax source: docs/guide/traps.md, docs/guide/std.md, and skills/blood/examples/top3.blood at commit 37743b7.
+// Syntax source: docs/guide/traps.md and skills/blood/examples/top3.blood at commit 37743b7, and blood guide std (served by the pinned binary).
 namespace gaps_demo
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
@@ -171,7 +171,7 @@ Blood has no guaranteed tail calls. Use `loop` with `continue(...)`. Hostile key
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/20-traps-current-gaps/gaps.blood` and `SUMMARY 17/17 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/20-traps-current-gaps/gaps.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 2. Run `$BLOOD run samples/20-traps-current-gaps/gaps.blood`. Expected: the four lines under Samples and exit code 0.
 
 ## Chapter checklist

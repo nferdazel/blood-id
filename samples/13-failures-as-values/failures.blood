@@ -1,4 +1,4 @@
-// Syntax source: docs/guide/effects.md namespace docs.guide.effects and docs/guide/std.md at commit 37743b7.
+// Syntax source: docs/guide/effects.md namespace docs.guide.effects at commit 37743b7, and blood guide std (served by the pinned binary).
 namespace failures_demo
 
 @derive(Copy, Show) struct TooBig { n: u64 }

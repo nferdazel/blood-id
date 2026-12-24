@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/03-files-namespaces-names/names.blood"]
 glossary_added: ["namespace", "dot path", "binding"]
@@ -30,7 +30,7 @@ Use two forward slashes to write a comment. The language card allows `//` and `/
 
 The guide language card says to omit `;` after a `namespace` line. The sample does not use a semicolon. [Verified at the pin: guide language, "Blood Language"]
 
-A scratch run in this batch shows that a package file with `namespace school.roll;` also passes `blood check`. [Verified at the pin: run in this batch, $BLOOD check (scratch package, "namespace school.roll;")]
+A scratch package with a file that contains `namespace school.roll;` passes `blood check`. [Verified at the pin: run in this batch, $BLOOD check]
 
 ## Casing rules
 
@@ -99,7 +99,7 @@ A block comment with `/* */` produces the refusal `syntax_error`. [Verified at t
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/03-files-namespaces-names/names.blood` and `SUMMARY 4/4 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/03-files-namespaces-names/names.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 2. Run `$BLOOD run samples/03-files-namespaces-names/names.blood`. Expected: `student: ada count=2` and exit code 0.
 
 ## Chapter checklist

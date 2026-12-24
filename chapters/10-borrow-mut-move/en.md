@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/10-borrow-mut-move/ownership.blood"]
 glossary_added: ["read borrow", "exclusive borrow", "move", "clone"]
@@ -109,7 +109,7 @@ $BLOOD run samples/10-borrow-mut-move/ownership.blood
 
 ## Not run by this book
 
-The ownership card lists rules 1 to 8 as "Rules (refusal)". This book does not run a sample that violates them. [Verified at the pin: guide ownership, "Rules (refusal)"]
+The ownership card lists rules 1 to 14 under "Rules (refusal)", and this chapter teaches only rules 1 to 8. This book does not run a sample that violates them. [Verified at the pin: guide ownership, "Rules (refusal)"]
 
 1. Call states access. Direct `mut` arguments at position 0 evaluate first, such as `v.push(v.len())`; the rest reserve (`call_aliases`, `aliased_call_arguments`). [Verified at the pin: guide ownership, "Rules (refusal)"]
 2. `move s` is gone until reassigned (`use_after_move`). A field can move out alone; refill it before using the whole struct. [Verified at the pin: guide ownership, "Rules (refusal)"]
@@ -120,11 +120,11 @@ The ownership card lists rules 1 to 8 as "Rules (refusal)". This book does not r
 7. A `mut` place is empty between statements and full at exit (`mut_place_empty`). [Verified at the pin: guide ownership, "Rules (refusal)"]
 8. Copy out of an element, never move (`move_from_index`); plain bits move. [Verified at the pin: guide ownership, "Rules (refusal)"]
 
-The refusal codes are `use_after_move`, `live_view`, `moved_read_param`, and `cannot_mutate_immutable_borrow`. [Verified at the pin: guide ownership, "Call sites"; Verified at the pin: guide ownership, "Rules (refusal)"]
+These refusal codes include `use_after_move`, `live_view`, `moved_read_param`, and `cannot_mutate_immutable_borrow`. [Verified at the pin: guide ownership, "Call sites"; Verified at the pin: guide ownership, "Rules (refusal)"]
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/10-borrow-mut-move/ownership.blood` and `SUMMARY 10/10 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/10-borrow-mut-move/ownership.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 2. Run `$BLOOD run samples/10-borrow-mut-move/ownership.blood`. Expected: the five lines under Samples and exit code 0.
 
 ## Chapter checklist

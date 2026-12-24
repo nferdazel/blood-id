@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/08-pattern-matching/matching.blood"]
 glossary_added: ["exhaustive match", "pattern guard"]
@@ -139,7 +139,7 @@ Pesan lengkap dari run itu ada di bagian Samples. [Verified at the pin: run in t
 
 ## Cek
 
-1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/08-pattern-matching/matching.blood` dan `SUMMARY 7/7 passed, 0 failed`, kode keluar 0.
+1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/08-pattern-matching/matching.blood` dan baris `SUMMARY` terakhir yang berakhir dengan `0 failed`. Kode keluar 0.
 2. Jalankan `$BLOOD run samples/08-pattern-matching/matching.blood`. Harapan: enam baris di bagian Samples dan kode keluar 0.
 
 ## Chapter checklist

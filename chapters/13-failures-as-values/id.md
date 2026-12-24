@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/13-failures-as-values/failures.blood"]
 glossary_added: ["failure", "fails", "try/catch"]
@@ -48,7 +48,7 @@ Fungsi sample `maybe` mengembalikan `.Some(n)` untuk `n` positif dan `.None` unt
 
 Sample mencetak `is_err=true is_some=true` untuk `as_result(200)` dan `maybe(7)`. [Verified at the pin: sample failures.blood]
 
-`.unwrap_or(fb)` memberi nilai bawaan, dan `??` memberi nilai bawaan untuk `Option` atau `.None`. [Verified at the pin: guide std, "Option<T> & Result<T,E>"; Verified at the pin: guide effects, "Failures, `?`, `??`, try/catch"]
+`.unwrap_or(fb)` memberi nilai bawaan, dan `??` memberi nilai bawaan untuk kegagalan atau `.None`. [Verified at the pin: guide std, "Option<T> & Result<T,E>"; Verified at the pin: guide effects, "Failures, `?`, `??`, try/catch"]
 
 Sample mencetak `maybe=7 default=9` untuk `o.unwrap_or(0)` dan `none ?? 9`. [Verified at the pin: sample failures.blood]
 
@@ -57,7 +57,7 @@ Sample mencetak `maybe=7 default=9` untuk `o.unwrap_or(0)` dan `none ?? 9`. [Ver
 Sample ada di `samples/13-failures-as-values/failures.blood`:
 
 ```blood
-// Syntax source: docs/guide/effects.md namespace docs.guide.effects and docs/guide/std.md at commit 37743b7.
+// Syntax source: docs/guide/effects.md namespace docs.guide.effects at commit 37743b7, and blood guide std (served by the pinned binary).
 namespace failures_demo
 
 @derive(Copy, Show) struct TooBig { n: u64 }
@@ -129,7 +129,7 @@ Kegagalan yang tidak ditangkap mencetak `blood failure:` dan keluar dengan kode 
 
 ## Cek
 
-1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/13-failures-as-values/failures.blood` dan `SUMMARY 13/13 passed, 0 failed`, kode keluar 0.
+1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/13-failures-as-values/failures.blood` dan baris `SUMMARY` terakhir yang berakhir dengan `0 failed`. Kode keluar 0.
 2. Jalankan `$BLOOD run samples/13-failures-as-values/failures.blood`. Harapan: empat baris di bagian Samples dan kode keluar 0.
 
 ## Chapter checklist

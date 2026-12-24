@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/04-numbers-checked-arithmetic/numbers.blood"]
 glossary_added: ["checked arithmetic", "overflow wrap"]
@@ -100,7 +100,7 @@ A float conversion stops at the type's limits, and NaN gives 0. [Verified at the
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/04-numbers-checked-arithmetic/numbers.blood` and `SUMMARY 4/4 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/04-numbers-checked-arithmetic/numbers.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 2. Run `$BLOOD run samples/04-numbers-checked-arithmetic/numbers.blood`. Expected: the three lines under Samples and exit code 0.
 
 ## Chapter checklist

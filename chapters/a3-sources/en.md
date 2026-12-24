@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: []
 glossary_added: []
@@ -24,7 +24,7 @@ The upstream repository is `anomalyco/blood` at commit `37743b769c9addf5c6ed0357
 
 ## Guide cards used
 
-The book uses the 13 guide cards in `docs/guide/topics.tsv` at the pin.
+The book cites 10 of the 13 guide cards in `docs/guide/topics.tsv` at the pin. It also cites the reserved topics `overview` and `std`, which the pinned binary serves. The cards `concurrency`, `ui`, and `ffi` are not cited.
 
 | Topic | Card title |
 | --- | --- |
@@ -48,16 +48,20 @@ The book also cites the dynamic cards `overview` and `std`. [Verified at the pin
 
 ## Upstream files cited
 
-The chapters cite these files at commit `37743b7`:
+The chapters and appendices cite these files at commit `37743b7`:
 
 - `.github/SECURITY.md`: the security policy. [Verified at the pin: .github/SECURITY.md at 37743b7]
 - `README.md`: the project description. [Verified at the pin: README.md at 37743b7]
+- `compiler/drive/cli.blood`: the CLI version identity. [Verified at the pin: compiler/drive/cli.blood at 37743b7]
+- `compiler/emit/stage_ids.blood`: the embedded stage id branches. [Verified at the pin: compiler/emit/stage_ids.blood at 37743b7]
 - `docs/guide/bytes.md`: the bytes card. [Verified at the pin: docs/guide/bytes.md at 37743b7]
 - `docs/guide/effects.md`: the effects card. [Verified at the pin: docs/guide/effects.md at 37743b7]
 - `docs/guide/examples.blood`: the guide examples. [Verified at the pin: docs/guide/examples.blood at 37743b7]
 - `docs/guide/language.md`: the language card. [Verified at the pin: docs/guide/language.md at 37743b7]
 - `docs/guide/ownership.md`: the ownership card. [Verified at the pin: docs/guide/ownership.md at 37743b7]
+- `docs/guide/packages.md`: the packages card. [Verified at the pin: docs/guide/packages.md at 37743b7]
 - `docs/guide/style.md`: the style card. [Verified at the pin: docs/guide/style.md at 37743b7]
+- `docs/guide/testing.md`: the testing card. [Verified at the pin: docs/guide/testing.md at 37743b7]
 - `docs/guide/topics.tsv`: its header names `overview`, `std`, and `list` as reserved topics that `blood guide` serves directly. [Verified at the pin: docs/guide/topics.tsv at 37743b7]
 - `docs/guide/traps.md`: the traps card. [Verified at the pin: docs/guide/traps.md at 37743b7]
 - `skills/blood/examples/bytes.blood`: the upstream bytes example. [Verified at the pin: skills/blood/examples/bytes.blood at 37743b7]
@@ -71,6 +75,8 @@ The chapters cite these files at commit `37743b7`:
 - `skills/blood/examples/top3.blood`: the upstream collections example. [Verified at the pin: skills/blood/examples/top3.blood at 37743b7]
 - `skills/blood/examples/tour.blood`: the upstream language tour example. [Verified at the pin: skills/blood/examples/tour.blood at 37743b7]
 - `tools/install/install.sh`: the installer at the pin. [Verified at the pin: tools/install/install.sh at 37743b7]
+
+The `std` and `overview` guide files are not present at the pin. The pinned binary serves those two topics as `blood guide std` and `blood guide overview`. [Verified at the pin: run in this batch, for topic in std overview; do gh api "repos/anomalyco/blood/contents/docs/guide/$topic.md?ref=37743b769c9addf5c6ed0357caede6d6e8979992" --jq .path; done]
 
 ## Release record
 

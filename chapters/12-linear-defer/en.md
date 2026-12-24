@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/12-linear-defer/cleanup.blood"]
 glossary_added: ["linear", "defer", "errdefer"]
@@ -101,7 +101,7 @@ The sample calls `logged` with `should_fail` false. The `errdefer` action does n
 
 `linear_not_consumed` is the refusal for a `linear` value that is not consumed. [Verified at the pin: guide ownership, "Linear types"]
 
-`jump_out_of_defer` is the refusal for a jump out of a `defer` action, including an `Option` or `Result` `?`. [Verified at the pin: guide effects, "defer and errdefer"]
+`jump_out_of_defer` is the refusal for a jump out of a `defer` action, including a `?` early return. [Verified at the pin: guide effects, "defer and errdefer"]
 
 `errdefer` runs on failure. The sample does not take a failure path, so this book does not show that run. [Verified at the pin: guide effects, "defer and errdefer"]
 
@@ -109,7 +109,7 @@ The upstream file `defer.blood` proves its claims in `test` blocks. The book ver
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/12-linear-defer/cleanup.blood` and `SUMMARY 13/13 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/12-linear-defer/cleanup.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 2. Run `$BLOOD run samples/12-linear-defer/cleanup.blood`. Expected: the two lines under Samples and exit code 0.
 
 ## Chapter checklist

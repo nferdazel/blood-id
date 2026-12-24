@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/11-views-slices/views.blood"]
 glossary_added: ["view", "slice", "lender", "owner"]
@@ -20,7 +20,7 @@ Bab ini meminjam sebagian nilai dengan `s[a..b]` dan `view T`, lalu mengubah vie
 
 ## View dan slice
 
-Slice `s[a..b]` adalah view ke lender-nya. Pada `str`, tipenya `view str`. [Verified at the pin: guide bytes, "Views and slices"; Verified at the pin: guide ownership, "Words"]
+Slice `s[a..b]` adalah view ke lender-nya. Pada `str`, tipenya `view str`. [Verified at the pin: guide bytes, "Views and slices"; Verified at the pin: guide ownership, "Words"; Verified at the pin: guide std, "str/std.text"]
 
 Sample menulis `let w: view str = s[0..2]`. [Verified at the pin: sample views.blood]
 
@@ -34,14 +34,14 @@ Sample mencetak `width=3` untuk `width(text[0..3])` dan `qty=5` untuk `qty_of(l)
 
 `.to_owned()` mengubah `view str` atau `view T` menjadi owner. Slice memakai `.to_vec()`. [Verified at the pin: guide ownership, "Words"]
 
-Fungsi sample `owned_head` mengambil nilai `view str` dan mengembalikan `str` milik sendiri dengan `.to_owned()`. Baris `tail=bl` menunjukkan hasilnya. [Verified at the pin: sample views.blood; Verified at the pin: guide ownership, "Clone ladder"]
+Fungsi sample `owned_head` mengambil `str`, membuat slice `view str` dengan `s[0..2]`, dan mengembalikan `str` milik sendiri dengan `.to_owned()`. Baris `tail=bl` menunjukkan hasilnya. [Verified at the pin: sample views.blood; Verified at the pin: guide ownership, "Clone ladder"]
 
 ## Sample
 
 Sample ada di `samples/11-views-slices/views.blood`:
 
 ```blood
-// Syntax source: docs/guide/ownership.md, docs/guide/bytes.md, and docs/guide/std.md at commit 37743b7.
+// Syntax source: docs/guide/ownership.md and docs/guide/bytes.md at commit 37743b7, and blood guide std (served by the pinned binary).
 namespace views_demo
 
 pub struct Line {
@@ -110,7 +110,7 @@ Slice `s[a..b]` pada `str` trap dengan `utf8_boundary` bila batasnya bukan batas
 
 ## Cek
 
-1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/11-views-slices/views.blood` dan `SUMMARY 10/10 passed, 0 failed`, kode keluar 0.
+1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/11-views-slices/views.blood` dan baris `SUMMARY` terakhir yang berakhir dengan `0 failed`. Kode keluar 0.
 2. Jalankan `$BLOOD run samples/11-views-slices/views.blood`. Harapan: tiga baris di bagian Samples dan kode keluar 0.
 
 ## Chapter checklist

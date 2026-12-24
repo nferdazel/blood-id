@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/16-bytes-utf8/bytes.blood"]
 glossary_added: ["bytes", "byte literal", "buffer", "UTF-8 validation", "framing"]
@@ -153,7 +153,7 @@ The bytes card says `Fs.read_text` fails `Malformed` on non-UTF-8 input. This bo
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/16-bytes-utf8/bytes.blood` and `SUMMARY 16/16 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/16-bytes-utf8/bytes.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 2. Run `$BLOOD run samples/16-bytes-utf8/bytes.blood`. Expected stdout: `fixed=3 owned=3 joined=id:42abc head=id first=one checked=malformed tag=97 rest=2 frame=9`, and exit code 0.
 
 ## Chapter checklist

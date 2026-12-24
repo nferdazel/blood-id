@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/06-branches-loops/loops.blood"]
 glossary_added: ["loop state"]
@@ -30,7 +30,7 @@ Bentuk `for i in 0..n` tidak memasukkan `n`. Bentuk `1..=n` memasukkan `n`. [Ver
 
 Sample menjumlahkan nilai `0..5` ke `total` lalu mencetak `10`. [Verified at the pin: sample loops.blood]
 
-Sample hanya memakai bentuk borrow `for x in xs`. Bentuk `for x in mut xs` dan `for x in move xs` menunggu bab 10. [Verified at the pin: guide language, "Loops"]
+Sample hanya memakai bentuk loop range `for i in 0..5`. Bentuk borrow `for x in xs`, bentuk edit `for x in mut xs`, dan bentuk konsumsi `for x in move xs` tidak muncul di sample ini. [Verified at the pin: sample loops.blood; Verified at the pin: guide language, "Loops"]
 
 ## State loop
 
@@ -103,7 +103,7 @@ Blood tidak menjamin tail call. Gunakan `loop` dan `continue(..)` sebagai gantin
 
 ## Cek
 
-1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/06-branches-loops/loops.blood` dan `SUMMARY 7/7 passed, 0 failed`, kode keluar 0.
+1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/06-branches-loops/loops.blood` dan baris `SUMMARY` terakhir yang berakhir dengan `0 failed`. Kode keluar 0.
 2. Jalankan `$BLOOD run samples/06-branches-loops/loops.blood`. Harapan: empat baris di bagian Samples dan kode keluar 0.
 
 ## Chapter checklist

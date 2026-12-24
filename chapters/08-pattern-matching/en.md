@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/08-pattern-matching/matching.blood"]
 glossary_added: ["exhaustive match", "pattern guard"]
@@ -139,7 +139,7 @@ The full message from that run is under Samples. [Verified at the pin: run in th
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/08-pattern-matching/matching.blood` and `SUMMARY 7/7 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/08-pattern-matching/matching.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 2. Run `$BLOOD run samples/08-pattern-matching/matching.blood`. Expected: the six lines under Samples and exit code 0.
 
 ## Chapter checklist

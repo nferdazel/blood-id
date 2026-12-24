@@ -1,4 +1,4 @@
-// Syntax source: docs/guide/ownership.md, docs/guide/bytes.md, and docs/guide/std.md at commit 37743b7.
+// Syntax source: docs/guide/ownership.md and docs/guide/bytes.md at commit 37743b7, and blood guide std (served by the pinned binary).
 namespace views_demo
 
 pub struct Line {

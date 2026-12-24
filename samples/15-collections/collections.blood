@@ -1,4 +1,4 @@
-// Syntax source: docs/guide/std.md, docs/guide/style.md, and skills/blood/examples/top3.blood at commit 37743b7.
+// Syntax source: docs/guide/style.md and skills/blood/examples/top3.blood at commit 37743b7, and blood guide std (served by the pinned binary).
 namespace collections_demo
 
 pub struct Entry { name: str, ok: bool }

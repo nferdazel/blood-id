@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: []
 glossary_added: []
@@ -24,7 +24,7 @@ Repositori upstream adalah `anomalyco/blood` pada commit `37743b769c9addf5c6ed03
 
 ## Kartu guide yang dipakai
 
-Buku ini memakai 13 kartu guide di `docs/guide/topics.tsv` pada pin.
+Buku ini mengutip 10 dari 13 kartu guide di `docs/guide/topics.tsv` pada pin. Buku ini juga mengutip topik reserved `overview` dan `std`, yang disajikan oleh binary yang di-pin. Kartu `concurrency`, `ui`, dan `ffi` tidak dikutip.
 
 | Topik | Judul kartu |
 | --- | --- |
@@ -48,16 +48,20 @@ Buku ini juga mengutip kartu dinamis `overview` dan `std`. [Verified at the pin:
 
 ## Berkas upstream yang dikutip
 
-Bab-bab mengutip berkas berikut pada commit `37743b7`:
+Bab-bab dan lampiran mengutip berkas berikut pada commit `37743b7`:
 
 - `.github/SECURITY.md`: kebijakan keamanan. [Verified at the pin: .github/SECURITY.md at 37743b7]
 - `README.md`: deskripsi proyek. [Verified at the pin: README.md at 37743b7]
+- `compiler/drive/cli.blood`: identitas versi CLI. [Verified at the pin: compiler/drive/cli.blood at 37743b7]
+- `compiler/emit/stage_ids.blood`: cabang stage id yang tertanam. [Verified at the pin: compiler/emit/stage_ids.blood at 37743b7]
 - `docs/guide/bytes.md`: kartu bytes. [Verified at the pin: docs/guide/bytes.md at 37743b7]
 - `docs/guide/effects.md`: kartu effects. [Verified at the pin: docs/guide/effects.md at 37743b7]
 - `docs/guide/examples.blood`: contoh guide. [Verified at the pin: docs/guide/examples.blood at 37743b7]
 - `docs/guide/language.md`: kartu language. [Verified at the pin: docs/guide/language.md at 37743b7]
 - `docs/guide/ownership.md`: kartu ownership. [Verified at the pin: docs/guide/ownership.md at 37743b7]
+- `docs/guide/packages.md`: kartu packages. [Verified at the pin: docs/guide/packages.md at 37743b7]
 - `docs/guide/style.md`: kartu style. [Verified at the pin: docs/guide/style.md at 37743b7]
+- `docs/guide/testing.md`: kartu testing. [Verified at the pin: docs/guide/testing.md at 37743b7]
 - `docs/guide/topics.tsv`: header-nya menyebut `overview`, `std`, dan `list` sebagai topik reserved yang disajikan langsung oleh `blood guide`. [Verified at the pin: docs/guide/topics.tsv at 37743b7]
 - `docs/guide/traps.md`: kartu traps. [Verified at the pin: docs/guide/traps.md at 37743b7]
 - `skills/blood/examples/bytes.blood`: contoh bytes upstream. [Verified at the pin: skills/blood/examples/bytes.blood at 37743b7]
@@ -71,6 +75,8 @@ Bab-bab mengutip berkas berikut pada commit `37743b7`:
 - `skills/blood/examples/top3.blood`: contoh koleksi upstream. [Verified at the pin: skills/blood/examples/top3.blood at 37743b7]
 - `skills/blood/examples/tour.blood`: contoh tur bahasa upstream. [Verified at the pin: skills/blood/examples/tour.blood at 37743b7]
 - `tools/install/install.sh`: installer pada pin. [Verified at the pin: tools/install/install.sh at 37743b7]
+
+Berkas guide `std` dan `overview` tidak ada pada pin. Binary yang di-pin menyajikan kedua topik itu sebagai `blood guide std` dan `blood guide overview`. [Verified at the pin: run in this batch, for topic in std overview; do gh api "repos/anomalyco/blood/contents/docs/guide/$topic.md?ref=37743b769c9addf5c6ed0357caede6d6e8979992" --jq .path; done]
 
 ## Catatan rilis
 

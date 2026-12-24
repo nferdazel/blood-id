@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/09-functions-methods-closures/functions.blood"]
 glossary_added: ["tail return", "method", "inline closure", "runtime contract"]
@@ -118,7 +118,7 @@ Di package scratch, `$BLOOD check src/arrow.blood` menerima `f: u64 -> u64` dan 
 
 ## Cek
 
-1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/09-functions-methods-closures/functions.blood` dan `SUMMARY 10/10 passed, 0 failed`, kode keluar 0.
+1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/09-functions-methods-closures/functions.blood` dan baris `SUMMARY` terakhir yang berakhir dengan `0 failed`. Kode keluar 0.
 2. Jalankan `$BLOOD run samples/09-functions-methods-closures/functions.blood`. Harapan: empat baris di bagian Samples dan kode keluar 0.
 
 ## Chapter checklist

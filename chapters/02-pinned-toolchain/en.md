@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/02-pinned-toolchain/hello.blood"]
 glossary_added: []
@@ -28,7 +28,7 @@ sh /tmp/blood-install.sh --version 0.0.21
 ~/.blood/bin/blood --version
 ```
 
-The installer writes the toolchain under `~/.blood`. It does not edit your shell profile. It prints a `PATH` line, and you add that line yourself if you want to type `blood` without the full path. [Verified at the pin: tools/install/install.sh at 37743b7]
+The installer writes the toolchain under `~/.blood`. It does not edit your shell profile. It prints a `PATH` line. Add that line yourself if you want to type `blood` without the full path. [Verified at the pin: tools/install/install.sh at 37743b7]
 
 The last command prints the version line. The first part is `blood 0.0.21`. The hash in parentheses is an open question, explained in chapter 1. [Verified at the pin: run in this batch, $BLOOD --version]
 
@@ -92,13 +92,15 @@ The script `tools/verify-samples.sh` does the checks in four steps:
 3. It runs each file with `blood run`. It prints `PASS <path> exit=0` or `FAIL <path> exit=<n>`.
 4. It prints `SUMMARY <passed>/<total> passed, <failed> failed`.
 
+For each `package.blood` at depth 3, the script runs `blood check`, `blood test`, and `blood run` in the package root. Each step is one line in the summary.
+
 The script checks the exit code only. It does not compare the printed text. A sample that must print exact output needs a separate check.
 
-On a correct setup, the output is:
+On a correct setup, the output is an excerpt of the full output:
 
 ```text
 PASS samples/02-pinned-toolchain/hello.blood exit=0
-SUMMARY 1/1 passed, 0 failed
+SUMMARY 23/23 passed, 0 failed
 ```
 
 ## Samples
@@ -112,7 +114,7 @@ SUMMARY 1/1 passed, 0 failed
 ## Checks
 
 1. Run `~/.blood/bin/blood --version`. The output starts with `blood 0.0.21`. A different version is not the pin.
-2. From the root of this repository, run `./task verify`. Expected: `SUMMARY 1/1 passed, 0 failed` and exit code 0.
+2. From the root of this repository, run `./task verify`. Expected: `PASS` for `samples/02-pinned-toolchain/hello.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 3. Run `~/.blood/bin/blood run samples/02-pinned-toolchain/hello.blood`. Expected output: `hello from Blood 0.0.21`, and exit code 0.
 
 ## Chapter checklist

@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/12-linear-defer/cleanup.blood"]
 glossary_added: ["linear", "defer", "errdefer"]
@@ -101,7 +101,7 @@ Sample memanggil `logged` dengan `should_fail` false. `errdefer` tidak berjalan 
 
 `linear_not_consumed` adalah penolakan untuk nilai `linear` yang tidak dipakai. [Verified at the pin: guide ownership, "Linear types"]
 
-`jump_out_of_defer` adalah penolakan untuk lompatan keluar dari `defer`, termasuk `?` pada `Option` atau `Result`. [Verified at the pin: guide effects, "defer and errdefer"]
+`jump_out_of_defer` adalah penolakan untuk lompatan keluar dari `defer`, termasuk `?` early return. [Verified at the pin: guide effects, "defer and errdefer"]
 
 `errdefer` berjalan saat gagal. Sample tidak mengambil jalur gagal, jadi buku ini tidak menunjukkan run tersebut. [Verified at the pin: guide effects, "defer and errdefer"]
 
@@ -109,7 +109,7 @@ Berkas upstream `defer.blood` membuktikan klaimnya di blok `test`. Verifier buku
 
 ## Cek
 
-1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/12-linear-defer/cleanup.blood` dan `SUMMARY 13/13 passed, 0 failed`, kode keluar 0.
+1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/12-linear-defer/cleanup.blood` dan baris `SUMMARY` terakhir yang berakhir dengan `0 failed`. Kode keluar 0.
 2. Jalankan `$BLOOD run samples/12-linear-defer/cleanup.blood`. Harapan: dua baris di bagian Samples dan kode keluar 0.
 
 ## Chapter checklist

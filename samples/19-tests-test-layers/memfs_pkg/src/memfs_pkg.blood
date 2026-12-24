@@ -1,4 +1,4 @@
-// Syntax source: docs/guide/testing.md, docs/guide/std.md, and skills/blood/examples/memfs.blood at commit 37743b7.
+// Syntax source: docs/guide/testing.md and skills/blood/examples/memfs.blood at commit 37743b7, and blood guide std (served by the pinned binary).
 namespace memfs_pkg
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {

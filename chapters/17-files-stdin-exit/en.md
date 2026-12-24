@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/17-files-stdin-exit/files.blood"]
 glossary_added: ["file system", "memory filesystem", "exit code", "standard input"]
@@ -63,7 +63,7 @@ The sample reads no standard input. [Verified at the pin: sample files.blood]
 The sample is `samples/17-files-stdin-exit/files.blood`:
 
 ```blood
-// Syntax source: docs/guide/std.md, docs/guide/effects.md, and skills/blood/examples/memfs.blood at commit 37743b7.
+// Syntax source: docs/guide/effects.md and skills/blood/examples/memfs.blood at commit 37743b7, and blood guide std (served by the pinned binary).
 namespace files_demo
 
 pub fn main() -> u8 needs { std.sys.Stdio } {
@@ -108,17 +108,21 @@ The sample uses no stdin, no network, and no real file. [Verified at the pin: sa
   PASS samples/17-files-stdin-exit/files.blood exit=0
   ```
 
-The verifier has three limits for this chapter. A non-zero exit from `main` fails the verifier. A standard input read can block, because the verifier does not redirect standard input. A real file write would leave files behind. The sample uses `provide { std.sys.MemFs }`, reads no standard input, and returns 0. [Verified at the pin: sample files.blood]
+The verifier script `tools/verify-samples.sh` has two limits for this chapter. A non-zero exit from `main` makes `tools/verify-samples.sh` report `FAIL`. A standard input read can block, because `tools/verify-samples.sh` does not redirect standard input.
+
+The sample uses `provide { std.sys.MemFs }`, reads no standard input, and returns 0. [Verified at the pin: sample files.blood]
 
 ## Not run by this book
 
-A non-zero exit from `main` is taught from the effects card only. This book does not run a sample that returns a non-zero exit status, because the verifier treats a non-zero exit as `FAIL`. [Verified at the pin: guide effects, "Failures, `?`, `??`, try/catch"]
+A non-zero exit from `main` is taught from the effects card only. [Verified at the pin: guide effects, "Failures, `?`, `??`, try/catch"]
+
+This book does not run a sample that returns a non-zero exit status, because `tools/verify-samples.sh` treats a non-zero exit as `FAIL`.
 
 `Env.arg(u64)` and `std.os.env(str)` are not in the sample. This book does not run a sample with them. [Verified at the pin: guide std, "std.sys.Stdio/Env"]
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/17-files-stdin-exit/files.blood` and `SUMMARY 16/16 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/17-files-stdin-exit/files.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 2. Run `$BLOOD run samples/17-files-stdin-exit/files.blood`. Expected stdout: `exists=true bytes=5 text=hello args=0 mode=none`, and exit code 0.
 
 ## Chapter checklist

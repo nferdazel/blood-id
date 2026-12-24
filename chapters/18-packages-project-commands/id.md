@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/18-packages-project-commands/hello_pkg"]
 glossary_added: []
@@ -110,7 +110,7 @@ Berkas test memakai nama sibling seperti `foo_tests.blood`, `*_spec.blood`, atau
 
 ## Cek
 
-1. Dari akar repositori, jalankan `./task verify`. Harapan: `SUMMARY 23/23 passed, 0 failed`, kode keluar 0.
+1. Dari akar repositori, jalankan `./task verify`. Harapan: baris `SUMMARY` terakhir yang berakhir dengan `0 failed`, kode keluar 0.
 2. Jalankan `./task check`. Harapan: kode keluar 0, dan kedua edisi dirender.
 
 ## Chapter checklist

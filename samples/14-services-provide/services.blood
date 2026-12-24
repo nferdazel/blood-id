@@ -1,4 +1,4 @@
-// Syntax source: docs/guide/effects.md and docs/guide/overview.md at commit 37743b7.
+// Syntax source: docs/guide/effects.md at commit 37743b7, and blood guide overview (served by the pinned binary).
 namespace services_demo
 
 /// `stamp` declares the `std.sys.Clock` service in its signature.

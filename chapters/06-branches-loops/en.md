@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/06-branches-loops/loops.blood"]
 glossary_added: ["loop state"]
@@ -30,7 +30,7 @@ The form `for i in 0..n` excludes `n`. The form `1..=n` includes `n`. [Verified 
 
 The sample adds the values of `0..5` to `total` and prints `10`. [Verified at the pin: sample loops.blood]
 
-The sample uses the borrow form `for x in xs` only. The forms `for x in mut xs` and `for x in move xs` wait for chapter 10. [Verified at the pin: guide language, "Loops"]
+The sample uses only the range loop form `for i in 0..5`. The borrow form `for x in xs`, the edit form `for x in mut xs`, and the consume form `for x in move xs` do not appear in this sample. [Verified at the pin: sample loops.blood; Verified at the pin: guide language, "Loops"]
 
 ## Loop state
 
@@ -103,7 +103,7 @@ Blood does not guarantee tail calls. Use `loop` and `continue(..)` instead. [Ver
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/06-branches-loops/loops.blood` and `SUMMARY 7/7 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/06-branches-loops/loops.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 2. Run `$BLOOD run samples/06-branches-loops/loops.blood`. Expected: the four lines under Samples and exit code 0.
 
 ## Chapter checklist

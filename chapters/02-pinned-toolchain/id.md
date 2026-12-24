@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/02-pinned-toolchain/hello.blood"]
 glossary_added: []
@@ -28,7 +28,7 @@ sh /tmp/blood-install.sh --version 0.0.21
 ~/.blood/bin/blood --version
 ```
 
-Installer menaruh toolchain di `~/.blood`. Installer tidak mengubah profil shell Anda. Installer mencetak baris `PATH`, dan Anda yang menambahkannya bila ingin mengetik `blood` tanpa path lengkap. [Verified at the pin: tools/install/install.sh at 37743b7]
+Installer menaruh toolchain di `~/.blood`. Installer tidak mengubah profil shell Anda. Installer mencetak baris `PATH`. Tambahkan baris itu sendiri bila Anda ingin mengetik `blood` tanpa path lengkap. [Verified at the pin: tools/install/install.sh at 37743b7]
 
 Perintah terakhir mencetak baris versi. Bagian awalnya adalah `blood 0.0.21`. Hash di dalam kurung adalah pertanyaan terbuka, yang dijelaskan di bab 1. [Verified at the pin: run in this batch, $BLOOD --version]
 
@@ -92,13 +92,15 @@ Skrip `tools/verify-samples.sh` melakukan pemeriksaan dalam empat langkah:
 3. Skrip menjalankan setiap berkas dengan `blood run` dan mencetak `PASS <path> exit=0` atau `FAIL <path> exit=<n>`.
 4. Skrip mencetak `SUMMARY <passed>/<total> passed, <failed> failed`.
 
+Untuk setiap `package.blood` di kedalaman 3, skrip menjalankan `blood check`, `blood test`, dan `blood run` di akar paket. Setiap langkah adalah satu baris di ringkasan.
+
 Skrip hanya memeriksa kode keluar. Skrip tidak membandingkan teks yang dicetak. Sample yang harus mencetak output persis memerlukan pemeriksaan terpisah.
 
-Pada setup yang benar, outputnya:
+Pada setup yang benar, output-nya berupa kutipan dari output lengkap:
 
 ```text
 PASS samples/02-pinned-toolchain/hello.blood exit=0
-SUMMARY 1/1 passed, 0 failed
+SUMMARY 23/23 passed, 0 failed
 ```
 
 ## Samples
@@ -112,7 +114,7 @@ SUMMARY 1/1 passed, 0 failed
 ## Cek
 
 1. Jalankan `~/.blood/bin/blood --version`. Outputnya diawali dengan `blood 0.0.21`. Versi lain bukan pin.
-2. Dari akar repositori ini, jalankan `./task verify`. Harapan: `SUMMARY 1/1 passed, 0 failed` dan kode keluar 0.
+2. Dari akar repositori ini, jalankan `./task verify`. Harapan: `PASS` untuk `samples/02-pinned-toolchain/hello.blood` dan baris `SUMMARY` terakhir yang berakhir dengan `0 failed`. Kode keluar 0.
 3. Jalankan `~/.blood/bin/blood run samples/02-pinned-toolchain/hello.blood`. Harapan: outputnya `hello from Blood 0.0.21` dan kode keluar 0.
 
 ## Chapter checklist

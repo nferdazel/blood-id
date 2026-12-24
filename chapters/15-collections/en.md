@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/15-collections/collections.blood"]
 glossary_added: ["Vec", "Map", "Set", "insertion order", "comprehension"]
@@ -44,7 +44,7 @@ The sample calls `v.get(0)?` and `v.get_view(1)`. The output is `get=10 view=20`
 
 ## Iteration without .iter()
 
-`Map.iter()` and `Vec.iter()` do not exist. For a map, use `for_each`. For a sequence, use a `for` loop, `Vec.map`, `Vec.filter`, or `Vec.fold`. [Verified at the pin: guide traps, "Not here yet"]
+`Map.iter()` and `Vec.iter()` do not exist. For a map, use `for_each`. For a sequence, use a `for` loop, `Vec.map`, `Vec.filter`, or `Vec.fold`. [Verified at the pin: guide traps, "Not here yet"; Verified at the pin: guide language, "Loops"]
 
 `for x in vec` borrows the vector. `for x in move xs` takes ownership. [Verified at the pin: guide traps, "Clone and ownership traps"]
 
@@ -61,7 +61,7 @@ The sample uses `let names = [e.name.clone() for e in entries if e.ok]` on three
 The sample is `samples/15-collections/collections.blood`:
 
 ```blood
-// Syntax source: docs/guide/std.md, docs/guide/style.md, and skills/blood/examples/top3.blood at commit 37743b7.
+// Syntax source: docs/guide/style.md and skills/blood/examples/top3.blood at commit 37743b7, and blood guide std (served by the pinned binary).
 namespace collections_demo
 
 pub struct Entry { name: str, ok: bool }
@@ -134,7 +134,7 @@ The sample uses no network, file, or input. [Verified at the pin: sample collect
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/15-collections/collections.blood` and `SUMMARY 16/16 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/15-collections/collections.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 2. Run `$BLOOD run samples/15-collections/collections.blood`. Expected stdout: `vec=10,20, get=10 view=20`, `map=b=2,a=1,c=3,`, `set=z,a,m,`, `comp=ann,cy,`, and exit code 0.
 
 ## Chapter checklist

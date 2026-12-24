@@ -1,4 +1,4 @@
-// Syntax source: docs/guide/traps.md, docs/guide/std.md, and skills/blood/examples/top3.blood at commit 37743b7.
+// Syntax source: docs/guide/traps.md and skills/blood/examples/top3.blood at commit 37743b7, and blood guide std (served by the pinned binary).
 namespace gaps_demo
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {

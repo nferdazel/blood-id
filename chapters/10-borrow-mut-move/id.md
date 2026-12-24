@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/10-borrow-mut-move/ownership.blood"]
 glossary_added: ["read borrow", "exclusive borrow", "move", "clone"]
@@ -109,7 +109,7 @@ $BLOOD run samples/10-borrow-mut-move/ownership.blood
 
 ## Tidak dijalankan oleh buku ini
 
-Kartu ownership mencantumkan aturan 1 sampai 8 sebagai "Rules (refusal)". Buku ini tidak menjalankan sample yang melanggar aturan itu. [Verified at the pin: guide ownership, "Rules (refusal)"]
+Kartu ownership mencantumkan aturan 1 sampai 14 di bawah "Rules (refusal)", dan bab ini hanya mengajarkan aturan 1 sampai 8. Buku ini tidak menjalankan sample yang melanggar aturan itu. [Verified at the pin: guide ownership, "Rules (refusal)"]
 
 1. Call menyatakan akses. Argumen `mut` langsung di posisi 0 dievaluasi lebih dulu, seperti `v.push(v.len())`; sisanya memesan (`call_aliases`, `aliased_call_arguments`). [Verified at the pin: guide ownership, "Rules (refusal)"]
 2. `move s` hilang sampai diberi nilai lagi (`use_after_move`). Satu field boleh pindah sendiri; isi ulang sebelum memakai struct utuh. [Verified at the pin: guide ownership, "Rules (refusal)"]
@@ -120,11 +120,11 @@ Kartu ownership mencantumkan aturan 1 sampai 8 sebagai "Rules (refusal)". Buku i
 7. Tempat `mut` kosong di antara statement dan penuh saat keluar (`mut_place_empty`). [Verified at the pin: guide ownership, "Rules (refusal)"]
 8. Salin dari elemen, jangan pindahkan (`move_from_index`); bit biasa boleh pindah. [Verified at the pin: guide ownership, "Rules (refusal)"]
 
-Kode penolakannya adalah `use_after_move`, `live_view`, `moved_read_param`, dan `cannot_mutate_immutable_borrow`. [Verified at the pin: guide ownership, "Call sites"; Verified at the pin: guide ownership, "Rules (refusal)"]
+Kode penolakan ini termasuk `use_after_move`, `live_view`, `moved_read_param`, dan `cannot_mutate_immutable_borrow`. [Verified at the pin: guide ownership, "Call sites"; Verified at the pin: guide ownership, "Rules (refusal)"]
 
 ## Cek
 
-1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/10-borrow-mut-move/ownership.blood` dan `SUMMARY 10/10 passed, 0 failed`, kode keluar 0.
+1. Dari akar repositori, jalankan `./task verify`. Harapan: `PASS` untuk `samples/10-borrow-mut-move/ownership.blood` dan baris `SUMMARY` terakhir yang berakhir dengan `0 failed`. Kode keluar 0.
 2. Jalankan `$BLOOD run samples/10-borrow-mut-move/ownership.blood`. Harapan: lima baris di bagian Samples dan kode keluar 0.
 
 ## Chapter checklist

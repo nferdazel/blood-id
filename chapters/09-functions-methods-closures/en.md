@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/09-functions-methods-closures/functions.blood"]
 glossary_added: ["tail return", "method", "inline closure", "runtime contract"]
@@ -118,7 +118,7 @@ In the scratch package, `$BLOOD check src/arrow.blood` accepts `f: u64 -> u64` a
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/09-functions-methods-closures/functions.blood` and `SUMMARY 10/10 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/09-functions-methods-closures/functions.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 2. Run `$BLOOD run samples/09-functions-methods-closures/functions.blood`. Expected: the four lines under Samples and exit code 0.
 
 ## Chapter checklist

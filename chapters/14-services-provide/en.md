@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/14-services-provide/services.blood"]
 glossary_added: ["service", "needs", "provide", "layer"]
@@ -43,7 +43,7 @@ The upstream guide example asserts that `std.sys.Clock.now()` is 0 under `std.sy
 The sample is `samples/14-services-provide/services.blood`:
 
 ```blood
-// Syntax source: docs/guide/effects.md and docs/guide/overview.md at commit 37743b7.
+// Syntax source: docs/guide/effects.md at commit 37743b7, and blood guide overview (served by the pinned binary).
 namespace services_demo
 
 /// `stamp` declares the `std.sys.Clock` service in its signature.
@@ -86,11 +86,11 @@ The sample runs `provide { std.sys.Clock.Fixed }` from `main`. In this run, `mai
 
 `service_wiring` is the refusal for a `provide` capability that a function cannot hold, or for a missing provider. `missing_provider` is the refusal for a layer that needs an unprovided service. [Verified at the pin: guide effects, "Diagnostic codes"]
 
-The effects card names `main` as a root. It marks `provide { std.sys.Host }` as roots-only. The pinned examples use `provide { std.sys.Clock.Fixed }` only inside a `test` block. No pinned example provides `std.sys.Clock.Fixed` from `main`. [Verified at the pin: guide effects, "Services and provide"; Verified at the pin: docs/guide/examples.blood at 37743b7; Verified at the pin: run in this batch, grep -rn "Clock.Fixed" over the upstream examples and guide at 37743b7; Verified at the pin: sample services.blood]
+The effects card names `main` as a root. It marks `provide { std.sys.Host }` as roots-only. In `docs/guide/examples.blood` at the pin, `provide { std.sys.Clock.Fixed }` appears inside `test "clock"`. [Verified at the pin: guide effects, "Services and provide"; Verified at the pin: docs/guide/examples.blood at 37743b7]
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/14-services-provide/services.blood` and `SUMMARY 13/13 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/14-services-provide/services.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 2. Run `$BLOOD run samples/14-services-provide/services.blood`. Expected: `now=0` and exit code 0.
 
 ## Chapter checklist

@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/18-packages-project-commands/hello_pkg"]
 glossary_added: []
@@ -110,7 +110,7 @@ Test files use a sibling name such as `foo_tests.blood`, `*_spec.blood`, or `tes
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `SUMMARY 23/23 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: a final `SUMMARY` line that ends in `0 failed`, exit code 0.
 2. Run `./task check`. Expected: exit code 0, and both editions render.
 
 ## Chapter checklist

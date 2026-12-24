@@ -6,7 +6,7 @@ blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
 status: drafting
-tech_review:
+tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
 editorial_pass:
 samples: ["samples/05-strings-interpolation/strings.blood"]
 glossary_added: ["string interpolation", "raw string"]
@@ -99,7 +99,7 @@ Blood has no `String` type and no `Substring` type. Use `str` or `std.bytes.Byte
 
 ## Checks
 
-1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/05-strings-interpolation/strings.blood` and `SUMMARY 4/4 passed, 0 failed`, exit code 0.
+1. From the repository root, run `./task verify`. Expected: `PASS` for `samples/05-strings-interpolation/strings.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
 2. Run `$BLOOD run samples/05-strings-interpolation/strings.blood`. Expected: the eight lines under Samples and exit code 0.
 
 ## Chapter checklist
