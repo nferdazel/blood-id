@@ -103,3 +103,24 @@ jobs:
           name: site
           path: public
           retention-days: 7
+
+  # One check named `Gate`. The deploy script waits for this check on the exact commit.
+  gate:
+    name: "Gate"
+    if: always()
+    needs: [preflight, security, verify]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      R_PREFLIGHT: ${{ needs.preflight.result }}
+      R_SECURITY: ${{ needs.security.result }}
+      R_VERIFY: ${{ needs.verify.result }}
+    steps:
+      - name: "Gate: require every job"
+        shell: bash
+        run: |
+          fail=0
+          for r in "$R_PREFLIGHT" "$R_SECURITY" "$R_VERIFY"; do
+            [ "$r" = "success" ] || { echo "required job: $r"; fail=1; }
+          done
+          exit "$fail"

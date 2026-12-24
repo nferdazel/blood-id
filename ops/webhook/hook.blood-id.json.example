@@ -1,0 +1,16 @@
+{
+  "id": "blood-id",
+  "execute-command": "/srv/qouver/apps/blood-id/scripts/deploy-static.sh",
+  "command-working-directory": "/srv/qouver/apps/blood-id",
+  "pass-arguments-to-command": [
+    { "source": "payload", "name": "repository.name" },
+    { "source": "payload", "name": "ref" }
+  ],
+  "trigger-rule": {
+    "match": {
+      "type": "payload-hmac-sha256",
+      "secret": "REPLACE_ON_SERVER_ONLY",
+      "parameter": { "source": "header", "name": "X-Hub-Signature-256" }
+    }
+  }
+}

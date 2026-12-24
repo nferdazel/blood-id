@@ -1,0 +1,47 @@
+# Caddyfile.blood-id.block: Caddy block for the book site at blood.qouver.com.
+#
+# This file mirrors the block that lives in /etc/caddy/Caddyfile on the server.
+# The server copy is the source of truth.
+# If the block on the server changes, update this file in the same commit.
+#
+# The site is static: no container, no image, no :local or :prev tags.
+# Deploy rules it uses: fail-closed ref guard, flock, fetch/reset, health check.
+
+(app_blood) {
+	encode zstd gzip
+	import block_dotfiles
+
+	header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+
+	root * /srv/qouver/apps/blood-id/web
+	try_files {path} {path}.html
+	file_server
+
+	handle_errors {
+		import security
+		@notfound expression {http.error.status_code} == 404
+		rewrite @notfound /404.html
+		file_server
+	}
+
+	@font path /fonts/* *.woff2
+	header @font Cache-Control "public, max-age=2592000, immutable"
+	@gambar path *.svg *.png *.jpg *.webp
+	header @gambar Cache-Control "public, max-age=604800"
+
+	@skrip path *.css *.js
+	header @skrip Cache-Control "public, max-age=300, must-revalidate"
+
+	@lain not path /fonts/* *.woff2 *.css *.js *.svg *.png *.jpg *.webp *.pdf
+	header @lain Cache-Control "no-cache"
+
+	@pdf path *.pdf
+	header @pdf Cache-Control "public, max-age=300"
+}
+
+blood.qouver.com {
+	import cf_aop
+	import logging
+	import security
+	import app_blood
+}
