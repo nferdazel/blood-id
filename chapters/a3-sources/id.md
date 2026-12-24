@@ -96,7 +96,7 @@ Outputnya adalah:
 
 ## Lisensi
 
-Teks buku ini memakai CC BY-SA 4.0. Sample dan tools memakai MIT. Berkas `LICENSE` dan `LICENSE-CODE` di repositori ini menyimpan teks lisensi lengkap, dan lampiran ini tidak menyalinnya. Berkas repositori `docs/DECISIONS.md` (ADR-003) mencatat pilihan ini. Alasannya adalah `nim-id` dan `nimony-id` memakai pilihan yang sama.
+Teks buku ini memakai CC BY-SA 4.0. Sample dan tools memakai MIT. Berkas `LICENSE` dan `LICENSE-CODE` di repositori ini menyimpan teks lisensi lengkap, dan lampiran ini tidak menyalinnya. Berkas repositori `docs/DECISIONS.md` (ADR-003) mencatat pilihan ini.
 
 ## Samples
 

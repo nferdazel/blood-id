@@ -3,3 +3,15 @@
 Blood is a systems programming language. This book teaches it against one fixed release, `v0.0.21`, at commit `37743b769c9addf5c6ed0357caede6d6e8979992`.
 
 Every code sample is compiled and run by `tools/verify-samples.sh` at that pin. A sample that works only on another compiler version does not count.
+
+## Download and other editions
+
+The book is available as a [PDF](https://blood.qouver.com/en/Blood-A-Pinned-Guide.pdf) for reading offline, and in the [Indonesian edition](https://blood.qouver.com/). Source and issue tracker live at [github.com/nferdazel/blood-id](https://github.com/nferdazel/blood-id).
+
+## Copyright and source
+
+- Author: Fredianto
+- Version: {{< var version >}}
+- Book text: CC BY-SA 4.0. Code samples: MIT. The full license texts are in the `LICENSE` and `LICENSE-CODE` files of the repository.
+- Website: [blood.qouver.com](https://blood.qouver.com)
+- Bug reports: [github.com/nferdazel/blood-id/issues](https://github.com/nferdazel/blood-id/issues)
