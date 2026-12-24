@@ -79,7 +79,7 @@ Tanggal: 2026-12-24.
 - **Dasar:** pemilik mendelegasikan keputusan item terbuka ke Opus pada 2026-12-24. Opus memutuskan dan menilai risiko setiap item. Pemilik bisa membalik keputusan kapan saja.
 - **Status `frozen`:** bab dan lampiran dengan `tech_review` terisi dan sample yang lulus `./task verify` berstatus `frozen`. Berlaku untuk bab 2 sampai 20 dan lampiran A1 sampai A4, en dan id. Bab 1 tetap `planned` karena belum punya sample.
 - **Judul edisi Indonesia:** tetap judul Inggris "Blood: A Pinned Guide", sampai pemilik memutuskan lain. Kalau diganti, ubah `tools/stage-book.sh`, string health check di `ops/scripts/deploy-static.sh`, dan ADR ini.
-- **Commit lama tanpa tanda tangan:** 13 commit di `main` tidak ter-sign. Tanda tangan itu hilang saat filter-branch menghapus trailer. Versi bertanda tangan masih ada di `refs/original`. Menulis ulang `main` untuk men-sign ulang butuh force-push, dan branch protection melarangnya, jadi keputusannya: dibiarkan.
-- **`refs/original`:** tidak dihapus sekarang. Menghapusnya tidak bisa dibatalkan, dan butuh konfirmasi pemilik.
+- **Commit lama tanpa tanda tangan:** 13 commit di `main` tidak ter-sign. Tanda tangan itu hilang saat filter-branch menghapus trailer. Menulis ulang `main` untuk men-sign ulang butuh force-push, dan branch protection melarangnya, jadi keputusannya: dibiarkan.
+- **`refs/original`:** dihapus pada 2026-12-24 atas konfirmasi pemilik. Ref itu berisi 13 commit bertanda tangan yang sebelumnya hanya dicapai dari sana. Commit yang sama masih ditunjuk checkpoint Orca `refs/orca/checkpoints/...`, jadi objeknya belum hilang sampai checkpoint itu dihapus atau `git gc` dijalankan.
 - **Jumlah bab:** 20 bab dan 4 lampiran, final. Sesuai ADR-009.
 - **Bab 01:** tetap `planned`, tidak di-freeze. Aturan OUTLINE mensyaratkan sample sebelum freeze, dan bab 01 belum punya sample.
