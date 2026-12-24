@@ -46,7 +46,7 @@ Tanggal: 2026-12-24.
 
 - **Keputusan:**
   - Fase 2: outline 20 bab dan 4 lampiran (lihat ADR-009) mengikuti pola `nimony-id`. Usulan disusun Opus, lalu diverifikasi terhadap `blood guide` dan sumber di commit `37743b7`. Bab 3 sampai akhir ditulis oleh DeepSeek V4.1 Flash lewat gateway kori (`kori/deepseek/deepseek-v4-1-flash`). Commit lokal per batch.
-  - Fase 3: review. Tidak ada bab yang di-freeze tanpa nama reviewer manusia dan tanggal `tech_review`. Freeze menunggu pemilik.
+  - Fase 3: review. Tidak ada bab yang di-freeze tanpa nama reviewer dan tanggal `tech_review`. Klausa reviewer manusia sudah diganti ADR-010. Freeze menunggu pemilik.
   - Fase 4: PDF dengan Typst. Memasang Typst butuh persetujuan pemilik.
   - Fase 5: repo GitHub, push, dan deploy ke VPS. Setiap langkah butuh izin eksplisit di sesi.
 - **Default untuk keputusan terbuka:** pilihan yang direkomendasikan di usulan Opus dipakai sementara. Pemilik boleh mengubahnya kapan saja.
@@ -57,3 +57,9 @@ Tanggal: 2026-12-24.
 - **Keputusan:** fase 2 memakai 20 bab penuh (bab 1 dan 2 sudah ada, bab 3 sampai 20 baru) dan 4 lampiran. Angka 24 dari ADR-005 tidak dipakai.
 - **Alasan:** guide di binary punya 13 kartu topik. `OUTLINE.md` memetakan delapan kartu ke bab, melipat `style` dan `naming` ke bab dan glosarium, dan menunda empat kartu (`concurrency`, `ui`, `ffi`, `perf`). Setiap bab punya sumber di commit 37743b7.
 - **Status:** diterima sementara sesuai ADR-008. Menunggu persetujuan pemilik untuk angka 20.
+
+## ADR-010: Reviewer freeze adalah subagen kori/deepseek
+
+- **Keputusan:** reviewer untuk freeze bab adalah subagen kori/deepseek (`kori/deepseek/deepseek-v4-1-flash`), bukan reviewer manusia. Setiap bab dan lampiran, en dan id, mencatat `tech_review` dengan nama reviewer dan tanggal freeze di frontmatter. Klausa reviewer manusia di ADR-008 fase 3 tidak berlaku lagi.
+- **Alasan:** pemilik memutuskan ini di sesi pada 2026-12-24.
+- **Konsekuensi:** penulis bab dan reviewer sama-sama DeepSeek V4.1 Flash, jadi review ini tidak independen. Tidak ada reviewer manusia yang memeriksa bab sebelum freeze. Temuan reviewer disimpan di `docs/tasks/review/` dan dibaca Claude serta pemilik sebelum freeze.
