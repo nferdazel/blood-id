@@ -34,7 +34,9 @@ Setiap fakta di buku ini berlaku pada pin tersebut. Jika sebuah klaim belum dipe
 
 ## Pertanyaan terbuka
 
-Binary yang terpasang melaporkan `blood 0.0.21 (#6a1e4800, store vintage #84dcf744)`. Kami belum bisa mencocokkan hash `6a1e4800` dengan commit di `anomalyco/blood`. GitHub tidak mengembalikan commit untuk awalan itu. Sampai hal ini jelas, buku ini tidak menganggap hash tersebut bagian dari pin. Nomor versi `0.0.21` adalah nilai yang dipakai buku ini. [Open: hash not matched to a commit at the pin]
+Binary yang terpasang melaporkan `blood 0.0.21 (#6a1e4800, store vintage #84dcf744)`. Hash pertama menamai build binary, bukan commit git. `blood --json --version` mencetak nilai lengkap di field `compiler`. Pin adalah tag rilis dan commit-nya. [Verified at the pin: compiler/drive/cli.blood at 37743b7; Verified at the pin: run in this batch, $BLOOD --json --version]
+
+Cabang mana yang menghasilkan identitas ini, hash stage tertanam atau image digest, masih terbuka. [Open: compiler/emit/stage_ids.blood at 37743b7 has two branches]
 
 ## Yang tidak dibahas buku ini
 

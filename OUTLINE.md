@@ -304,7 +304,7 @@ New evidence from the pinned source. `compiler/drive/cli.blood:699-722` at `3774
 - **Option B:** as A, and also record the full identity with `blood --json --version`. Note: the source says the identity is "kept in the machine-wide cache", so this command may write outside `/tmp`. This draft did not run it.
 - **Option C:** keep it open until upstream confirms in writing.
 - **Recommendation:** A. It needs an owner-approved edit to ADR-001 and chapter 1. Which branch produced `6a1e4800` (embedded stage hashes or image digest) stays open.
-- **Status:** open. It needs an owner-approved edit to ADR-001 and to chapter 1.
+- **Status:** Closed by owner approval. Answer in ADR-001 and chapter 1. The branch that produced the identity is still open.
 
 ## F. Risks
 

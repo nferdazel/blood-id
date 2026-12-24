@@ -34,7 +34,9 @@ Every fact in this book holds at that pin. If a claim has not been checked at th
 
 ## An open question
 
-The installed binary reports `blood 0.0.21 (#6a1e4800, store vintage #84dcf744)`. We could not match the hash `6a1e4800` to a commit in `anomalyco/blood`. GitHub returns no commit for that prefix. Until this is resolved, the book does not treat the hash as part of the pin. The version number `0.0.21` is the value the book relies on. [Open: hash not matched to a commit at the pin]
+The installed binary reports `blood 0.0.21 (#6a1e4800, store vintage #84dcf744)`. The first hash names the binary build, not a git commit. `blood --json --version` prints the full value in its `compiler` field. The pin is the release tag and its commit. [Verified at the pin: compiler/drive/cli.blood at 37743b7; Verified at the pin: run in this batch, $BLOOD --json --version]
+
+Which branch produced this identity, embedded stage hashes or an image digest, is open. [Open: compiler/emit/stage_ids.blood at 37743b7 has two branches]
 
 ## What this book leaves out
 

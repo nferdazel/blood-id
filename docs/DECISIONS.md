@@ -8,7 +8,7 @@ Tanggal: 2026-12-24.
 - **Keputusan:** buku dikunci ke tag `v0.0.21`, commit `37743b769c9addf5c6ed0357caede6d6e8979992`.
 - **Alasan:** Blood masih pre-alpha. README-nya menulis: "will change a lot, with no backward compatibility before 1.0". Rilis v0.0.19, v0.0.20, dan v0.0.21 keluar dalam dua hari. Tanpa pin, buku cepat basi.
 - **Konsekuensi:** naik versi berarti bab perlu ditinjau ulang. Naik versi memerlukan ADR baru.
-- **Terbuka:** binary melaporkan hash build `#6a1e4800`, yang belum bisa dicocokkan dengan commit pin. GitHub tidak mengenali awalan itu. Lihat bab 1.
+- **Terjawab:** hash `#6a1e4800` adalah identitas build binary, bukan commit git (`compiler/drive/cli.blood` di 37743b7, baris 699 sampai 722). Cabang asal identitas masih terbuka. Lihat bab 1.
 
 ## ADR-002: Dua edisi, Indonesia dan Inggris, mengikuti nimony-id
 
