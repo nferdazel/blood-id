@@ -17,6 +17,9 @@ book:
     - chapters/03-files-namespaces-names/en.md
     - chapters/04-numbers-checked-arithmetic/en.md
     - chapters/05-strings-interpolation/en.md
+    - chapters/06-branches-loops/en.md
+    - chapters/07-structs-enums-derives/en.md
+    - chapters/08-pattern-matching/en.md
   search: true
   page-footer:
     left: "CC BY-SA 4.0 · code samples MIT"

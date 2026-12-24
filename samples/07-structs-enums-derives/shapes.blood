@@ -1,0 +1,29 @@
+// Syntax source: docs/guide/language.md and skills/blood/examples/tour.blood at commit 37743b7.
+namespace shapes_demo
+
+@derive(Copy, Eq)
+pub struct Point { x: i64, y: i64 = 0 }
+
+@derive(Copy, Eq)
+pub enum Shape {
+    Dot,
+    Line { a: u64, b: u64 },
+}
+
+type Percent = u64 where self <= 100
+
+pub fn to_u64(p: Percent) -> u64 { p }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let p = Point { x: 3 }
+    let q = Point { x: 3, y: 0 }
+    let same = p == q
+    let shape: Shape = .Line { a: 2, b: 5 }
+    let is_line = shape != Shape.Dot
+    let raw: u64 = 42
+    let checked = Percent.check(raw)
+    let value = match checked { .Some(v) => to_u64(v), .None => 0 }
+    std.sys.Stdio.write_out("same=$same\n")?
+    std.sys.Stdio.write_out("is_line=$is_line\n")?
+    std.sys.Stdio.write_out("value=$value\n")?
+}

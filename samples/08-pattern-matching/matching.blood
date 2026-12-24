@@ -1,0 +1,39 @@
+// Syntax source: skills/blood/examples/tour.blood and docs/guide/language.md at commit 37743b7.
+namespace matching_demo
+
+@derive(Copy, Eq)
+pub enum Shape { Dot, Line { a: u64, b: u64 } }
+
+pub fn area(s: Shape) -> u64 {
+    match s {
+        .Dot => 0,
+        .Line { a, b } => b - a,
+    }
+}
+
+pub fn unwrap_or(x: Option<u64>, d: u64) -> u64 {
+    let .Some(v) = x else { return d }
+    v
+}
+
+pub fn positive(x: Option<u64>) -> u64 {
+    match x {
+        .Some(v) if v > 0 => v,
+        .Some(_) => 0,
+        .None => 0,
+    }
+}
+
+pub fn sign(x: Option<u64>) -> u64 {
+    if x is .Some(v) { v } else { 0 }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let x: Option<u64> = .Some(7)
+    std.sys.Stdio.write_out("area=${area(.Line { a: 2, b: 5 })}\n")?
+    std.sys.Stdio.write_out("u=${unwrap_or(x, 0)}\n")?
+    std.sys.Stdio.write_out("miss=${unwrap_or(.None, 9)}\n")?
+    std.sys.Stdio.write_out("sign=${sign(x)}\n")?
+    std.sys.Stdio.write_out("pos=${positive(x)}\n")?
+    std.sys.Stdio.write_out("neg=${positive(.Some(0))}\n")?
+}

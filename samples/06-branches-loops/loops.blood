@@ -1,0 +1,23 @@
+// Syntax source: docs/guide/examples.blood at commit 37743b7.
+namespace loops_demo
+
+pub fn sum_to(n: u64) -> u64 {
+    loop (i: u64 = 0, acc: u64 = 0) {
+        if i > n { break acc }
+        continue(i + 1, acc + i)
+    }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let n: u64 = 2
+    let limit: u64 = 3
+    let label: str = if limit > n { "big" } else { "small" }
+    let matched: str = match n { 1 => "one", _ => "many" }
+    let total: u64 = 0
+    for i in 0..5 { total += i }
+    let sum = sum_to(4)
+    std.sys.Stdio.write_out("label=$label\n")?
+    std.sys.Stdio.write_out("matched=$matched\n")?
+    std.sys.Stdio.write_out("total=$total\n")?
+    std.sys.Stdio.write_out("sum=$sum\n")?
+}
