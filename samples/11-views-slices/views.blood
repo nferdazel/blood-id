@@ -1,0 +1,30 @@
+// Syntax source: docs/guide/ownership.md, docs/guide/bytes.md, and docs/guide/std.md at commit 37743b7.
+namespace views_demo
+
+pub struct Line {
+    qty: u64
+}
+
+/// A `view str` parameter borrows its caller's text.
+pub fn width(w: view str) -> u64 { w.len() }
+
+/// A `view T` parameter borrows its caller's value.
+pub fn qty_of(l: view Line) -> u64 { l.qty }
+
+/// A slice is a view into the lender.
+pub fn head(s: str) -> view str { s[0..2] }
+
+/// `.to_owned()` turns a view into an owned value.
+pub fn owned_head(s: str) -> str {
+    let w: view str = s[0..2]
+    w.to_owned()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text = "blood-id"
+    let l = Line { qty: 5 }
+    let tail = owned_head(text)
+    std.sys.Stdio.write_out("head=${head(text)} width=${width(text[0..3])}\n")?
+    std.sys.Stdio.write_out("qty=${qty_of(l)}\n")?
+    std.sys.Stdio.write_out("tail=$tail\n")?
+}

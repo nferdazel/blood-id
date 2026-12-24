@@ -1,0 +1,28 @@
+// Syntax source: docs/guide/ownership.md and skills/blood/examples/tour.blood at commit 37743b7.
+namespace ownership_demo
+
+pub struct Label {
+    text: str
+}
+
+/// A read parameter borrows the caller's value.
+pub fn size(v: Vec<u64>) -> u64 { v.len() }
+
+/// `mut` at the definition takes an exclusive borrow.
+pub fn bump(mut n: u64) { n += 1 }
+
+/// `move` at the definition takes ownership.
+pub fn take(move v: Vec<u64>) -> u64 { v.len() }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let xs: Vec<u64> = [1, 2, 3]
+    let n = 4
+    bump(mut n)
+    let a = Label { text: "blood" }
+    let b = a.clone()
+    std.sys.Stdio.write_out("size=${size(xs)}\n")?
+    std.sys.Stdio.write_out("n=$n\n")?
+    std.sys.Stdio.write_out("a=${a.text}\n")?
+    std.sys.Stdio.write_out("b=${b.text}\n")?
+    std.sys.Stdio.write_out("taken=${take(move xs)}\n")?
+}

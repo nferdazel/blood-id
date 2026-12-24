@@ -20,6 +20,9 @@ book:
     - chapters/06-branches-loops/en.md
     - chapters/07-structs-enums-derives/en.md
     - chapters/08-pattern-matching/en.md
+    - chapters/09-functions-methods-closures/en.md
+    - chapters/10-borrow-mut-move/en.md
+    - chapters/11-views-slices/en.md
   search: true
   page-footer:
     left: "CC BY-SA 4.0 · code samples MIT"
