@@ -48,7 +48,7 @@ book:
         href: "https://blood.qouver.com/"
   page-footer:
     left: "CC BY-SA 4.0 · code samples MIT"
-    right: "[PDF](https://blood.qouver.com/en/book-en.pdf) · [Bahasa Indonesia](https://blood.qouver.com/)"
+    right: "[PDF](https://blood.qouver.com/en/Blood-A-Pinned-Guide.pdf) · [Bahasa Indonesia](https://blood.qouver.com/)"
 
 format:
   html:
@@ -61,3 +61,11 @@ format:
     code-overflow: wrap
     include-before-body: assets/skip-link.html
     fig-cap-location: bottom
+  typst:
+    filters:
+      - ../../tools/typst-links.lua
+    toc-depth: 1
+    lang: en
+    template-partials:
+      - assets/typst/typst-show.typ
+    number-sections: true

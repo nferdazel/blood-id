@@ -40,7 +40,7 @@ stage_assets() {
   if [ "$lang" = "id" ]; then
     sed -e 's|^    toc-title: "On this page"$|    toc-title: "Di halaman ini"|' \
         -e 's|^    left: "CC BY-SA 4.0 · code samples MIT"$|    left: "CC BY-SA 4.0 · kode contoh MIT"|' \
-        -e 's|^    right: "\[PDF\](https://blood.qouver.com/en/book-en.pdf) · \[Bahasa Indonesia\](https://blood.qouver.com/)"$|    right: "[PDF](https://blood.qouver.com/book-id.pdf) · [English](https://blood.qouver.com/en/)"|' \
+        -e 's|^    right: "\[PDF\](https://blood.qouver.com/en/Blood-A-Pinned-Guide.pdf) · \[Bahasa Indonesia\](https://blood.qouver.com/)"$|    right: "[PDF](https://blood.qouver.com/Blood-A-Pinned-Guide.pdf) · [English](https://blood.qouver.com/en/)"|' \
         -e 's|^      - text: "Bahasa Indonesia"$|      - text: "English"|' \
         -e 's|^        href: "https://blood.qouver.com/"$|        href: "https://blood.qouver.com/en/"|' \
         "$stage/_quarto.yml" > "$stage/_quarto.yml.tmp"
@@ -56,8 +56,8 @@ stage_assets() {
 stage_assets en
 stage_assets id
 
-( cd "$root/.build/en" && "$QUARTO" render )
-( cd "$root/.build/id" && "$QUARTO" render )
+( cd "$root/.build/en" && "$QUARTO" render --to html )
+( cd "$root/.build/id" && "$QUARTO" render --to html )
 
 rm -rf "$root/public"
 mkdir -p "$root/public/en"

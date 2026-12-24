@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build both editions of the book as PDF with the Typst output of Quarto:
-#   public/book-id.pdf     -> Indonesian
-#   public/en/book-en.pdf  -> English
+#   public/Blood-A-Pinned-Guide.pdf     -> Indonesian
+#   public/en/Blood-A-Pinned-Guide.pdf  -> English
 #
 # The PDF files are build artifacts and stay under public/, which is git-ignored.
 # Chapter sources stay in chapters/NN-slug/{en,id}.md. Each language is staged
@@ -27,21 +27,6 @@ quarto_version="$("$QUARTO" --version 2>/dev/null | head -n 1)"
 for lang in en id; do
   stage_book "$lang"
 
-  # Add the Typst cover device to the staged project only. The tracked
-  # _quarto.yml is not changed.
-  cp "$root/tools/cover-device.typ" "$root/.build/$lang/cover-device.typ"
-  awk '
-    /^format:[[:space:]]*$/ && !done {
-      print
-      print "  typst:"
-      print "    include-in-header: cover-device.typ"
-      done = 1
-      next
-    }
-    { print }
-  ' "$root/.build/$lang/_quarto.yml" > "$root/.build/$lang/_quarto.yml.tmp"
-  mv "$root/.build/$lang/_quarto.yml.tmp" "$root/.build/$lang/_quarto.yml"
-
   ( cd "$root/.build/$lang" && "$QUARTO" render --to typst )
 done
 
@@ -63,13 +48,13 @@ en_pdf="$(find_pdf en)"
 id_pdf="$(find_pdf id)"
 
 mkdir -p "$root/public/en"
-cp "$id_pdf" "$root/public/book-id.pdf"
-cp "$en_pdf" "$root/public/en/book-en.pdf"
+cp "$id_pdf" "$root/public/Blood-A-Pinned-Guide.pdf"
+cp "$en_pdf" "$root/public/en/Blood-A-Pinned-Guide.pdf"
 
 # The page count is informational. Skip it when poppler is not installed,
 # so a host without pdfinfo (the VPS) still builds the PDFs.
 if command -v pdfinfo >/dev/null 2>&1; then
-  for pdf in "$root/public/book-id.pdf" "$root/public/en/book-en.pdf"; do
+  for pdf in "$root/public/Blood-A-Pinned-Guide.pdf" "$root/public/en/Blood-A-Pinned-Guide.pdf"; do
     pages="$(pdfinfo "$pdf" | awk -F': *' '/^Pages:/ { print $2 }')"
     printf '%s: %s pages\n' "$pdf" "$pages"
   done

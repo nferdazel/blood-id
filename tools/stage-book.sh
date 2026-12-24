@@ -41,6 +41,12 @@ stage_book() {
     mkdir -p "$stage/chapters/$slug"
     awk_strip_frontmatter "$src" > "$stage/chapters/$slug/$lang.md"
   done
+
+  mkdir -p "$stage/assets/typst"
+  cp "$root/assets/typst/typst-show.typ" "$stage/assets/typst/typst-show.typ"
+
+  # The Typst template reads the version from _variables.yml in its own project.
+  printf 'version: "%s"\n' "$(tr -d '[:space:]' < "$root/VERSION")" > "$stage/_variables.yml"
 }
 
 require_pairs() {
