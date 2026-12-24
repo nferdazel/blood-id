@@ -86,7 +86,7 @@ The sample runs `provide { std.sys.Clock.Fixed }` from `main`. In this run, `mai
 
 `service_wiring` is the refusal for a `provide` capability that a function cannot hold, or for a missing provider. `missing_provider` is the refusal for a layer that needs an unprovided service. [Verified at the pin: guide effects, "Diagnostic codes"]
 
-Whether `main` may `provide` a test layer such as `std.sys.Clock.Fixed` is open. The effects card says that roots include `main`. No pinned example does it from `main`. [Open: no pinned example provides a test layer from main; Verified at the pin: guide effects, "Services and provide"]
+The effects card names `main` as a root. It marks `provide { std.sys.Host }` as roots-only. The pinned examples use `provide { std.sys.Clock.Fixed }` only inside a `test` block. No pinned example provides `std.sys.Clock.Fixed` from `main`. [Verified at the pin: guide effects, "Services and provide"; Verified at the pin: docs/guide/examples.blood at 37743b7; Verified at the pin: run in this batch, grep -rn "Clock.Fixed" over the upstream examples and guide at 37743b7; Verified at the pin: sample services.blood]
 
 ## Checks
 

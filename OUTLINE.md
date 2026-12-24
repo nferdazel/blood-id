@@ -42,7 +42,7 @@ Each entry gives: slug, English title, Indonesian title, job, prerequisites, pla
 - **Prerequisites:** none
 - **Samples:** none
 - **Evidence:** `README.md:14`, `README.md:17` at `37743b7`; release record `v0.0.21`.
-- **Status:** drafting (draft 2026-12-24). Unchanged. See question E4 for the hash section.
+- **Status:** planned. Chapter 1 has no sample, so its status is not drafting (PHASE2-RULES.md, section "Frontmatter"). See question E4 for the hash section.
 
 #### Chapter 2: The Pinned Toolchain
 - **Slug:** `02-pinned-toolchain`

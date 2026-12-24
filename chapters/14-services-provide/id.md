@@ -86,7 +86,7 @@ Sample menjalankan `provide { std.sys.Clock.Fixed }` dari `main`. Pada run ini, 
 
 `service_wiring` adalah penolakan untuk kapabilitas `provide` yang tidak bisa dipegang fungsi, atau untuk provider yang tidak ada. `missing_provider` adalah penolakan untuk layer yang membutuhkan service yang tidak disediakan. [Verified at the pin: guide effects, "Diagnostic codes"]
 
-Apakah `main` boleh `provide` layer test seperti `std.sys.Clock.Fixed` masih terbuka. Kartu effects menyebut bahwa root termasuk `main`. Tidak ada contoh di pin yang melakukannya dari `main`. [Open: no pinned example provides a test layer from main; Verified at the pin: guide effects, "Services and provide"]
+Kartu effects menyebut `main` sebagai root. Kartu itu menandai `provide { std.sys.Host }` sebagai roots-only. Contoh di pin memakai `provide { std.sys.Clock.Fixed }` hanya di dalam blok `test`. Tidak ada contoh di pin yang menyediakan `std.sys.Clock.Fixed` dari `main`. [Verified at the pin: guide effects, "Services and provide"; Verified at the pin: docs/guide/examples.blood at 37743b7; Verified at the pin: run in this batch, grep -rn "Clock.Fixed" over the upstream examples and guide at 37743b7; Verified at the pin: sample services.blood]
 
 ## Cek
 

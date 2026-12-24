@@ -44,7 +44,7 @@ Both files use the same sections in the same order.
 Every paragraph that states a fact about Blood ends with exactly one tag in square brackets. Keep tags in English in both files.
 
 - `[Verified at the pin: sample <file name>]`: the sample in this chapter ran with exit 0 and shows the fact.
-- `[Verified at the pin: guide <topic>, "<exact section heading>"]`: the `blood guide <topic>` output at the pin shows the fact. The topic must appear in `docs/guide/topics.tsv` at the pin.
+- `[Verified at the pin: guide <topic>, "<exact section heading>"]`: the `blood guide <topic>` output at the pin shows the fact. The topic must be a row of `docs/guide/topics.tsv` at the pin, or a reserved topic named in that file's header (`overview`, `std`, `list`). For a card without markdown headings, `<exact section heading>` is the label at the start of a line, before the first `(` or `:`. Examples: `std.Vec<T>`, `5 core laws`.
 - `[Verified at the pin: <path> at 37743b7]`: a file at commit `37743b7` shows the fact. `<path>` is the path inside the upstream repository, for example `skills/blood/examples/bytes.blood`. Never cite a local `/tmp/` path in a chapter or appendix.
 - `[Verified at the pin: run in this batch, <command>]`: a command run in this batch, outside `samples/`, showed the fact. Give the exact command in the tag. Use this only for a scratch run, such as a negative program that records a diagnostic.
 - `[Stated by the project: <source>]`: README or website says it, and we did not test it. Never use this tag to justify a rule the reader must follow.
@@ -64,7 +64,7 @@ The verifier checks exit code 0 for one file in `samples/*/`. It does not check 
 ## Samples
 
 - One file, one `namespace`, one `pub fn main()`. Use the form the upstream example at 37743b7 uses for `main`.
-- `$BLOOD run FILE` exits 0. Run `$BLOOD check FILE` too, and it must exit 0.
+- `$BLOOD run FILE` exits 0. Do not run `$BLOOD check` on a loose sample file. At the pin it needs a package or workspace, and it exits 2 otherwise. Do not claim a `check` result for a loose sample.
 - No stdin read. No network. No real file writes. If the sample needs files, use `provide { std.sys.MemFs }`.
 - No `test` blocks.
 - Under 60 lines.
