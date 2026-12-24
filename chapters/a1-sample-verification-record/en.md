@@ -69,8 +69,8 @@ SUMMARY 17/17 passed, 0 failed
 | 15 | Collections: Vec, Map, and Set | `samples/15-collections/collections.blood` | drafting |
 | 16 | Bytes and UTF-8 | `samples/16-bytes-utf8/bytes.blood` | drafting |
 | 17 | Files, Standard Input, and Exit Codes | `samples/17-files-stdin-exit/files.blood` | drafting |
-| 18 | Packages and the Project Commands | none yet | not written |
-| 19 | Tests and Test Layers | none yet | not written |
+| 18 | Packages and the Project Commands | none yet | planned |
+| 19 | Tests and Test Layers | none yet | planned |
 | 20 | Traps and Current Gaps | `samples/20-traps-current-gaps/gaps.blood` | drafting |
 
 The verifier runs only `blood run` on files at depth 2 and does not run package or `test` commands. An owner-approved change to the verifier is needed first.

@@ -29,6 +29,8 @@ book:
     - chapters/15-collections/en.md
     - chapters/16-bytes-utf8/en.md
     - chapters/17-files-stdin-exit/en.md
+    - chapters/18-packages-project-commands/en.md
+    - chapters/19-tests-test-layers/en.md
     - chapters/20-traps-current-gaps/en.md
   appendices:
     - chapters/a1-sample-verification-record/en.md

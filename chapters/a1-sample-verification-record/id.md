@@ -69,8 +69,8 @@ SUMMARY 17/17 passed, 0 failed
 | 15 | Koleksi: Vec, Map, dan Set | `samples/15-collections/collections.blood` | drafting |
 | 16 | Byte dan UTF-8 | `samples/16-bytes-utf8/bytes.blood` | drafting |
 | 17 | Berkas, Input Standar, dan Kode Keluar | `samples/17-files-stdin-exit/files.blood` | drafting |
-| 18 | Paket dan Perintah Proyek | none yet | not written |
-| 19 | Test dan Lapisan Test | none yet | not written |
+| 18 | Paket dan Perintah Proyek | none yet | planned |
+| 19 | Test dan Lapisan Test | none yet | planned |
 | 20 | Jebakan dan Celah Saat Ini | `samples/20-traps-current-gaps/gaps.blood` | drafting |
 
 Verifier hanya menjalankan `blood run` pada berkas di kedalaman 2 dan tidak menjalankan perintah package atau `test`. Perubahan verifier yang disetujui pemilik diperlukan lebih dulu.

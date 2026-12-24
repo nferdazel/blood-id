@@ -1,0 +1,78 @@
+---
+chapter: 19
+title: Tests and Test Layers
+job: Write `test` blocks with `assert`, replace host services with test layers such as `std.sys.MemFs`, and run them with `blood test`.
+blood_version: 0.0.21
+blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+toolchain: $BLOOD_HOME
+status: planned
+tech_review:
+editorial_pass:
+samples: []
+glossary_added: []
+---
+
+# Tests and Test Layers
+
+## What this chapter is for
+
+This chapter covers test blocks, assertions, test layers, and the `blood test` command. Chapter 14 supplies `provide`, and chapter 18 supplies packages. This chapter has no sample, because the verifier runs single files only. Every claim about test blocks, test layers, and `blood test` is under "Not run by this book".
+
+## Test blocks and `assert`
+
+A `test` block checks behavior with `assert`. The rules are under "Not run by this book".
+
+## Test layers
+
+A test layer replaces a host service, such as `std.sys.MemFs`. The layers are under "Not run by this book".
+
+## Run tests with `blood test`
+
+`blood test` runs the tests. Its flags are under "Not run by this book".
+
+## Samples
+
+This chapter has no sample yet.
+
+## Not run by this book
+
+`test "name" { ... }` in `*_tests.blood` is a test block in the `tests` batch. It allows `provide { ... }` and `?`. [Verified at the pin: guide testing, "Tests and assertions"]
+
+An `assert <bool>` uses `RecordAsserts` in tests. A helper that uses it needs `needs { std.test.Asserts }`. Elsewhere `assert` traps. The comparison `a == b` can show both values. [Verified at the pin: guide testing, "Tests and assertions"]
+
+The helpers are `std.test.assert_eq(label, got, want)` and `fail_msg(label)`. `dbg(expr)` returns the value and prints to stderr. It does nothing on Wasm and is stripped in `--release` with `dbg_in_release`. [Verified at the pin: guide testing, "Tests and assertions"]
+
+`provide { std.sys.MemFs }` keeps `std.sys.Fs` in memory. An owned `std.r#test.MemFs.new()` has `write`, `read_text`, `list`, and `remove_tree`. [Verified at the pin: guide testing, "Test layers"]
+
+`std.r#test.TempDir` is a linear disk layer. The methods `new()`, `with_prefix(p)`, and `new_in(base, p)` need `Fs`, and the first two also need `Env`. They fail `IoError`. The layer also has `t.path()`, `t.join(rel)`, `close(move t)`, and `keep(move t) -> str`. [Verified at the pin: guide testing, "Test layers"]
+
+Each `provide` gets fresh state for `std.sys.Clock.Test`, `Env.Test`, and `Stdio.Capture`. The controls are `Clock.TestControl`, `Env.TestControl`, and `Stdio.CaptureControl`. [Verified at the pin: guide testing, "Test layers"]
+
+The stateless layers are `Clock.Fixed`, `Stdio.{Null,BrokenPipe,Full}`, `Random.Fixed`, and `Fs.Empty`. [Verified at the pin: guide testing, "Test layers"]
+
+Put tests in a sibling `foo_tests.blood`. The names `*_spec.blood` and `tests.blood`, and inline `test` blocks, also work. Without `batches`, test files go in their own batch that builds skip. [Verified at the pin: guide packages, "Workspace and tests"]
+
+With `batches`, declare `Batch { name: "tests", marks: [.Test, .Leaf], include: [...], exclude: [...] }`. The first batch that matches a file claims it. [Verified at the pin: guide packages, "Workspace and tests"]
+
+`TARGET...` runs the sibling `*_tests.blood` and 1-hop callers for a non-test file. `--all-reaching` widens the set. [Verified at the pin: guide testing, "`blood test` flags"]
+
+`-k TEXT` filters tests by name, and `--list` lists them only. [Verified at the pin: guide testing, "`blood test` flags"]
+
+`--replay TOKEN` replays a `bt1_` token. [Verified at the pin: guide testing, "`blood test` flags"]
+
+`--dev` is the default at `-O0`. `--release` uses `-O3`. [Verified at the pin: guide testing, "`blood test` flags"]
+
+`--show-output`, `--slowest N`, `--last`, `--failed`, and `--update` control output and report runs. `--update` can alter sources. [Verified at the pin: guide testing, "`blood test` flags"]
+
+`blood test` exits `2` when no test matches. [Verified at the pin: guide testing, "`blood test` flags"]
+
+Outside a `package.blood` or `workspace.blood` tree, `check`, `test`, and `build` exit 2 with `no_project`. [Verified at the pin: guide traps, "CLI and refusals"]
+
+## Checks
+
+1. From the repository root, run `./task verify`. Expected: `SUMMARY 17/17 passed, 0 failed`, exit code 0.
+2. Run `./task check`. Expected: exit code 0, and both editions render.
+
+## Chapter checklist
+
+draft 2026-12-24
