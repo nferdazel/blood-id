@@ -41,3 +41,19 @@ Tanggal: 2026-12-24.
 
 - **Keputusan:** `git init`, lalu satu commit lokal. Pemilik menyetujui commit lokal pada 2026-12-24. Remote GitHub dan push tetap menunggu persetujuan pemilik.
 - **Alasan:** aturan kerja pemilik melarang commit dan push tanpa izin eksplisit. Commit lokal bisa dibatalkan, push tidak.
+
+## ADR-008: Fase berikutnya dan batas persetujuan
+
+- **Keputusan:**
+  - Fase 2: outline 20 bab dan 4 lampiran (lihat ADR-009) mengikuti pola `nimony-id`. Usulan disusun Opus, lalu diverifikasi terhadap `blood guide` dan sumber di commit `37743b7`. Bab 3 sampai akhir ditulis oleh DeepSeek V4.1 Flash lewat gateway kori (`kori/deepseek/deepseek-v4-1-flash`). Commit lokal per batch.
+  - Fase 3: review. Tidak ada bab yang di-freeze tanpa nama reviewer manusia dan tanggal `tech_review`. Freeze menunggu pemilik.
+  - Fase 4: PDF dengan Typst. Memasang Typst butuh persetujuan pemilik.
+  - Fase 5: repo GitHub, push, dan deploy ke VPS. Setiap langkah butuh izin eksplisit di sesi.
+- **Default untuk keputusan terbuka:** pilihan yang direkomendasikan di usulan Opus dipakai sementara. Pemilik boleh mengubahnya kapan saja.
+- **Alasan:** fase 2 dan 3 bisa jalan tanpa pertanyaan tambahan. Fase 4 dan 5 mengeluarkan artefak atau mengubah sistem di luar mesin, jadi aksinya tidak boleh berjalan tanpa persetujuan.
+
+## ADR-009: Cakupan fase 2
+
+- **Keputusan:** fase 2 memakai 20 bab penuh (bab 1 dan 2 sudah ada, bab 3 sampai 20 baru) dan 4 lampiran. Angka 24 dari ADR-005 tidak dipakai.
+- **Alasan:** guide di binary punya 13 kartu topik. `OUTLINE.md` memetakan delapan kartu ke bab, melipat `style` dan `naming` ke bab dan glosarium, dan menunda empat kartu (`concurrency`, `ui`, `ffi`, `perf`). Setiap bab punya sumber di commit 37743b7.
+- **Status:** diterima sementara sesuai ADR-008. Menunggu persetujuan pemilik untuk angka 20.
