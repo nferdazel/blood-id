@@ -1,0 +1,13 @@
+// Syntax source: docs/guide/effects.md and docs/guide/overview.md at commit 37743b7.
+namespace services_demo
+
+/// `stamp` declares the `std.sys.Clock` service in its signature.
+pub fn stamp() -> u64 needs { std.sys.Clock } {
+    std.sys.Clock.now()
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    provide { std.sys.Clock.Fixed } {
+        std.sys.Stdio.write_out("now=${stamp()}\n")?
+    }
+}

@@ -23,6 +23,9 @@ book:
     - chapters/09-functions-methods-closures/en.md
     - chapters/10-borrow-mut-move/en.md
     - chapters/11-views-slices/en.md
+    - chapters/12-linear-defer/en.md
+    - chapters/13-failures-as-values/en.md
+    - chapters/14-services-provide/en.md
   search: true
   page-footer:
     left: "CC BY-SA 4.0 · code samples MIT"

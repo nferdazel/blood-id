@@ -1,0 +1,39 @@
+// Syntax source: docs/guide/effects.md namespace docs.guide.effects and docs/guide/std.md at commit 37743b7.
+namespace failures_demo
+
+@derive(Copy, Show) struct TooBig { n: u64 }
+
+pub fn checked(n: u64) -> u64 fails { TooBig } {
+    if n > 100 { fail TooBig { n } } else { n }
+}
+
+pub fn defaulted(x: u64) -> u64 {
+    let a = try { checked(x)? } catch { TooBig { .. } => 100 }
+    a + (checked(x) ?? 100)
+}
+
+pub fn propagate(x: u64) -> u64 fails { TooBig } {
+    let v = checked(x)?
+    v
+}
+
+pub fn as_result(x: u64) -> Result<u64, TooBig> {
+    try checked(x)
+}
+
+pub fn maybe(n: u64) -> Option<u64> {
+    if n > 0 { .Some(n) } else { .None }
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let ok = checked(50) ?? 0
+    let handled = defaulted(200)
+    let kept = propagate(30) ?? 0
+    let r = as_result(200)
+    let o = maybe(7)
+    let none: Option<u64> = .None
+    std.sys.Stdio.write_out("ok=$ok\n")?
+    std.sys.Stdio.write_out("handled=$handled kept=$kept\n")?
+    std.sys.Stdio.write_out("is_err=${r.is_err()} is_some=${o.is_some()}\n")?
+    std.sys.Stdio.write_out("maybe=${o.unwrap_or(0)} default=${none ?? 9}\n")?
+}

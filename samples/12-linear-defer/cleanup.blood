@@ -1,0 +1,27 @@
+// Syntax source: docs/guide/ownership.md, docs/guide/effects.md, and skills/blood/examples/defer.blood at commit 37743b7.
+namespace linear_defer_demo
+
+/// `defer` actions run in reverse order on a normal exit.
+pub fn logged(mut log: Vec<u64>, should_fail: bool) fails { std.NotFound } {
+    defer log.push(1)
+    defer log.push(2)
+    errdefer log.push(3)
+    if should_fail { fail std.NotFound {} }
+}
+
+/// A `std.os.Fd` is `linear`. `close_quiet` consumes it once.
+fn write_note(path: str, text: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let fd: std.os.Fd = std.sys.Fs.open(path, std.sys.OpenHow.Truncate)?
+    defer std.sys.Fs.close_quiet(move fd)
+    std.sys.Fs.write_all(fd, text)?
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.NotFound } {
+    let log: Vec<u64> = []
+    logged(mut log, false)?
+    provide { std.sys.MemFs } {
+        write_note("/note.txt", "cleanup")?
+        std.sys.Stdio.write_out("note=${std.sys.Fs.read_text("/note.txt")?}\n")?
+    }
+    std.sys.Stdio.write_out("log=${log[0]} ${log[1]}\n")?
+}
