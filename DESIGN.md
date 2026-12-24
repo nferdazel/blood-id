@@ -1,6 +1,6 @@
 # Design direction: *Blood: A Pinned Guide*
 
-This book uses the palette and type of the `nimony-id` design, so the two books read as one series. The values are copied here. Nothing links to the other repository.
+This book uses the palette and type of the sibling book design, so the books read as one series. The values are copied here. Nothing links to another repository.
 
 Dial: ENERGY 1 / RHYTHM 1 / MOTION 1. Reason: this is a reference book for long reading on a laptop and on paper. Nothing on the page should pull attention away from the text.
 

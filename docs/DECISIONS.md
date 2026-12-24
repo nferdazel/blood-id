@@ -10,16 +10,16 @@ Tanggal: 2026-12-24.
 - **Konsekuensi:** naik versi berarti bab perlu ditinjau ulang. Naik versi memerlukan ADR baru.
 - **Terjawab:** hash `#6a1e4800` adalah identitas build binary, bukan commit git (`compiler/drive/cli.blood` di 37743b7, baris 699 sampai 722). Cabang asal identitas masih terbuka. Lihat bab 1.
 
-## ADR-002: Dua edisi, Indonesia dan Inggris, mengikuti nimony-id
+## ADR-002: Dua edisi, Indonesia dan Inggris, mengikuti repositori buku sejenis
 
 - **Keputusan:** setiap bab punya `en.md` dan `id.md` dengan frontmatter dan daftar sample yang sama.
-- **Alasan:** pola yang sudah dipakai `nim-id` dan `nimony-id`, dan sudah teruji.
+- **Alasan:** pola yang sudah dipakai repositori buku sejenis, dan sudah teruji.
 - **Konsekuensi:** perubahan bab harus menyentuh dua file sekaligus.
 
 ## ADR-003: Lisensi
 
 - **Keputusan:** teks buku CC BY-SA 4.0. Sample dan tools MIT.
-- **Alasan:** sama dengan `nim-id` dan `nimony-id`.
+- **Alasan:** sama dengan repositori buku sejenis.
 
 ## ADR-004: Judul kerja
 
@@ -45,7 +45,7 @@ Tanggal: 2026-12-24.
 ## ADR-008: Fase berikutnya dan batas persetujuan
 
 - **Keputusan:**
-  - Fase 2: outline 20 bab dan 4 lampiran (lihat ADR-009) mengikuti pola `nimony-id`. Usulan disusun Opus, lalu diverifikasi terhadap `blood guide` dan sumber di commit `37743b7`. Bab 3 sampai akhir ditulis oleh DeepSeek V4.1 Flash lewat gateway kori (`kori/deepseek/deepseek-v4-1-flash`). Commit lokal per batch.
+  - Fase 2: outline 20 bab dan 4 lampiran (lihat ADR-009) mengikuti pola repositori buku sejenis. Usulan disusun Opus, lalu diverifikasi terhadap `blood guide` dan sumber di commit `37743b7`. Bab 3 sampai akhir ditulis oleh DeepSeek V4.1 Flash lewat gateway kori (`kori/deepseek/deepseek-v4-1-flash`). Commit lokal per batch.
   - Fase 3: review. Tidak ada bab yang di-freeze tanpa nama reviewer dan tanggal `tech_review`. Klausa reviewer manusia sudah diganti ADR-010. Freeze menunggu pemilik.
   - Fase 4: PDF dengan Typst. Memasang Typst butuh persetujuan pemilik.
   - Fase 5: repo GitHub, push, dan deploy ke VPS. Setiap langkah butuh izin eksplisit di sesi.
@@ -66,8 +66,8 @@ Tanggal: 2026-12-24.
 
 ## ADR-011: Deploy statis blood.qouver.com di qouver1
 
-- **Keputusan:** situs buku di-deploy sebagai situs statis ke `qouver1`, mengikuti `nim-id` dan `nimony-id`. Pemicunya webhook `https://api.qouver.com/hooks/blood-id` (event `push`). Script `ops/scripts/deploy-static.sh` menunggu check `Gate` untuk SHA itu sebelum build. Setelah build, health check ke `https://blood.qouver.com/` menentukan symlink `web`. Kalau gagal, symlink dikembalikan.
-- **Target:** hanya `qouver1`, tempat webhook dan deploy `nim-id` dan `nimony-id` berjalan. `qouver2` adalah standby dan tidak ikut.
+- **Keputusan:** situs buku di-deploy sebagai situs statis ke `qouver1`, mengikuti repositori buku sejenis. Pemicunya webhook `https://api.qouver.com/hooks/blood-id` (event `push`). Script `ops/scripts/deploy-static.sh` menunggu check `Gate` untuk SHA itu sebelum build. Setelah build, health check ke `https://blood.qouver.com/` menentukan symlink `web`. Kalau gagal, symlink dikembalikan.
+- **Target:** hanya `qouver1`, tempat webhook dan deploy repositori buku sejenis berjalan. `qouver2` adalah standby dan tidak ikut.
 - **Setup server:** `ops/scripts/setup-vps.sh` dijalankan sekali sebagai root di `qouver1`, atas permintaan pemilik pada 2026-12-24. AGENTS.md melarang `sudo`. Pemilik belum mengubah aturan itu, jadi pengecualian ini hanya berlaku untuk perintah tersebut.
 - **Secret:** secret webhook hanya ada di `webhook.json` di server (mode 600) dan di konfigurasi hook GitHub. Tidak ada di repo.
 - **Perubahan terkait:** `tools/build-pdf.sh` melewati penghitungan halaman kalau `pdfinfo` tidak ada. Server tidak punya poppler. PDF tetap dibuat dan disalin.
@@ -86,9 +86,9 @@ Tanggal: 2026-12-24.
 
 ## ADR-013: Desain situs blood.qouver.com mengikuti sibling
 
-- **Keputusan:** `blood.qouver.com` memakai desain yang sama dengan `nimony.qouver.com` dan `nim.qouver.com`. Berkas `assets/ku.css` disalin tanpa perubahan dari `nimony-id`, dengan SHA-256 `231e92a061ec3b9e459848f9ebcf27d8e5fa2305a501b3b3517e5d7bb4597b5a`. Tiap halaman memuat skip link, sidebar dock, footer dengan tautan PDF dan bahasa, CSS berversi (`?v=`), dan halaman 404 yang disalin dari sibling dengan judul Blood.
+- **Keputusan:** `blood.qouver.com` memakai desain yang sama dengan situs buku sejenis. Berkas `assets/ku.css` disalin tanpa perubahan dari repositori buku sejenis, dengan SHA-256 `231e92a061ec3b9e459848f9ebcf27d8e5fa2305a501b3b3517e5d7bb4597b5a`. Tiap halaman memuat skip link, sidebar dock, footer dengan tautan PDF dan bahasa, CSS berversi (`?v=`), dan halaman 404 yang disalin dari sibling dengan judul Blood.
 - **Alasan:** situs sebelumnya memakai tema Bootstrap bawaan Quarto, sehingga tidak seragam dengan dua situs buku lain di Qouver.
-- **Konsekuensi:** `tools/build-site.sh` gagal jika ada halaman tanpa `assets/ku.css?v=` atau tanpa skip link. Jika `ku.css` diperbarui, salin ulang dari `nimony-id`, perbarui hash di ADR ini, dan jalankan ulang build.
+- **Konsekuensi:** `tools/build-site.sh` gagal jika ada halaman tanpa `assets/ku.css?v=` atau tanpa skip link. Jika `ku.css` diperbarui, salin ulang dari repositori buku sejenis, perbarui hash di ADR ini, dan jalankan ulang build.
 - **PDF:** PDF memakai `assets/typst/typst-show.typ` dari sibling dengan metadata Blood. Ukuran trim 178 x 233 mm. Sampul menampilkan pin Blood (`37743b7`) dan versi dari `VERSION`. `tools/cover-device.typ` dihapus. Nama PDF mengikuti sibling: `Blood-A-Pinned-Guide.pdf` di akar dan di `en/`. Paket `orange-book` 0.7.1 berasal dari instalasi Quarto yang dipin. Tidak ada dependency baru. Nama lama `book-id.pdf` dan `book-en.pdf` sudah tidak ada. Situs live tidak punya tautan PDF ke nama lama itu.
 - **Verifikasi:** `./task gate` keluar 0 dengan `gate ok`. `./task verify` keluar 0 dengan `SUMMARY 23/23 passed, 0 failed`. `tools/build-site.sh` keluar 0. `tools/build-pdf.sh` keluar 0 dengan 112 halaman (Indonesia) dan 109 halaman (English), ukuran 504.567 x 660.472 pt (178 x 233 mm).
 - **Status:** diterima pemilik (2026-12-24).

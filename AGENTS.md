@@ -7,7 +7,7 @@ Guide for AI agents that work in this repository.
 A bilingual book (Indonesian and English) that teaches the Blood language. The book is pinned to one Blood toolchain release. Every claim about compiler behavior must hold at that pin.
 
 - Pin: Blood `v0.0.21`, commit `37743b769c9addf5c6ed0357caede6d6e8979992`.
-- Model: the same as `nimony-id`. One fixed toolchain, and every sample runs against it.
+- Model: the same as the sibling book repositories. One fixed toolchain, and every sample runs against it.
 
 ## Read first
 
