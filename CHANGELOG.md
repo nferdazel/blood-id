@@ -19,7 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
-- The site uses the same design file, skip link, and footer as `nim-id` and `nimony-id`.
+- The site uses the same design file, skip link, and footer as the sibling book sites.
 - The PDF uses the same print layout, with the version and the commit pin on the cover.
 - The PDF files are named `Blood-A-Pinned-Guide.pdf`.
 - The preface lists the author, the version, the source, and the issue tracker.

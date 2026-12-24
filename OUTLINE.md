@@ -21,7 +21,7 @@
 - Blood's first-party packages (`csv`, `http`, `regex`, and the rest). Using one needs `blood pkg add`, which fetches over the network.
 - Any claim that rests only on the README or the website.
 
-**Pattern copied:** `nimony-id/OUTLINE.md` (job, prerequisites, status, proof gate, appendices under `chapters/aN-slug/`), `nimony-id/CHAPTER_TEMPLATE.md` (six sections, frontmatter, definition of done), and the bilingual pair from `nim-id`. One change: the frontmatter keys are `blood_version` and `blood_commit`, as chapters 1 and 2 already use.
+**Pattern copied:** `<sibling repo>/OUTLINE.md` (job, prerequisites, status, proof gate, appendices under `chapters/aN-slug/`), `<sibling repo>/CHAPTER_TEMPLATE.md` (six sections, frontmatter, definition of done), and the bilingual pair from the sibling book repositories. One change: the frontmatter keys are `blood_version` and `blood_commit`, as chapters 1 and 2 already use.
 
 **Ordering rule:** a chapter uses only concepts from the chapters listed as its prerequisites.
 
@@ -248,7 +248,7 @@ The appendices live under `chapters/aN-slug/` with an `en.md`/`id.md` pair. `_qu
 - **Appendix C: Sources and References** (`a3-sources`, Indonesian: Sumber dan Referensi). The citation address at `37743b7`, the guide cards, the upstream files cited, the release record, and the licences.
 - **Appendix D: Glossary** (`a4-glossary`, Indonesian: Glosarium). Terms with a special meaning (view, holder, origin, linear, service, layer, provide, trap, refusal). Mirrors a `GLOSSARY.md`, which does not exist yet.
 
-Not proposed: a delta table like nimony-id Appendix A. Blood has no predecessor language that this book assumes.
+Not proposed: a delta table like Appendix A of the sibling book repositories. Blood has no predecessor language that this book assumes.
 
 ## D. Dropped and deferred topics
 
@@ -274,7 +274,7 @@ Not proposed: a delta table like nimony-id Appendix A. Blood has no predecessor 
 
 ### E1. Indonesian subtitle and edition title
 
-- **Option A:** keep the main title `Blood: A Pinned Guide` in both editions. Indonesian subtitle: "Belajar bahasanya pada satu rilis yang tetap". This matches `DESIGN.md:45` and the nimony-id rule.
+- **Option A:** keep the main title `Blood: A Pinned Guide` in both editions. Indonesian subtitle: "Belajar bahasanya pada satu rilis yang tetap". This matches `DESIGN.md:45` and the rule in the sibling book repositories.
 - **Option B:** an Indonesian edition title, for example "Blood: Panduan Berpin", with a subtitle "Belajar Blood pada satu rilis yang tetap". This needs a change to `DESIGN.md:45`.
 - **Option C:** keep the main title. Use the subtitle "Belajar Blood pada rilis v0.0.21". It names the pin, and it goes stale on a pin change.
 - **Recommendation:** A. It needs no design change and keeps the series rule.
@@ -282,7 +282,7 @@ Not proposed: a delta table like nimony-id Appendix A. Blood has no predecessor 
 
 ### E2. Cover device
 
-- **Option A:** the nimony-id device with this book's commit: one hairline per character of `37743b769c9addf5c6ed0357caede6d6e8979992`, with the seventh tick taller in the accent color and `37743b7` beneath. The device means "the pin", and the ticks differ because the commit differs.
+- **Option A:** the device from the sibling book repositories with this book's commit: one hairline per character of `37743b769c9addf5c6ed0357caede6d6e8979992`, with the seventh tick taller in the accent color and `37743b7` beneath. The device means "the pin", and the ticks differ because the commit differs.
 - **Option B:** a release device: the version string `0.0.21` set in the title serif, with one accent hairline under it. It names the release, which is what the book pins.
 - **Option C:** no device. Type and palette only, as `DESIGN.md` says today.
 - **Recommendation:** A. It reuses a proven layout, and `DESIGN.md` asks for a device. B is the alternative if the owner wants the two covers to look different at a glance.
@@ -350,20 +350,20 @@ No chapter sample for chapters 3 to 20 has been run. Every label above is "Verif
 - `tools/verify-samples.sh`
 - `_quarto.yml` (first 40 lines)
 - `VERSION`
-- `../nimony-id/OUTLINE.md`
-- `../nimony-id/CHAPTER_TEMPLATE.md`
-- `../nimony-id/DEVIATIONS.md`
-- `../nimony-id/DESIGN.md` (lines 1 to 20, and a grep for "cover")
-- `../nimony-id/_quarto.yml`, `../nimony-id/index.id.qmd` (grep for "title")
-- `../nim-id/README.md`
+- `<sibling repo>/OUTLINE.md`
+- `<sibling repo>/CHAPTER_TEMPLATE.md`
+- `<sibling repo>/DEVIATIONS.md`
+- `<sibling repo>/DESIGN.md` (lines 1 to 20, and a grep for "cover")
+- `<sibling repo>/_quarto.yml`, `<sibling repo>/index.id.qmd` (grep for "title")
+- `<sibling repo>/README.md`
 - Upstream at `37743b7`, saved under `/tmp/blood-src/`: `README.md`, `.github/SECURITY.md`, `docs/guide/{README.md,topics.tsv,examples.blood,language.md,ownership.md,effects.md,bytes.md,packages.md,concurrency.md,testing.md,ui.md,perf.md,ffi.md,style.md,naming.md,traps.md}`, `skills/blood/examples/{byte_keys,bytes,concurrency,defer,filter,hello,idioms,ints,io,memfs,par_bytes_tests,smoke,top3,tour}.blood`, `skills/blood/examples/cli/main.blood`, `compiler/drive/cli.blood`, `compiler/emit/stage_ids.blood`.
 
 ### Commands run (exact)
 
 ```sh
 cd <repo root> && cat AGENTS.md docs/DECISIONS.md docs/phase1-report.md; ls -R . | head -80
-cd <projects dir> && cat blood-id/OUTLINE.md blood-id/DESIGN.md; echo ======; cat nimony-id/OUTLINE.md; echo =====; cat nimony-id/CHAPTER_TEMPLATE.md; echo ====; cat nimony-id/DEVIATIONS.md
-cd <projects dir> && cat nim-id/README.md; echo ====; ls nimony-id; ls nimony-id/chapters; cat blood-id/chapters/01-what-blood-is/en.md blood-id/chapters/02-pinned-toolchain/en.md; cat blood-id/docs/toolchain-notes.md; ls blood-id/docs/tasks
+cd <projects dir> && cat blood-id/OUTLINE.md blood-id/DESIGN.md; echo ======; cat <sibling repo>/OUTLINE.md; echo =====; cat <sibling repo>/CHAPTER_TEMPLATE.md; echo ====; cat <sibling repo>/DEVIATIONS.md
+cd <projects dir> && cat <sibling repo>/README.md; echo ====; ls <sibling repo>; ls <sibling repo>/chapters; cat blood-id/chapters/01-what-blood-is/en.md blood-id/chapters/02-pinned-toolchain/en.md; cat blood-id/docs/toolchain-notes.md; ls blood-id/docs/tasks
 B=~/.blood/bin/blood; $B --version; echo; $B --help; echo; $B guide list; echo ===; $B guide language
 B=~/.blood/bin/blood; for t in overview std ownership effects bytes; do echo "=================== $t"; $B guide $t; done
 B=~/.blood/bin/blood; for t in packages concurrency testing traps; do echo "=================== $t"; $B guide $t; done
@@ -375,9 +375,9 @@ cd /tmp/blood-src; diff guide/packages.md /tmp/blood-bin-guide/packages.txt | he
 R=37743b769c9addf5c6ed0357caede6d6e8979992; cd /tmp/blood-src; gh api "repos/anomalyco/blood/contents/.github/SECURITY.md?ref=$R" --jq .content | base64 -d > SECURITY.md; grep -n -A25 -i "what blood does" SECURITY.md | head -50; echo ====; for f in examples/*.blood; do echo "--- $f"; head -8 $f; done
 R=37743b769c9addf5c6ed0357caede6d6e8979992; cd /tmp/blood-src; gh api "repos/anomalyco/blood/contents/skills/blood/examples/cli/main.blood?ref=$R" --jq .content | base64 -d > examples/cli_main.blood; head -15 examples/cli_main.blood; echo ===; gh api "repos/anomalyco/blood/contents/examples?ref=$R" --jq '.[] | "\(.type) \(.name)"' | head -40; echo ===; grep -n "namespace" examples/*.blood guide/examples.blood | head -40; echo; grep -n '^test\|^pub fn main\|^fn main' examples/*.blood | head -60
 cd /tmp/blood-src; grep -n '^\s*\(pub \)\?\(trait\|impl\)\b\|fn [a-z_]*<' examples/*.blood guide/examples.blood | head; echo ===; sed -n 19,60p examples/concurrency.blood; echo ===; sed -n 1,40p guide/examples.blood
-cd <repo root>; cat tools/verify-samples.sh; cat _quarto.yml | head -40; ls ../nimony-id/samples | head; cat VERSION
-cd ../nimony-id; grep -n -i "cover" DESIGN.md | head; grep -n "subtitle\|title" _quarto.yml index.id.qmd | head; gh api -X GET search/code -f q='"store vintage" repo:anomalyco/blood' --jq '.items[] | .path' 2>&1 | head
-cd ../nimony-id; sed -n 1,20p DESIGN.md; R=37743b769c9addf5c6ed0357caede6d6e8979992; gh api "repos/anomalyco/blood/contents/compiler/drive/cli.blood?ref=$R" --jq .content | base64 -d > /tmp/blood-src/cli.blood; grep -n -i "vintage\|build_hash\|version_line\|0\.0\.\|#\$\|\"#" /tmp/blood-src/cli.blood | head -20
+cd <repo root>; cat tools/verify-samples.sh; cat _quarto.yml | head -40; ls <sibling repo>/samples | head; cat VERSION
+cd <sibling repo>; grep -n -i "cover" DESIGN.md | head; grep -n "subtitle\|title" _quarto.yml index.id.qmd | head; gh api -X GET search/code -f q='"store vintage" repo:anomalyco/blood' --jq '.items[] | .path' 2>&1 | head
+cd <sibling repo>; sed -n 1,20p DESIGN.md; R=37743b769c9addf5c6ed0357caede6d6e8979992; gh api "repos/anomalyco/blood/contents/compiler/drive/cli.blood?ref=$R" --jq .content | base64 -d > /tmp/blood-src/cli.blood; grep -n -i "vintage\|build_hash\|version_line\|0\.0\.\|#\$\|\"#" /tmp/blood-src/cli.blood | head -20
 sed -n 690,725p /tmp/blood-src/cli.blood
 gh api -X GET search/code -f q='resolve_binary_identity_cached repo:anomalyco/blood' --jq '.items[] | .path' 2>&1 | head -5
 R=37743b769c9addf5c6ed0357caede6d6e8979992; gh api "repos/anomalyco/blood/contents/compiler/emit/stage_ids.blood?ref=$R" --jq .content | base64 -d > /tmp/blood-src/stage_ids.blood; grep -n -B3 -A25 "fn resolve_binary_identity_cached\|struct BinaryIdentity" /tmp/blood-src/stage_ids.blood | head -90
