@@ -1,0 +1,26 @@
+// Syntax source: docs/guide/traps.md, docs/guide/std.md, and skills/blood/examples/top3.blood at commit 37743b7.
+namespace gaps_demo
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let text = "blood"
+    text.push("-id")
+    let n: i64 = -4
+    let clamped = std.num.max(n, 0).to_u64()
+    let v: Vec<u64> = [1, 2, 3]
+    let m: Map<str, u64> = Map.new()
+    m.insert("a", 1)
+    let first = if v.get_view(0) is .Some(x) { "$x" } else { "none" }
+    let got = if m.get_view("a") is .Some(x) { "$x" } else { "none" }
+    let tail: view str = text[5..text.len()]
+    let items: Vec<u64> = []
+    for x in v { items.push(x) }
+    items.push(4)
+    let sum = 0
+    for x in items { sum += x }
+    let pairs = ""
+    m.for_each { k, n => pairs.push("$k=$n,") }
+    std.sys.Stdio.write_out("text=$text\n")?
+    std.sys.Stdio.write_out("clamped=$clamped\n")?
+    std.sys.Stdio.write_out("first=$first got=$got tail=$tail\n")?
+    std.sys.Stdio.write_out("items=${items.len()} sum=$sum pairs=$pairs\n")?
+}

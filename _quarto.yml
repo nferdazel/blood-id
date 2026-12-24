@@ -29,6 +29,10 @@ book:
     - chapters/15-collections/en.md
     - chapters/16-bytes-utf8/en.md
     - chapters/17-files-stdin-exit/en.md
+    - chapters/20-traps-current-gaps/en.md
+  appendices:
+    - chapters/a3-sources/en.md
+    - chapters/a4-glossary/en.md
   search: true
   page-footer:
     left: "CC BY-SA 4.0 · code samples MIT"
