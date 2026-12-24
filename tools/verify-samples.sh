@@ -42,6 +42,7 @@ fi
 
 pass=0
 fail=0
+total=${#files[@]}
 
 for file in "${files[@]}"; do
   rel="${file#"$ROOT"/}"
@@ -58,5 +59,32 @@ for file in "${files[@]}"; do
   fi
 done
 
-echo "SUMMARY $pass/${#files[@]} passed, $fail failed"
+# The verifier passes a package on exit 0 for all three steps.
+packages=()
+while IFS= read -r pkg; do
+  packages+=("$pkg")
+done < <(find "$ROOT/samples" -mindepth 3 -maxdepth 3 -name package.blood -type f -print 2>/dev/null | sort)
+
+if [ "${#packages[@]}" -gt 0 ]; then
+  for pkg in "${packages[@]}"; do
+    pkgdir="$(dirname "$pkg")"
+    rel="${pkgdir#"$ROOT"/}"
+    for step in check test run; do
+      output="$(cd "$pkgdir" && "$BLOOD" "$step" </dev/null 2>&1)"
+      code=$?
+      total=$((total + 1))
+
+      if [ "$code" -eq 0 ]; then
+        echo "PASS $rel $step exit=$code"
+        pass=$((pass + 1))
+      else
+        echo "FAIL $rel $step exit=$code"
+        printf '%s\n' "$output" | tail -n 40 | sed 's/^/     /'
+        fail=$((fail + 1))
+      fi
+    done
+  done
+fi
+
+echo "SUMMARY $pass/$total passed, $fail failed"
 [ "$fail" -eq 0 ]

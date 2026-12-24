@@ -5,3 +5,6 @@ public/
 .build/
 
 .DS_Store
+
+# Blood package caches created by the sample verifier.
+.blood/

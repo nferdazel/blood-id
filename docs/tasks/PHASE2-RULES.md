@@ -54,10 +54,9 @@ A paragraph with two sources gets two tags, in the same brackets, separated by a
 
 ## Proof gate
 
-The verifier checks exit code 0 for one file in `samples/*/`. It does not check printed text, refusals, traps, non-zero exits, `test` blocks, or package commands.
+The verifier checks exit code 0 for each file at depth 2 in `samples/*/`, and for each package at depth 3 in `samples/*/*/` that has a `package.blood`. A package passes only if `$BLOOD check`, `$BLOOD test`, and `$BLOOD run` each exit 0 in the package root. The verifier does not check printed text, refusals, traps, or non-zero exits.
 
-- Teach refusals, traps, non-zero exits, `test` blocks, and package commands from the guide card only.
-- Put those claims under `## Not run by this book`, with a guide tag.
+- Teach refusals, traps, and non-zero exits from the guide card only. Put those claims under `## Not run by this book`, with a guide tag. A package command or `test` block may be taught with a sample tag only when its package passes all three steps. Use the tag `[Verified at the pin: sample <package path>]`, where `<package path>` is the directory under `samples/`.
 - Quote the code name only, for example `use_after_move`. Do not quote the full message unless a run in this batch recorded it, and then cite that run in the Samples section.
 - Never write "the compiler rejects" or "the sample fails" unless you ran it and recorded the output.
 
@@ -71,6 +70,7 @@ The verifier checks exit code 0 for one file in `samples/*/`. It does not check 
 - A comment at the top names the upstream source at 37743b7 when the sample reuses syntax from it.
 - Print results with `std.sys.Stdio.write_out` so the output is checkable. Copy the exact stdout into the chapter's Samples section, in a `text` code block, from a real run in this batch.
 - Scratch experiments, such as negative programs for a diagnostic, go in `/tmp/blood-scratch-<batch id>/`. Never place a scratch file in the repository. Never leave a scratch file in `samples/`.
+- A package sample is a directory `samples/<chapter-slug>/<package-name>/` with `package.blood`, `src/`, and any test files. The one-file, one-`namespace` rule applies to loose files only. Do not commit a `.blood/` directory.
 
 ### Syntax
 
