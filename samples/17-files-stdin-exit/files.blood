@@ -1,0 +1,21 @@
+// Syntax source: docs/guide/std.md, docs/guide/effects.md, and skills/blood/examples/memfs.blood at commit 37743b7.
+namespace files_demo
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    provide { std.sys.MemFs, std.sys.Env.Test } {
+        try {
+            std.sys.Fs.write("/note.txt", b"hello")?
+            let bytes = std.sys.Fs.read("/note.txt")?
+            let text = std.sys.Fs.read_text("/note.txt")?
+            let exists = std.sys.Fs.exists("/note.txt")?
+            let args = std.os.args()
+            let mode = std.sys.Env.var("MODE") ?? "none"
+            let line = "exists=$exists bytes=${bytes.len()} text=$text args=${args.len()} mode=$mode\n"
+            std.sys.Stdio.write_out(line)?
+            0
+        } catch {
+            std.sys.IoError { .. } => 1,
+            std.Malformed { .. } => 2,
+        }
+    }
+}

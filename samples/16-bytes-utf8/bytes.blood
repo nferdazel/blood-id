@@ -1,0 +1,36 @@
+// Syntax source: docs/guide/bytes.md and skills/blood/examples/par_bytes_tests.blood at commit 37743b7.
+namespace bytes_demo
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let fixed: [u8; 3] = b"abc"
+    let owned: Vec<u8> = b"hi"
+    owned.push(33)
+    let buf = std.bytes.Bytes.new()
+    buf.push_str("id:")
+    buf.push_u64(42)
+    buf.push_bytes(fixed)
+    let joined = buf.to_str()?
+    let colon = std.bytes.find_byte(joined, 0, joined.len(), ':')
+    let head = std.text.from_utf8_slice(buf.view_range(0, colon))?
+    buf.clear()
+    buf.push_str("one\ntwo")
+    let end = std.bytes.find_byte(buf, 0, buf.len(), '\n')
+    let first = std.text.from_utf8_slice(buf.view_range(0, end))?
+    let broken = std.bytes.Bytes.new()
+    broken.push_byte(255)
+    let checked = try { broken.to_str()? } catch { std.Malformed { .. } => "malformed" }
+    let reader = std.bytes.Reader.new(fixed)
+    let tag = reader.u8() ?? 0
+    let rest = if reader.take(2) is .Some(r) { r.len() } else { 0 }
+    let writer = std.bytes.Writer.with_capacity(16)
+    writer.push_u16_be(0x424c)
+    writer.push_bytes(fixed)
+    let body = writer.into_vec()
+    let frame: Vec<u8> = []
+    let at = frame.len()
+    frame.push_u32_be(0)
+    frame.push_bytes(body)
+    frame.put_u32_be(at, body.len().to_u32())
+    std.bytes.validate_utf8(frame.view_of()[4..frame.len()])?
+    std.sys.Stdio.write_out("fixed=${fixed.len()} owned=${owned.len()} joined=$joined head=$head first=$first checked=$checked tag=$tag rest=$rest frame=${frame.len()}\n")?
+}

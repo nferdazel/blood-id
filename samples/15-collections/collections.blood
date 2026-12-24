@@ -1,0 +1,38 @@
+// Syntax source: docs/guide/std.md, docs/guide/style.md, and skills/blood/examples/top3.blood at commit 37743b7.
+namespace collections_demo
+
+pub struct Entry { name: str, ok: bool }
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let v: Vec<u64> = []
+    v.push(10)
+    v.push(20)
+    let vs = ""
+    for x in v { vs.push("$x,") }
+    let cloned = try {
+        let n = v.get(0)?
+        "get=$n"
+    } catch { std.NotFound {} => "missing" }
+    let borrowed = if v.get_view(1) is .Some(x) { "view=$x" } else { "view=missing" }
+    let m: Map<str, u64> = Map.new()
+    m.insert("b", 2)
+    m.insert("a", 1)
+    m.insert("c", 3)
+    let ms = ""
+    m.for_each { k, n => ms.push("$k=$n,") }
+    let st: Set<str> = Set.new()
+    let _ = st.insert("z")
+    let _ = st.insert("a")
+    let _ = st.insert("m")
+    let ss = ""
+    for k in st.items_view() { ss.push("$k,") }
+    let entries = [
+        Entry { name: "ann", ok: true },
+        Entry { name: "bob", ok: false },
+        Entry { name: "cy", ok: true },
+    ]
+    let names = [e.name.clone() for e in entries if e.ok]
+    let cs = ""
+    for n in names { cs.push("$n,") }
+    std.sys.Stdio.write_out("vec=$vs $cloned $borrowed\nmap=$ms\nset=$ss\ncomp=$cs\n")?
+}
