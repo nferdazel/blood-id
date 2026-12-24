@@ -31,6 +31,8 @@ book:
     - chapters/17-files-stdin-exit/en.md
     - chapters/20-traps-current-gaps/en.md
   appendices:
+    - chapters/a1-sample-verification-record/en.md
+    - chapters/a2-errata-index/en.md
     - chapters/a3-sources/en.md
     - chapters/a4-glossary/en.md
   search: true

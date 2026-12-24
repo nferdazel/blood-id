@@ -5,7 +5,7 @@ job: Explain what Blood is, what the pin means, and what this book does not cove
 blood_version: 0.0.21
 blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
 toolchain: $BLOOD_HOME
-status: drafting
+status: planned
 tech_review:
 editorial_pass:
 samples: []
