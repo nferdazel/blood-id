@@ -20,11 +20,11 @@ Lampiran ini menunjuk ke berkas errata.
 
 ## Berkas errata
 
-Errata tercatat di `ERRATA.md`. Berkas itu belum ada. Indeks ini belum punya entri.
+Errata tercatat di `ERRATA.md`. Indeks ini belum punya entri.
 
 ## Cek
 
-1. Jalankan `ls ERRATA.md`. Harapan: perintah melaporkan bahwa berkas itu tidak ada.
+1. Jalankan `ls ERRATA.md`. Harapan: perintah menampilkan berkas itu, dan kode keluar adalah 0.
 
 ## Chapter checklist
 

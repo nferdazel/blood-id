@@ -20,11 +20,11 @@ This appendix points to the errata file.
 
 ## Errata file
 
-Errata are listed in `ERRATA.md`. The file does not exist yet. The index has no entries yet.
+Errata are listed in `ERRATA.md`. The index has no entries yet.
 
 ## Checks
 
-1. Run `ls ERRATA.md`. Expected: the command reports that the file does not exist.
+1. Run `ls ERRATA.md`. Expected: the command lists the file, and the exit code is 0.
 
 ## Chapter checklist
 
