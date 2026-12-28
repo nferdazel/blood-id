@@ -9,6 +9,7 @@ Tanggal: 2026-12-24.
 - **Alasan:** Blood masih pre-alpha. README-nya menulis: "will change a lot, with no backward compatibility before 1.0". Rilis v0.0.19, v0.0.20, dan v0.0.21 keluar dalam dua hari. Tanpa pin, buku cepat basi.
 - **Konsekuensi:** naik versi berarti bab perlu ditinjau ulang. Naik versi memerlukan ADR baru.
 - **Terjawab:** hash `#6a1e4800` adalah identitas build binary, bukan commit git (`compiler/drive/cli.blood` di 37743b7, baris 699 sampai 722). Cabang asal identitas masih terbuka. Lihat bab 1.
+- **Status:** pin ini berlaku untuk edisi 0.1.0. Edisi 0.2.0 memakai pin v0.0.25 menurut ADR-014.
 
 ## ADR-002: Dua edisi, Indonesia dan Inggris, mengikuti repositori buku sejenis
 
@@ -36,6 +37,7 @@ Tanggal: 2026-12-24.
 
 - **Keputusan:** unduh `install.sh` dari commit `37743b7`, bukan dari `HEAD`. Pasang dengan `--version 0.0.21`. Lokasi default `~/.blood`. Installer tidak boleh mengubah profil shell.
 - **Alasan:** `HEAD` bisa berubah tanpa pemberitahuan. Pin commit membuat skrip yang dijalankan tetap sama.
+- **Status:** berlaku untuk edisi 0.1.0. Edisi 0.2.0 memakai commit installer `427981f` dan `--version 0.0.25` menurut ADR-014.
 
 ## ADR-007: Repo lokal dan commit lokal
 
@@ -63,6 +65,7 @@ Tanggal: 2026-12-24.
 - **Keputusan:** reviewer untuk freeze bab adalah subagen kori/deepseek (`kori/deepseek/deepseek-v4-1-flash`), bukan reviewer manusia. Setiap bab dan lampiran, en dan id, mencatat `tech_review` dengan nama reviewer dan tanggal freeze di frontmatter. Klausa reviewer manusia di ADR-008 fase 3 tidak berlaku lagi.
 - **Alasan:** pemilik memutuskan ini di sesi pada 2026-12-24.
 - **Konsekuensi:** penulis bab dan reviewer sama-sama DeepSeek V4.1 Flash, jadi review ini tidak independen. Tidak ada reviewer manusia yang memeriksa bab sebelum freeze. Temuan reviewer disimpan di `docs/tasks/review/` dan dibaca Claude serta pemilik sebelum freeze.
+- **Status:** berlaku untuk edisi 0.1.0. Edisi 0.2.0 memakai subagen Claude sebagai penulis dan reviewer menurut ADR-014.
 
 ## ADR-011: Deploy statis blood.qouver.com di qouver1
 
@@ -92,3 +95,13 @@ Tanggal: 2026-12-24.
 - **PDF:** PDF memakai `assets/typst/typst-show.typ` dari sibling dengan metadata Blood. Ukuran trim 178 x 233 mm. Sampul menampilkan pin Blood (`37743b7`) dan versi dari `VERSION`. `tools/cover-device.typ` dihapus. Nama PDF mengikuti sibling: `Blood-A-Pinned-Guide.pdf` di akar dan di `en/`. Paket `orange-book` 0.7.1 berasal dari instalasi Quarto yang dipin. Tidak ada dependency baru. Nama lama `book-id.pdf` dan `book-en.pdf` sudah tidak ada. Situs live tidak punya tautan PDF ke nama lama itu.
 - **Verifikasi:** `./task gate` keluar 0 dengan `gate ok`. `./task verify` keluar 0 dengan `SUMMARY 23/23 passed, 0 failed`. `tools/build-site.sh` keluar 0. `tools/build-pdf.sh` keluar 0 dengan 112 halaman (Indonesia) dan 109 halaman (English), ukuran 504.567 x 660.472 pt (178 x 233 mm).
 - **Status:** diterima pemilik (2026-12-24).
+
+## ADR-014: Edisi 0.2.0 memakai pin Blood v0.0.25
+
+- **Keputusan:** buku naik ke pin `v0.0.25`, commit `427981f4d5a53da52eaa1f70b75170bd23c2de46`. Ini edisi baru dengan versi 0.2.0 (`VERSION`). Edisi 0.1.0 (tag `v0.1.0`, pin `v0.0.21`) tetap apa adanya. Kerusakan yang ditemukan pada teks 0.1.0 dicatat sebagai baris di `ERRATA.md`. Teksnya tidak ditulis ulang.
+- **Persetujuan:** pemilik menyetujui pada 2026-12-28 di sesi: update buku ke v0.0.25, swarm boleh, rilis versi baru, dan semua langkah (commit, push, merge, tag, rilis) disetujui.
+- **Alasan:** rilis v0.0.22 sampai v0.0.25 (24 sampai 27 Des 2026) mengubah aturan bahasa, guide, dan cara instalasi. Dari 23 sample, semua lulus di v0.0.25 tanpa perubahan kode. Output berubah hanya pada string versi sample 02. Rincian ada di `docs/toolchain-notes.md`.
+- **Proses:** penulis dan reviewer bab edisi 0.2.0 memakai subagen Claude, bukan kori/deepseek, atas instruksi pemilik. Kimi tidak tersedia di mesin ini: provider commandcode kehabisan kredit, dan opencode-go belum punya API key. ADR-010 tetap berlaku untuk edisi 0.1.0.
+- **Konsekuensi:** `tech_review` edisi 0.2.0 menyebut subagen Claude dan tanggal freeze. Bab 1 tetap `planned` sampai punya sample. Sitasi "verified at the pin" di edisi 0.2.0 merujuk ke `v0.0.25` dan commit `427981f`. Sitasi di edisi 0.1.0 tetap merujuk ke `37743b7`.
+- **Verifikasi:** diisi setelah pemeriksaan akhir dan rilis.
+- **Status:** diterima pemilik (2026-12-28).
