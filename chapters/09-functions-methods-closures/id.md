@@ -2,11 +2,11 @@
 chapter: 09
 title: Functions, Methods, and Closures
 job: Define functions with tail returns, write `T.f` methods, pass inline closures, and state `requires`/`ensures` as runtime checks.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/09-functions-methods-closures/functions.blood"]
 glossary_added: ["tail return", "method", "inline closure", "runtime contract"]
@@ -36,7 +36,7 @@ Sample mendefinisikan `Line.total(l: Line)`. Sample memanggil `l.total()`, yang 
 
 ## Closure
 
-Closure bersifat second-class dan hanya inline. Bentuk `xs.filter { x => x % 2 == 0 }` mengoper inline closure. [Verified at the pin: guide language, "Functions, failures, closures"; Verified at the pin: sample functions.blood]
+Closure langsung masuk ke sebuah panggilan. Bentuk `xs.filter { x => x % 2 == 0 }` mengoper inline closure. Closure yang disimpan bertipe `fn(T) -> R` dan tidak menangkap apa pun. [Verified at the pin: guide language, "Functions, failures, closures"; Verified at the pin: sample functions.blood]
 
 Sample menyaring `[1, 2, 3, 4]` menjadi dua nilai genap dan mencetak `evens=2`. [Verified at the pin: sample functions.blood]
 
@@ -46,7 +46,7 @@ Closure tanpa argumen ditulis `retry() { refresh() }` atau `{ => refresh() }`. [
 
 Tanda tangan fungsi boleh memuat `requires` dan `ensures`. Sample menulis `requires l.qty > 0` dan `ensures { r => r >= l.qty }`. [Verified at the pin: guide language, "Functions, failures, closures"; Verified at the pin: sample functions.blood]
 
-`requires` dan `ensures` diperiksa saat program berjalan. Keduanya bukan bukti. [Verified at the pin: .github/SECURITY.md at 37743b7]
+`requires` dan `ensures` diperiksa saat program berjalan. Keduanya bukan bukti. [Verified at the pin: .github/SECURITY.md at 427981f]
 
 Di sample, `Line.total` mengembalikan `12` untuk `qty: 2` dan `price: 3`. [Verified at the pin: sample functions.blood]
 
@@ -55,7 +55,7 @@ Di sample, `Line.total` mengembalikan `12` untuk `qty: 2` dan `price: 3`. [Verif
 Sample ada di `samples/09-functions-methods-closures/functions.blood`:
 
 ```blood
-// Syntax source: docs/guide/language.md and skills/blood/examples/tour.blood at commit 37743b7.
+// Syntax source: docs/guide/language.md and skills/blood/examples/tour.blood at commit 427981f.
 namespace functions_demo
 
 pub struct Line {
@@ -112,9 +112,11 @@ $BLOOD run samples/09-functions-methods-closures/functions.blood
 
 Buku ini tidak menjalankan sample dengan second-class closure yang menyebut sebuah failure. Second-class closure tidak dapat menyebut failure. Oper closure literal secara langsung. [Verified at the pin: guide traps, "Not here yet"]
 
-Kartu language menulis tipe fungsi sebagai `A -> B`. `skills/blood/examples/idioms.blood` menulis `fn(T) -> u64`. [Verified at the pin: docs/guide/language.md at 37743b7; Verified at the pin: skills/blood/examples/idioms.blood at 37743b7]
+Kartu language menulis tipe fungsi sebagai `A -> B`. `skills/blood/examples/idioms.blood` menulis `T -> u64` dan `(u64, u64) -> u64` pada `fold_two`. [Verified at the pin: docs/guide/language.md at 427981f; Verified at the pin: skills/blood/examples/idioms.blood at 427981f]
 
 Di package scratch, `$BLOOD check src/arrow.blood` menerima `f: u64 -> u64` dan keluar dengan kode 0. `$BLOOD check src/fn.blood` menerima `f: fn(u64) -> u64` dan keluar dengan kode 0. [Verified at the pin: run in this batch, $BLOOD check src/arrow.blood; Verified at the pin: run in this batch, $BLOOD check src/fn.blood]
+
+Di package scratch, `$BLOOD check src/cap.blood` menolak `let f: fn(u64) -> u64 = { y => y + k }`, karena closure menangkap `k`. Penolakannya adalah `unsupported closure`. Kode keluar: 1. [Verified at the pin: run in this batch, $BLOOD check src/cap.blood]
 
 ## Cek
 

@@ -1,4 +1,4 @@
-// Syntax source: skills/blood/examples/tour.blood and docs/guide/language.md at commit 37743b7.
+// Syntax source: skills/blood/examples/tour.blood and docs/guide/language.md at commit 427981f.
 namespace matching_demo
 
 @derive(Copy, Eq)

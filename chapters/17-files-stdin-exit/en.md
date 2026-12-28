@@ -2,11 +2,11 @@
 chapter: 17
 title: Files, Standard Input, and Exit Codes
 job: Read and write files through `std.sys.Fs`, read arguments and environment, and return an exit status from `main`.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/17-files-stdin-exit/files.blood"]
 glossary_added: ["file system", "memory filesystem", "exit code", "standard input"]
@@ -26,7 +26,7 @@ This chapter reads and writes files through `std.sys.Fs`, reads arguments and en
 
 `std.sys.write_text(path, text)` writes `str` text. [Verified at the pin: guide std, "std.sys.Fs"]
 
-`std.sys.MemFs` is a test layer for `std.sys.Fs`. `provide { std.sys.MemFs }` gives in-memory files with no real file writes. [Verified at the pin: guide std, "std.sys.Fs"; Verified at the pin: skills/blood/examples/memfs.blood at 37743b7]
+`std.sys.MemFs` is a test layer for `std.sys.Fs`. `provide { std.sys.MemFs }` gives in-memory files with no real file writes. [Verified at the pin: guide std, "std.sys.Fs"; Verified at the pin: skills/blood/examples/memfs.blood at 427981f]
 
 The sample `main` uses `provide { std.sys.MemFs, std.sys.Env.Test }`. It writes `/note.txt`, reads bytes and text, and checks `exists`. The output is `exists=true bytes=5 text=hello args=0 mode=none`. [Verified at the pin: sample files.blood]
 
@@ -34,9 +34,9 @@ The sample `main` uses `provide { std.sys.MemFs, std.sys.Env.Test }`. It writes 
 
 ## Arguments and environment
 
-`std.sys.Env` is in `Host`. `Env.var(str)` returns `Option<str>`, and `Env.arg(u64)` returns `Option<str>`. [Verified at the pin: guide std, "std.sys.Stdio/Env"]
+`std.sys.Env` is in `Host`. `Env.var(str)` returns `Option<str>`, and `Env.arg(u64)` returns `Option<str>`. [Verified at the pin: guide std, "std.sys.Stdio/Env/Process"]
 
-`std.os.args()` returns `Vec<str>` and needs `{ std.sys.Env }`. `std.os.env(str)` returns `str`, needs `{ std.sys.Env }`, and fails `NotFound`. [Verified at the pin: guide std, "std.sys.Stdio/Env"]
+`std.os.args()` returns `Vec<str>` and needs `{ std.sys.Env }`. `std.os.env(str)` returns `str`, needs `{ std.sys.Env }`, and fails `NotFound`. [Verified at the pin: guide std, "std.sys.Stdio/Env/Process"]
 
 The sample provides `std.sys.Env.Test`. `std.os.args()` returns an empty vector, and `Env.var("MODE") ?? "none"` returns `none`. The output includes `args=0 mode=none`. [Verified at the pin: sample files.blood]
 
@@ -52,9 +52,9 @@ The sample returns `0`, and the verifier records exit code 0. [Verified at the p
 
 ## Standard input left out
 
-This chapter does not read standard input. `std.sys.Stdio.read_in(mut b)` returns 0 at end of input and fails `std.sys.IoError`. [Verified at the pin: guide std, "std.sys.Stdio/Env"]
+This chapter does not read standard input. `std.sys.Stdio.read_in(mut b)` returns 0 at end of input and fails `std.sys.IoError`. [Verified at the pin: guide std, "std.sys.Stdio/Env/Process"]
 
-The upstream example `io.blood` reads all of standard input into a `std.bytes.Bytes` with repeated `read_in` calls. [Verified at the pin: skills/blood/examples/io.blood at 37743b7]
+The upstream example `io.blood` reads all of standard input into a `std.bytes.Bytes` with repeated `read_in` calls. [Verified at the pin: skills/blood/examples/io.blood at 427981f]
 
 The sample reads no standard input. [Verified at the pin: sample files.blood]
 
@@ -63,7 +63,7 @@ The sample reads no standard input. [Verified at the pin: sample files.blood]
 The sample is `samples/17-files-stdin-exit/files.blood`:
 
 ```blood
-// Syntax source: docs/guide/effects.md and skills/blood/examples/memfs.blood at commit 37743b7, and blood guide std (served by the pinned binary).
+// Syntax source: docs/guide/effects.md and skills/blood/examples/memfs.blood at commit 427981f, and blood guide std (served by the pinned binary).
 namespace files_demo
 
 pub fn main() -> u8 needs { std.sys.Stdio } {
@@ -118,7 +118,7 @@ A non-zero exit from `main` is taught from the effects card only. [Verified at t
 
 This book does not run a sample that returns a non-zero exit status, because `tools/verify-samples.sh` treats a non-zero exit as `FAIL`.
 
-`Env.arg(u64)` and `std.os.env(str)` are not in the sample. This book does not run a sample with them. [Verified at the pin: guide std, "std.sys.Stdio/Env"]
+`Env.arg(u64)` and `std.os.env(str)` are not in the sample. This book does not run a sample with them. [Verified at the pin: guide std, "std.sys.Stdio/Env/Process"]
 
 ## Checks
 

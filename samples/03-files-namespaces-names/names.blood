@@ -1,4 +1,4 @@
-// Syntax source: skills/blood/examples/hello.blood at commit 37743b7.
+// Syntax source: skills/blood/examples/hello.blood at commit 427981f.
 namespace school.roll
 
 pub fn label(name: str) -> str {

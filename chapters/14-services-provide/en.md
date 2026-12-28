@@ -2,11 +2,11 @@
 chapter: 14
 title: Services and provide
 job: Declare the services a function uses with `needs`, and wire them at the root with `provide`.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/14-services-provide/services.blood"]
 glossary_added: ["service", "needs", "provide", "layer"]
@@ -32,18 +32,18 @@ A root, such as `main` or a `test` block, wires a layer with `provide { L } { ..
 
 Law 4 of the overview puts the root `provide { std.sys.Host } { .. }` at the top. `std.os.Libc` is separate. [Verified at the pin: guide overview, "5 core laws"]
 
-The upstream file `memfs.blood` places `provide { std.sys.MemFs }` and other test layers inside `test` blocks. [Verified at the pin: skills/blood/examples/memfs.blood at 37743b7]
+The upstream file `memfs.blood` places `provide { std.sys.MemFs }` and other test layers inside `test` blocks. [Verified at the pin: skills/blood/examples/memfs.blood at 427981f]
 
 The sample `main` writes `provide { std.sys.Clock.Fixed } { .. }` and calls `stamp()`. It prints `now=0`. [Verified at the pin: guide effects, "Services and provide"; Verified at the pin: sample services.blood]
 
-The upstream guide example asserts that `std.sys.Clock.now()` is 0 under `std.sys.Clock.Fixed`. [Verified at the pin: docs/guide/examples.blood at 37743b7]
+The upstream guide example asserts that `std.sys.Clock.now()` is 0 under `std.sys.Clock.Fixed`. [Verified at the pin: docs/guide/examples.blood at 427981f]
 
 ## The sample
 
 The sample is `samples/14-services-provide/services.blood`:
 
 ```blood
-// Syntax source: docs/guide/effects.md at commit 37743b7, and blood guide overview (served by the pinned binary).
+// Syntax source: docs/guide/effects.md at commit 427981f, and blood guide overview (served by the pinned binary).
 namespace services_demo
 
 /// `stamp` declares the `std.sys.Clock` service in its signature.
@@ -86,7 +86,7 @@ The sample runs `provide { std.sys.Clock.Fixed }` from `main`. In this run, `mai
 
 `service_wiring` is the refusal for a `provide` capability that a function cannot hold, or for a missing provider. `missing_provider` is the refusal for a layer that needs an unprovided service. [Verified at the pin: guide effects, "Diagnostic codes"]
 
-The effects card names `main` as a root. It marks `provide { std.sys.Host }` as roots-only. In `docs/guide/examples.blood` at the pin, `provide { std.sys.Clock.Fixed }` appears inside `test "clock"`. [Verified at the pin: guide effects, "Services and provide"; Verified at the pin: docs/guide/examples.blood at 37743b7]
+The effects card names `main` as a root. It marks `provide { std.sys.Host }` as roots-only. In `docs/guide/examples.blood` at the pin, `provide { std.sys.Clock.Fixed }` appears inside `test "clock"`. [Verified at the pin: guide effects, "Services and provide"; Verified at the pin: docs/guide/examples.blood at 427981f]
 
 ## Checks
 

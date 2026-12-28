@@ -2,11 +2,11 @@
 chapter: 12
 title: Linear Values and defer
 job: Consume a `linear` value exactly once, and release resources on every exit with `defer` and on failure with `errdefer`.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/12-linear-defer/cleanup.blood"]
 glossary_added: ["linear", "defer", "errdefer"]
@@ -43,7 +43,7 @@ Fungsi sample `logged` juga mendeklarasikan `errdefer log.push(3)`. Sample meman
 Sample ada di `samples/12-linear-defer/cleanup.blood`:
 
 ```blood
-// Syntax source: docs/guide/ownership.md, docs/guide/effects.md, and skills/blood/examples/defer.blood at commit 37743b7.
+// Syntax source: docs/guide/ownership.md, docs/guide/effects.md, and skills/blood/examples/defer.blood at commit 427981f.
 namespace linear_defer_demo
 
 /// `defer` actions run in reverse order on a normal exit.
@@ -105,7 +105,7 @@ Sample memanggil `logged` dengan `should_fail` false. `errdefer` tidak berjalan 
 
 `errdefer` berjalan saat gagal. Sample tidak mengambil jalur gagal, jadi buku ini tidak menunjukkan run tersebut. [Verified at the pin: guide effects, "defer and errdefer"]
 
-Berkas upstream `defer.blood` membuktikan klaimnya di blok `test`. Verifier buku menjalankan `blood run` dan tidak menjalankan blok `test`. [Verified at the pin: skills/blood/examples/defer.blood at 37743b7]
+Berkas upstream `defer.blood` membuktikan klaimnya di blok `test`. Verifier buku menjalankan `blood run` dan tidak menjalankan blok `test`. [Verified at the pin: skills/blood/examples/defer.blood at 427981f]
 
 ## Cek
 

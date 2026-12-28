@@ -2,11 +2,11 @@
 chapter: 20
 title: Traps and Current Gaps
 job: Recognize the common refusal codes and runtime traps, and name what Blood does not have at this pin.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/20-traps-current-gaps/gaps.blood"]
 glossary_added: ["trap", "refusal"]
@@ -38,19 +38,19 @@ Blood has no `String` or `Substring` type. The sample uses `str` and `view str`.
 
 ## What the security policy states
 
-The security policy at the pin says unsafe memory operations need `std.Unsafe`. Only `std`, the compiler, and local packages that declare `ffi` can use it. Downloaded packages cannot use it, even with `allow_ffi`. [Verified at the pin: .github/SECURITY.md at 37743b7]
+The security policy at the pin says unsafe memory operations need `std.Unsafe`. Only `std`, the compiler, and local packages that declare `ffi` can use it. Downloaded packages cannot use it, even with `allow_ffi`. [Verified at the pin: .github/SECURITY.md at 427981f]
 
-The policy says the ownership checker is early pre-alpha and still accepts some unsafe programs. It also says safety depends on the compiler, the runtime, `std`, LLVM, and any native code you link. [Verified at the pin: .github/SECURITY.md at 37743b7]
+The policy says the ownership checker is early pre-alpha and still accepts some unsafe programs. It also says safety depends on the compiler, the runtime, `std`, LLVM, and any native code you link. [Verified at the pin: .github/SECURITY.md at 427981f]
 
-The policy says native code is trusted. `allow_ffi: true` lets a package run native code with the program's privileges. Native code is not a sandbox. [Verified at the pin: .github/SECURITY.md at 37743b7]
+The policy says native code is trusted. `allow_ffi: true` lets a package run native code with the program's privileges. Native code is not a sandbox. [Verified at the pin: .github/SECURITY.md at 427981f]
 
-The policy warns against a `.blood/` folder from a repository you do not trust. [Verified at the pin: .github/SECURITY.md at 37743b7]
+The policy warns against a `.blood/` folder from a repository you do not trust. [Verified at the pin: .github/SECURITY.md at 427981f]
 
-`requires` and `ensures` are checked while the program runs. They are not proofs. [Verified at the pin: .github/SECURITY.md at 37743b7]
+`requires` and `ensures` are checked while the program runs. They are not proofs. [Verified at the pin: .github/SECURITY.md at 427981f]
 
-`std.Map` has a predictable hash. Use `std.SecureMap` for untrusted keys. [Verified at the pin: .github/SECURITY.md at 37743b7]
+`std.Map` has a predictable hash. Use `std.SecureMap` for untrusted keys. [Verified at the pin: .github/SECURITY.md at 427981f]
 
-Windows support is experimental throughout `0.x`. The command log `~/.blood/calls.jsonl` is off unless you set `BLOOD_CALLS`. [Verified at the pin: .github/SECURITY.md at 37743b7]
+Windows support is experimental throughout `0.x`. The command log `~/.blood/calls.jsonl` is off unless you set `BLOOD_CALLS`. [Verified at the pin: .github/SECURITY.md at 427981f]
 
 This chapter records these statements and makes no claim that Blood is safe.
 
@@ -59,7 +59,7 @@ This chapter records these statements and makes no claim that Blood is safe.
 The sample is `samples/20-traps-current-gaps/gaps.blood`:
 
 ```blood
-// Syntax source: docs/guide/traps.md and skills/blood/examples/top3.blood at commit 37743b7, and blood guide std (served by the pinned binary).
+// Syntax source: docs/guide/traps.md and skills/blood/examples/top3.blood at commit 427981f, and blood guide std (served by the pinned binary).
 namespace gaps_demo
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
@@ -120,12 +120,12 @@ This book does not run a sample for any refusal or runtime trap below. Each entr
 
 `blood --json check` prints `{ ok, diagnostics }`. Outside a `package.blood` or `workspace.blood` tree, `check`, `test`, and `build` exit 2 with `no_project`. The package commands are covered in chapter 18. [Verified at the pin: guide traps, "CLI and refusals"]
 
-`--frozen` needs an accepted head. Run `blood check` first. [Verified at the pin: guide traps, "CLI and refusals"]
+`--read-only-store` needs an accepted head. Run `blood check` first. `--frozen` is a separate flag at the pin. The 0.1.0 text used it for this refusal. [Verified at the pin: guide traps, "CLI and refusals"; Verified at the pin: compiler/drive/admit/pipeline.blood at 427981f]
 
 - `untyped_literal`: annotate the literal or add a suffix, such as `let x: u64 = 5` or `5u64`. [Verified at the pin: guide traps, "CLI and refusals"]
 - `unbound_name`, `dot_call`: check the spelling. Use `.Some(x)` or `.None` for values. [Verified at the pin: guide traps, "CLI and refusals"]
-- `syntax_error`: Blood has no `/* */` comments. Use `//` or `///`. `region` and `recur` are keywords, so write `r#region`. Parenthesize a trailing-brace closure in an `if`, `while`, `for`, or `match` header. [Verified at the pin: guide traps, "CLI and refusals"]
-- `loop_arity_mismatch`, `infinite_loop_without_type`: `continue(..)` passes all state. A `loop` needs `break` or `return`. [Verified at the pin: guide traps, "CLI and refusals"]
+- `syntax_error`: Blood has no `/* */` comments. Use `//` or `///`. `region` and `recur` are keywords, so write `r#region`. Parenthesize a `{ .. }` value or closure in an `if`, `while`, `for`, or `match` header. [Verified at the pin: guide traps, "CLI and refusals"]
+- `loop_arity_mismatch`, `infinite_loop_without_type`: `continue(..)` passes all state. A `loop` needs `break` or `return`, or use `while true { .. }`. [Verified at the pin: guide traps, "CLI and refusals"]
 - `moved_read_param`, `region_escape_return`: a read parameter needs `move` or a clone. A view cannot outlive its `provide { std.mem.Arena }` block. [Verified at the pin: guide traps, "CLI and refusals"]
 - `totality_violation`: for `requires a < b` on `K: Ord`, `blood check` verifies the trait signature. At specialization, `build`, `run`, and `test` must prove the concrete method terminates without effects. [Verified at the pin: guide traps, "CLI and refusals"]
 - `service_wiring`: declare `fn f() needs { std.os.Libc }`. Use `provide` at the root, or in a helper that has the service. [Verified at the pin: guide traps, "CLI and refusals"]
@@ -159,15 +159,15 @@ Blood has no guaranteed tail calls. Use `loop` with `continue(...)`. Hostile key
 - `Map.keys`, `values`, and `entries`: prefer `keys_view()`, `values_view()`, `for_each`, or `into_entries()`. [Verified at the pin: guide traps, "Clone and ownership traps"]
 - `std.buf.get<T>` borrows and traps. `Vec.get`, `std.json.Value.get`, and `at` clone. Use `get_view` or `at_view`. `to_str()` is owned, so drop `.clone()`. [Verified at the pin: guide traps, "Clone and ownership traps"]
 - Avoid a slice allocation. Write `let tail: view str = s[a..b]`. [Verified at the pin: guide traps, "Clone and ownership traps"]
-- `for x in vec` borrows. `for x in move xs` owns. To drain a `Vec` in FIFO order, use `v.reverse()` and `v.pop()`. After `v[last]`, use `v.truncate(last)`. No `move v[i]`: use `std.Vec.replace(mut v, i, move x)` or `std.Vec.take(mut v, i)`. [Verified at the pin: guide traps, "Clone and ownership traps"]
+- `for x in vec` borrows. `for x in move v` owns and drains in FIFO order. For a queue, use `std.VecDeque`. After `v[last]`, use `v.truncate(last)`. No `move v[i]`: use `std.Vec.replace(mut v, i, move x)` or `std.Vec.take(mut v, i)`. [Verified at the pin: guide traps, "Clone and ownership traps"]
 
 ### Not here yet
 
 - No imports: only `@prelude` items are bare. Use full paths for `std`, `bind`, `cli`, `abi`, and `ws`. [Verified at the pin: guide traps, "Not here yet"]
-- No implicit sharing: `Box<T>` owns one value. No arithmetic overloads or `as`: `==` and `!=` use `std.Eq`, and comparisons use `std.Ord`. Write `x.to_u8()`, `to_i64()`, or `to_u64()`. [Verified at the pin: guide traps, "Not here yet"]
+- No implicit sharing: `Box<T>` owns one value. No arithmetic overloads or `as`. Write `x.to_u8()` or `x.to_u64()`. [Verified at the pin: guide traps, "Not here yet"]
 - No `Map.iter()` or `Vec.iter()`: use `for_each`, `Vec.map`, `Vec.filter`, or `Vec.fold`. [Verified at the pin: guide traps, "Not here yet"]
 - Second-class closures cannot name failures. Pass closure literals directly. Inline `Shared.with_mutex` callbacks may `fail` or use `?` via `fails E`. [Verified at the pin: guide traps, "Not here yet"]
-- No `String` or `Substring`: use `str` or `std.bytes.Bytes`. Binary encoding uses `@derive(bind.Pack)`. [Verified at the pin: guide traps, "Not here yet"]
+- No `String` or `Substring`: use `str` or `std.bytes.Bytes`. [Verified at the pin: guide traps, "Not here yet"]
 
 ## Checks
 

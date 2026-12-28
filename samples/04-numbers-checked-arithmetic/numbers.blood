@@ -1,4 +1,4 @@
-// Syntax source: skills/blood/examples/ints.blood at commit 37743b7.
+// Syntax source: skills/blood/examples/ints.blood at commit 427981f.
 namespace numbers_demo
 
 @overflow(wrap)

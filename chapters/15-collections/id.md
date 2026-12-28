@@ -2,11 +2,11 @@
 chapter: 15
 title: Collections: Vec, Map, and Set
 job: Store values in `Vec`, `Map`, and `Set`, read them with `get_view` rather than cloning `get`, and iterate without `.iter()`.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/15-collections/collections.blood"]
 glossary_added: ["Vec", "Map", "Set", "insertion order", "comprehension"]
@@ -61,7 +61,7 @@ Sample memakai `let names = [e.name.clone() for e in entries if e.ok]` pada tiga
 Sample ada di `samples/15-collections/collections.blood`:
 
 ```blood
-// Syntax source: docs/guide/style.md and skills/blood/examples/top3.blood at commit 37743b7, and blood guide std (served by the pinned binary).
+// Syntax source: docs/guide/style.md and skills/blood/examples/top3.blood at commit 427981f, and blood guide std (served by the pinned binary).
 namespace collections_demo
 
 pub struct Entry { name: str, ok: bool }

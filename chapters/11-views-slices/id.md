@@ -2,11 +2,11 @@
 chapter: 11
 title: Views and Slices
 job: Borrow part of a value with `s[a..b]` and `view T`, keep the lender alive, and turn a view into an owner with `.to_owned()` or `.clone()`.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/11-views-slices/views.blood"]
 glossary_added: ["view", "slice", "lender", "owner"]
@@ -41,7 +41,7 @@ Fungsi sample `owned_head` mengambil `str`, membuat slice `view str` dengan `s[0
 Sample ada di `samples/11-views-slices/views.blood`:
 
 ```blood
-// Syntax source: docs/guide/ownership.md and docs/guide/bytes.md at commit 37743b7, and blood guide std (served by the pinned binary).
+// Syntax source: docs/guide/ownership.md and docs/guide/bytes.md at commit 427981f, and blood guide std (served by the pinned binary).
 namespace views_demo
 
 pub struct Line {

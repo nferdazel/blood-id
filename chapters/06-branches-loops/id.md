@@ -2,11 +2,11 @@
 chapter: 06
 title: Branches and Loops as Expressions
 job: Use `if` and `match` as expressions, iterate with `for` over ranges, and carry loop state through `loop (..)` with `continue(..)` and `break value`.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/06-branches-loops/loops.blood"]
 glossary_added: ["loop state"]
@@ -47,7 +47,7 @@ Fungsi sample `sum_to(4)` mengembalikan `10`. [Verified at the pin: sample loops
 Sample ada di `samples/06-branches-loops/loops.blood`:
 
 ```blood
-// Syntax source: docs/guide/examples.blood at commit 37743b7.
+// Syntax source: docs/guide/examples.blood at commit 427981f.
 namespace loops_demo
 
 pub fn sum_to(n: u64) -> u64 {

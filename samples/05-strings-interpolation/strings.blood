@@ -1,4 +1,4 @@
-// Syntax source: skills/blood/examples/hello.blood at commit 37743b7.
+// Syntax source: skills/blood/examples/hello.blood at commit 427981f.
 namespace strings_demo
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
