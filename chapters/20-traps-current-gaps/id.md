@@ -142,6 +142,8 @@ Konversi integer tidak pernah trap. Nilai yang tidak muat akan wrap: dengan `let
 
 `bounds_check`: pakai `v.get(i)?`. [Verified at the pin: guide traps, "Runtime traps"]
 
+`utf8_boundary`: slice `s[a..b]` pada `str` yang memotong karakter menjadi dua akan trap. Hint runtime menyebut `s.is_char_boundary` dan `s.floor_char_boundary`. Untuk teks dari luar, kumpulkan byte di `std.bytes.Bytes`, lalu pakai `bytes.to_str()?`. [Verified at the pin: guide traps, "Runtime traps"; dijalankan dengan v0.0.25 pada `"héllo"`, `s[0..2]` keluar dengan kode 101 dan `blood trap: utf8_boundary`]
+
 Contract melaporkan `requires_violation` atau `ensures_violation`. Assertion melaporkan `assertion_failed`. [Verified at the pin: guide traps, "Runtime traps"]
 
 Trap kepemilikan termasuk `empty_read`, `use_after_free`, `double_free`, dan `change_under_view`. [Verified at the pin: guide traps, "Runtime traps"]
@@ -168,6 +170,7 @@ Blood tidak punya jaminan tail call. Pakai `loop` dengan `continue(...)`. Kunci 
 - Tanpa `Map.iter()` atau `Vec.iter()`: pakai `for_each`, `Vec.map`, `Vec.filter`, atau `Vec.fold`. [Verified at the pin: guide traps, "Not here yet"]
 - Closure second-class tidak bisa menyebut kegagalan. Lewatkan literal closure langsung. Callback inline `Shared.with_mutex` boleh memakai `fail` atau `?` lewat `fails E`. [Verified at the pin: guide traps, "Not here yet"]
 - Tanpa `String` atau `Substring`: pakai `str` atau `std.bytes.Bytes`. [Verified at the pin: guide traps, "Not here yet"]
+- Tanpa `dyn`, associated types, atau metode trait generik: pakai `enum`, `<T: Trait>`, atau `service` dengan `layer` per kasus. [Verified at the pin: guide traps, "Not here yet"]
 
 ## Cek
 

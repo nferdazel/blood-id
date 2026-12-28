@@ -83,7 +83,7 @@ Berkas guide `std` dan `overview` tidak ada pada pin. Binary yang di-pin menyaji
 
 Tag upstream `v0.0.25` mengarah ke commit `427981f4d5a53da52eaa1f70b75170bd23c2de46`. [Verified at the pin: run in this batch, git rev-parse v0.0.25^{commit} in a clone of the upstream repository]
 
-Proses ini tidak membaca catatan rilis GitHub untuk `v0.0.25`. [Open: `target_commitish` rilis `v0.0.25` tidak dibaca, karena proses ini tidak punya akses jaringan]
+Catatan rilis GitHub untuk `v0.0.25` menyebut commit yang sama, dan terbit pada `2026-12-27T06:47:00Z`. [Verified at the pin: perintah `gh api` di bawah mengembalikan `target_commitish` `427981f4d5a53da52eaa1f70b75170bd23c2de46`, dibaca pada 2026-12-28]
 
 Jalankan:
 
@@ -91,7 +91,7 @@ Jalankan:
 gh api repos/anomalyco/blood/releases/tags/v0.0.25 --jq '{target_commitish, published_at, tag_name}'
 ```
 
-Teks edisi 0.1.0 memakai catatan rilis `v0.0.21`. Catatan itu menyebut commit `37743b769c9addf5c6ed0357caede6d6e8979992` sebagai `target_commitish`-nya, dan terbit pada `2026-12-23T22:05:32Z`. [Open: tidak dijalankan ulang pada `v0.0.25`]
+Teks edisi 0.1.0 memakai catatan rilis `v0.0.21`. Catatan itu menyebut commit `37743b769c9addf5c6ed0357caede6d6e8979992` sebagai `target_commitish`-nya, dan terbit pada `2026-12-23T22:05:32Z`. [Verified at the pin: `gh api` pada rilis `v0.0.21` mengembalikan `target_commitish` dan `published_at` yang sama, dibaca pada 2026-12-28]
 
 ## Lisensi
 
