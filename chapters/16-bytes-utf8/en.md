@@ -2,11 +2,11 @@
 chapter: 16
 title: Bytes and UTF-8
 job: Work with `[u8]`, `Vec<u8>`, and `std.bytes.Bytes`, and cross into `str` only through UTF-8 validation.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/16-bytes-utf8/bytes.blood"]
 glossary_added: ["bytes", "byte literal", "buffer", "UTF-8 validation", "framing"]
@@ -24,7 +24,7 @@ A byte literal `b"..."` has type `[u8; N]`. Arrays, `str`, `Vec<T>`, and `Bytes`
 
 A slice `d[a..b]` borrows part of the value. A `Bytes` value has `view_range(from, to)` and `slice_mut(from, to)`. `[u8]` values have dot-calls from `std.bytes`, such as `d.find_byte(0, d.len(), '\n')`. [Verified at the pin: guide bytes, "Views and slices"]
 
-A `[u8]` value is a borrowed byte slice. `Vec<u8>` is an owned vector. `std.bytes.Bytes` is an owned byte buffer. [Verified at the pin: guide bytes, "Bytes, Slices and Text"]
+The bytes card says to take `[u8]` parameters, build in `std.bytes.Bytes`, and return `Vec<u8>`. `b.into_vec()` returns the storage with no copy. [Verified at the pin: guide bytes, "Bytes, Slices and Text"]
 
 The sample makes a fixed `[u8; 3]` from `b"abc"`, a `Vec<u8>` from `b"hi"`, and a `Bytes` with `new()`. It pushes a string, a `u64`, and bytes. The output starts with `fixed=3 owned=3 joined=id:42abc`. [Verified at the pin: sample bytes.blood]
 
@@ -76,7 +76,7 @@ The sample creates a frame with `push_u32_be(0)`, then body bytes, then `put_u32
 
 This chapter leaves out the Raw I/O section of the bytes card. `std.os.filter(report)` needs `std.os.Libc` and fails `std.os.Errno`. [Verified at the pin: guide bytes, "Raw I/O"]
 
-`std.os.Libc` is raw C access. A package needs `ffi: Ffi {}` in `package.blood` to use it. [Verified at the pin: skills/blood/examples/bytes.blood at 37743b7]
+`std.os.Libc` is raw C access. A package needs `ffi: Ffi {}` in `package.blood` to use it. [Verified at the pin: skills/blood/examples/bytes.blood at 427981f]
 
 The sample uses no raw I/O and no `std.os.Libc`. [Verified at the pin: sample bytes.blood]
 
@@ -85,7 +85,7 @@ The sample uses no raw I/O and no `std.os.Libc`. [Verified at the pin: sample by
 The sample is `samples/16-bytes-utf8/bytes.blood`:
 
 ```blood
-// Syntax source: docs/guide/bytes.md and skills/blood/examples/par_bytes_tests.blood at commit 37743b7.
+// Syntax source: docs/guide/bytes.md and skills/blood/examples/par_bytes_tests.blood at commit 427981f.
 namespace bytes_demo
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {

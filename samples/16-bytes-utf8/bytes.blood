@@ -1,4 +1,4 @@
-// Syntax source: docs/guide/bytes.md and skills/blood/examples/par_bytes_tests.blood at commit 37743b7.
+// Syntax source: docs/guide/bytes.md and skills/blood/examples/par_bytes_tests.blood at commit 427981f.
 namespace bytes_demo
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {

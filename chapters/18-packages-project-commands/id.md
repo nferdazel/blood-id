@@ -2,11 +2,11 @@
 chapter: 18
 title: Packages and the Project Commands
 job: Create a package with `blood new`, read `package.blood`, and run `blood check`, `blood build`, and `blood run` on it.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/18-packages-project-commands/hello_pkg"]
 glossary_added: []
@@ -32,7 +32,7 @@ Hanya `name` yang wajib. Nama memuat sampai 128 huruf ASCII, angka, `_`, `-`, da
 
 `package.blood` pada sample menetapkan `name: "hello_pkg"` dan `entry: "hello_pkg.main"`. [Verified at the pin: sample samples/18-packages-project-commands/hello_pkg]
 
-Field `entry` di `package.blood` menamai item tempat `blood run` memulai, misalnya `app.main`. [Verified at the pin: guide packages, "Manifest (`package.blood`)"]
+Field `entry` di `package.blood` menamai item tempat `blood run` memulai secara default, misalnya `app.main`. [Verified at the pin: guide packages, "Manifest (`package.blood`)"]
 
 Pada run sample, `entry: "hello_pkg.main"` memulai `pub fn main()`. [Verified at the pin: sample samples/18-packages-project-commands/hello_pkg]
 
@@ -60,7 +60,7 @@ Package {
 
 ```blood
 // src/hello_pkg.blood
-// Syntax source: docs/guide/packages.md, docs/guide/testing.md, and skills/blood/examples/hello.blood at commit 37743b7.
+// Syntax source: docs/guide/packages.md, docs/guide/testing.md, and skills/blood/examples/hello.blood at commit 427981f.
 namespace hello_pkg
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
@@ -94,7 +94,7 @@ Sebuah proyek menjalankan `blood check`, lalu `blood test`, lalu `blood build ap
 
 `blood --json check` mencetak `{ ok, diagnostics }`. Di luar pohon `package.blood` atau `workspace.blood`, `check`, `test`, dan `build` keluar dengan kode 2 dan `no_project`. [Verified at the pin: guide traps, "CLI and refusals"]
 
-`--frozen` membutuhkan head yang diterima. Jalankan `blood check` dulu. [Verified at the pin: guide traps, "CLI and refusals"]
+`--read-only-store` membutuhkan head yang diterima. Jalankan `blood check` dulu. Teks penolakannya adalah `--read-only-store needs an accepted head`. `--frozen` adalah flag terpisah di pin. Teks 0.1.0 memakainya untuk penolakan ini. [Verified at the pin: guide traps, "CLI and refusals"; Verified at the pin: compiler/drive/admit/pipeline.blood at 427981f]
 
 Sumber dependency adalah `.Blood`, `.Path { path: "../shared" }`, atau `.Git`. Tanpa sumber, member workspace ditemukan berdasarkan nama. [Verified at the pin: guide packages, "Manifest (`package.blood`)"]
 
@@ -104,7 +104,7 @@ Sumber dependency adalah `.Blood`, `.Path { path: "../shared" }`, atau `.Git`. T
 
 `toolchain: "X.Y.Z"` menyematkan kompiler. Field ini ada di `workspace.blood`, atau di `package.blood` bila tidak ada workspace. [Verified at the pin: guide packages, "Compiler version"]
 
-`blood` mencari pin toolchain di folder saat ini dan folder di atasnya. `blood` beralih ke versi itu sebelum memuat proyek, lalu mengunduh versi itu bila belum ada. [Verified at the pin: guide packages, "Compiler version"]
+`blood` mencari pin toolchain di folder saat ini dan folder di atasnya. `blood` beralih ke versi itu sebelum memuat proyek, lalu bertanya sebelum mengunduh versi yang belum ada. [Verified at the pin: guide packages, "Compiler version"]
 
 Berkas test memakai nama sibling seperti `foo_tests.blood`, `*_spec.blood`, atau `tests.blood`. Blok `test` inline juga bisa. Tanpa `batches`, berkas test masuk batch sendiri yang dilewati build. [Verified at the pin: guide packages, "Workspace and tests"]
 

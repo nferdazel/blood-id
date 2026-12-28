@@ -2,11 +2,11 @@
 chapter: 10
 title: Borrow, mut, and move
 job: Read a parameter as a borrow, mark `mut` and `move` at the definition and the call site, and copy only with `.clone()`.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/10-borrow-mut-move/ownership.blood"]
 glossary_added: ["read borrow", "exclusive borrow", "move", "clone"]
@@ -42,18 +42,18 @@ Clone ladder dimulai dengan borrow: `view`, `get_view`, `get_view_str`, dan `vie
 
 ## Pernyataan tentang memory safety
 
-README mencantumkan memory safety sebagai fitur: "Blood checks ownership at compile time, with no garbage collector and no lifetime parameters." [Stated by the project: README.md at 37743b7]
+README mencantumkan memory safety sebagai fitur: "Blood checks ownership at compile time, with no garbage collector and no lifetime parameters." [Stated by the project: README.md at 427981f]
 
-`.github/SECURITY.md` di pin menyatakan ownership checker masih early pre-alpha dan "still accepts some unsafe programs". [Verified at the pin: .github/SECURITY.md at 37743b7]
+`.github/SECURITY.md` di pin menyatakan ownership checker masih early pre-alpha dan "still accepts some unsafe programs". [Verified at the pin: .github/SECURITY.md at 427981f]
 
-Bab ini mengutip kedua pernyataan itu dan tidak membuat klaim yang lebih kuat. [Verified at the pin: .github/SECURITY.md at 37743b7; Verified at the pin: sample ownership.blood]
+Bab ini mengutip kedua pernyataan itu dan tidak membuat klaim yang lebih kuat. [Verified at the pin: .github/SECURITY.md at 427981f; Verified at the pin: sample ownership.blood]
 
 ## Sample
 
 Sample ada di `samples/10-borrow-mut-move/ownership.blood`:
 
 ```blood
-// Syntax source: docs/guide/ownership.md and skills/blood/examples/tour.blood at commit 37743b7.
+// Syntax source: docs/guide/ownership.md and skills/blood/examples/tour.blood at commit 427981f.
 namespace ownership_demo
 
 pub struct Label {

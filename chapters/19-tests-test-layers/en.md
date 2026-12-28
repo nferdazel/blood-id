@@ -2,11 +2,11 @@
 chapter: 19
 title: Tests and Test Layers
 job: Write `test` blocks with `assert`, replace host services with test layers such as `std.sys.MemFs`, and run them with `blood test`.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/19-tests-test-layers/memfs_pkg"]
 glossary_added: []
@@ -46,7 +46,7 @@ Package {
 
 ```blood
 // src/memfs_pkg.blood
-// Syntax source: docs/guide/testing.md and skills/blood/examples/memfs.blood at commit 37743b7, and blood guide std (served by the pinned binary).
+// Syntax source: docs/guide/testing.md and skills/blood/examples/memfs.blood at commit 427981f, and blood guide std (served by the pinned binary).
 namespace memfs_pkg
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
@@ -79,15 +79,15 @@ From the package root, `$BLOOD check`, `$BLOOD test`, and `$BLOOD run` each exit
 
 ## Not run by this book
 
-`test "name" { ... }` in `*_tests.blood` is a test block in the `tests` batch. It allows `provide { ... }` and `?`. [Verified at the pin: guide testing, "Tests and assertions"]
+A test block in `*_tests.blood` allows `provide { ... }` and `?`. [Verified at the pin: guide testing, "Tests and assertions"]
 
-An `assert <bool>` uses `RecordAsserts` in tests. A helper that uses it needs `needs { std.test.Asserts }`. Elsewhere `assert` traps. The comparison `a == b` can show both values. [Verified at the pin: guide testing, "Tests and assertions"]
+An `assert` uses the built-in check in tests, or with `std.test.Asserts` through `needs` or a lexical `provide`. Elsewhere `assert` traps. The comparison `a == b` can show both values. [Verified at the pin: guide testing, "Tests and assertions"]
 
-The helpers are `std.test.assert_eq(label, got, want)` and `fail_msg(label)`. `dbg(expr)` returns the value and prints to stderr. It does nothing on Wasm and is stripped in `--release` with `dbg_in_release`. [Verified at the pin: guide testing, "Tests and assertions"]
+The helpers are `std.test.assert_eq(label, got, want)` and `fail_msg(label)`. `dbg(expr)` returns the value. It prints to stderr, except on Wasm or in `--release`. [Verified at the pin: guide testing, "Tests and assertions"]
 
 An owned `std.r#test.MemFs.new()` has `write`, `read_text`, `list`, and `remove_tree`. [Verified at the pin: guide testing, "Test layers"]
 
-`std.r#test.TempDir` is a linear disk layer. The methods `new()`, `with_prefix(p)`, and `new_in(base, p)` need `Fs`, and the first two also need `Env`. They fail `IoError`. The layer also has `t.path()`, `t.join(rel)`, `close(move t)`, and `keep(move t) -> str`. [Verified at the pin: guide testing, "Test layers"]
+`std.r#test.TempDir` is a linear layer. The methods `new()`, `with_prefix(p)`, and `new_in(base, p)` need `Fs`, and the first two also need `Env`. They fail `IoError`. The layer also has `t.path()`, `t.join(rel)`, `close(move t)`, and `keep(move t) -> str`. [Verified at the pin: guide testing, "Test layers"; Verified at the pin: std/test/temp_dir.blood at 427981f]
 
 Each `provide` gets fresh state for `std.sys.Clock.Test`, `Env.Test`, and `Stdio.Capture`. The controls are `Clock.TestControl`, `Env.TestControl`, and `Stdio.CaptureControl`. [Verified at the pin: guide testing, "Test layers"]
 
@@ -103,7 +103,7 @@ With `batches`, declare `Batch { name: "tests", marks: [.Test, .Leaf], include: 
 
 `--replay TOKEN` replays a `bt1_` token. [Verified at the pin: guide testing, "`blood test` flags"]
 
-`--dev` is the default at `-O0`. `--release` uses `-O3`. [Verified at the pin: guide testing, "`blood test` flags"]
+`--dev` is the default at `-O0`. `--release` uses `-O3`. `--guard`, `--asan`, `--tsan`, and `--ubsan` go with them. [Verified at the pin: guide testing, "`blood test` flags"]
 
 `--show-output`, `--slowest N`, `--last`, `--failed`, and `--update` control output and report runs. `--update` can alter sources. [Verified at the pin: guide testing, "`blood test` flags"]
 

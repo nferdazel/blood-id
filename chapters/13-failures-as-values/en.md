@@ -2,11 +2,11 @@
 chapter: 13
 title: Failures as Values
 job: Declare failures with `fails`, raise them with `fail`, and handle them with `?`, `??`, and `try`/`catch`.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/13-failures-as-values/failures.blood"]
 glossary_added: ["failure", "fails", "try/catch"]
@@ -57,7 +57,7 @@ The sample prints `maybe=7 default=9` for `o.unwrap_or(0)` and `none ?? 9`. [Ver
 The sample is `samples/13-failures-as-values/failures.blood`:
 
 ```blood
-// Syntax source: docs/guide/effects.md namespace docs.guide.effects at commit 37743b7, and blood guide std (served by the pinned binary).
+// Syntax source: docs/guide/effects.md namespace docs.guide.effects at commit 427981f, and blood guide std (served by the pinned binary).
 namespace failures_demo
 
 @derive(Copy, Show) struct TooBig { n: u64 }

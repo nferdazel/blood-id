@@ -2,11 +2,11 @@
 chapter: 17
 title: Files, Standard Input, and Exit Codes
 job: Read and write files through `std.sys.Fs`, read arguments and environment, and return an exit status from `main`.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/17-files-stdin-exit/files.blood"]
 glossary_added: ["file system", "memory filesystem", "exit code", "standard input"]
@@ -26,7 +26,7 @@ Bab ini membaca dan menulis berkas melalui `std.sys.Fs`, membaca argumen dan env
 
 `std.sys.write_text(path, text)` menulis teks `str`. [Verified at the pin: guide std, "std.sys.Fs"]
 
-`std.sys.MemFs` adalah layer test untuk `std.sys.Fs`. `provide { std.sys.MemFs }` menyediakan berkas di memori tanpa penulisan berkas nyata. [Verified at the pin: guide std, "std.sys.Fs"; Verified at the pin: skills/blood/examples/memfs.blood at 37743b7]
+`std.sys.MemFs` adalah layer test untuk `std.sys.Fs`. `provide { std.sys.MemFs }` menyediakan berkas di memori tanpa penulisan berkas nyata. [Verified at the pin: guide std, "std.sys.Fs"; Verified at the pin: skills/blood/examples/memfs.blood at 427981f]
 
 `main` pada sample memakai `provide { std.sys.MemFs, std.sys.Env.Test }`. Sample menulis `/note.txt`, membaca byte dan teks, lalu memeriksa `exists`. Outputnya `exists=true bytes=5 text=hello args=0 mode=none`. [Verified at the pin: sample files.blood]
 
@@ -34,9 +34,9 @@ Bab ini membaca dan menulis berkas melalui `std.sys.Fs`, membaca argumen dan env
 
 ## Argumen dan environment
 
-`std.sys.Env` ada di `Host`. `Env.var(str)` mengembalikan `Option<str>`, dan `Env.arg(u64)` mengembalikan `Option<str>`. [Verified at the pin: guide std, "std.sys.Stdio/Env"]
+`std.sys.Env` ada di `Host`. `Env.var(str)` mengembalikan `Option<str>`, dan `Env.arg(u64)` mengembalikan `Option<str>`. [Verified at the pin: guide std, "std.sys.Stdio/Env/Process"]
 
-`std.os.args()` mengembalikan `Vec<str>` dan membutuhkan `{ std.sys.Env }`. `std.os.env(str)` mengembalikan `str`, membutuhkan `{ std.sys.Env }`, dan gagal dengan `NotFound`. [Verified at the pin: guide std, "std.sys.Stdio/Env"]
+`std.os.args()` mengembalikan `Vec<str>` dan membutuhkan `{ std.sys.Env }`. `std.os.env(str)` mengembalikan `str`, membutuhkan `{ std.sys.Env }`, dan gagal dengan `NotFound`. [Verified at the pin: guide std, "std.sys.Stdio/Env/Process"]
 
 Sample menyediakan `std.sys.Env.Test`. `std.os.args()` mengembalikan vector kosong, dan `Env.var("MODE") ?? "none"` mengembalikan `none`. Output-nya memuat `args=0 mode=none`. [Verified at the pin: sample files.blood]
 
@@ -52,9 +52,9 @@ Sample mengembalikan `0`, dan verifier mencatat kode keluar 0. [Verified at the 
 
 ## Input standar dilewati
 
-Bab ini tidak membaca input standar. `std.sys.Stdio.read_in(mut b)` mengembalikan 0 di akhir input dan gagal dengan `std.sys.IoError`. [Verified at the pin: guide std, "std.sys.Stdio/Env"]
+Bab ini tidak membaca input standar. `std.sys.Stdio.read_in(mut b)` mengembalikan 0 di akhir input dan gagal dengan `std.sys.IoError`. [Verified at the pin: guide std, "std.sys.Stdio/Env/Process"]
 
-Contoh upstream `io.blood` membaca seluruh input standar ke `std.bytes.Bytes` dengan panggilan `read_in` berulang. [Verified at the pin: skills/blood/examples/io.blood at 37743b7]
+Contoh upstream `io.blood` membaca seluruh input standar ke `std.bytes.Bytes` dengan panggilan `read_in` berulang. [Verified at the pin: skills/blood/examples/io.blood at 427981f]
 
 Sample tidak membaca input standar. [Verified at the pin: sample files.blood]
 
@@ -63,7 +63,7 @@ Sample tidak membaca input standar. [Verified at the pin: sample files.blood]
 Sample ada di `samples/17-files-stdin-exit/files.blood`:
 
 ```blood
-// Syntax source: docs/guide/effects.md and skills/blood/examples/memfs.blood at commit 37743b7, and blood guide std (served by the pinned binary).
+// Syntax source: docs/guide/effects.md and skills/blood/examples/memfs.blood at commit 427981f, and blood guide std (served by the pinned binary).
 namespace files_demo
 
 pub fn main() -> u8 needs { std.sys.Stdio } {
@@ -118,7 +118,7 @@ Kode keluar bukan nol dari `main` hanya diajarkan dari kartu effects. [Verified 
 
 Buku ini tidak menjalankan sample yang mengembalikan status keluar bukan nol, karena `tools/verify-samples.sh` menganggap kode keluar bukan nol sebagai `FAIL`.
 
-`Env.arg(u64)` dan `std.os.env(str)` tidak ada di sample. Buku ini tidak menjalankan sample dengan keduanya. [Verified at the pin: guide std, "std.sys.Stdio/Env"]
+`Env.arg(u64)` dan `std.os.env(str)` tidak ada di sample. Buku ini tidak menjalankan sample dengan keduanya. [Verified at the pin: guide std, "std.sys.Stdio/Env/Process"]
 
 ## Cek
 

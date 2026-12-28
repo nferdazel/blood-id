@@ -2,11 +2,11 @@
 chapter: 03
 title: Files, Namespaces, and Names
 job: Place code in a `namespace`, reach other items by dot path without imports, and declare mutable `let` bindings.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/03-files-namespaces-names/names.blood"]
 glossary_added: ["namespace", "dot path", "binding"]
@@ -34,9 +34,9 @@ Paket scratch dengan berkas yang berisi `namespace school.roll;` lulus `blood ch
 
 ## Aturan penamaan
 
-Gunakan snake_case untuk nama berkas, nama fungsi, dan nama field. Gunakan UpperCamel untuk nama tipe dan nama varian. Gunakan kebab-case untuk nama folder app dan nama paket app. Berkas test memakai akhiran `*_tests.blood`. [Verified at the pin: guide naming, "Core laws and casing"]
+Gunakan snake_case untuk nama berkas, nama fungsi, dan nama field. Gunakan UpperCamel untuk nama tipe dan nama varian. Gunakan kebab-case untuk nama folder app dan nama paket app. Berkas test memakai akhiran `*_tests.blood`. [Verified at the pin: guide naming, "What goes in a name"]
 
-Tulis nama item dengan path lebih dulu, misalnya `csv.parse_row` atau `sql.Error`. [Verified at the pin: guide naming, "Core laws and casing"]
+Pemanggil menulis `csv.parse_row`, jadi beri nama fungsi `parse_row`, bukan `parse_csv_row`. [Verified at the pin: guide naming, "What goes in a name"]
 
 ## Binding dengan let
 
@@ -55,7 +55,7 @@ Sample menandai kedua fungsi dengan `pub`. [Verified at the pin: sample names.bl
 Sample ada di `samples/03-files-namespaces-names/names.blood`:
 
 ```blood
-// Syntax source: skills/blood/examples/hello.blood at commit 37743b7.
+// Syntax source: skills/blood/examples/hello.blood at commit 427981f.
 namespace school.roll
 
 pub fn label(name: str) -> str {
@@ -93,7 +93,7 @@ $BLOOD run samples/03-files-namespaces-names/names.blood
 
 ## Tidak dijalankan oleh buku ini
 
-Kedua kartu guide berbeda pendapat soal visibilitas default item tanpa penanda. `blood guide language` menyatakan bahwa `pub` mengekspor item. `blood guide style` menyatakan bahwa item tanpa penanda sudah publik saat ini. Tidak ada sample di batch ini yang menyelesaikan pertanyaan itu, jadi buku ini hanya menyebut `pub` sebagai aturan gaya. [Verified at the pin: guide language, "Definitions & visibility"; Verified at the pin: guide style, "Visibility"; Open: what a bare item exports or hides]
+Kedua kartu guide menyatakan bahwa item tanpa penanda bersifat publik saat ini. `blood guide language` menyatakan "With neither, it's public for now". `blood guide style` menyatakan "Bare items are public today". Buku ini menyebut `pub` dan `priv` sebagai aturan gaya. [Verified at the pin: guide language, "Definitions & visibility"; Verified at the pin: guide style, "Visibility"]
 
 Komentar blok dengan `/* */` menghasilkan refusal `syntax_error`. [Verified at the pin: guide traps, "CLI and refusals"]
 

@@ -2,11 +2,11 @@
 chapter: 16
 title: Bytes and UTF-8
 job: Work with `[u8]`, `Vec<u8>`, and `std.bytes.Bytes`, and cross into `str` only through UTF-8 validation.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/16-bytes-utf8/bytes.blood"]
 glossary_added: ["bytes", "byte literal", "buffer", "UTF-8 validation", "framing"]
@@ -24,7 +24,7 @@ Literal byte `b"..."` bertipe `[u8; N]`. Array, `str`, `Vec<T>`, dan `Bytes` oto
 
 Slice `d[a..b]` meminjam sebagian nilai. Nilai `Bytes` punya `view_range(from, to)` dan `slice_mut(from, to)`. Nilai `[u8]` punya dot-call dari `std.bytes`, misalnya `d.find_byte(0, d.len(), '\n')`. [Verified at the pin: guide bytes, "Views and slices"]
 
-Nilai `[u8]` adalah slice byte pinjaman. `Vec<u8>` adalah vector milik sendiri. `std.bytes.Bytes` adalah buffer byte milik sendiri. [Verified at the pin: guide bytes, "Bytes, Slices and Text"]
+Kartu bytes menyarankan menerima parameter `[u8]`, membangun di `std.bytes.Bytes`, dan mengembalikan `Vec<u8>`. `b.into_vec()` mengembalikan penyimpanan tanpa salinan. [Verified at the pin: guide bytes, "Bytes, Slices and Text"]
 
 Sample membuat `[u8; 3]` tetap dari `b"abc"`, `Vec<u8>` dari `b"hi"`, dan `Bytes` dengan `new()`. Sample mendorong string, `u64`, dan byte. Output-nya diawali `fixed=3 owned=3 joined=id:42abc`. [Verified at the pin: sample bytes.blood]
 
@@ -76,7 +76,7 @@ Sample membuat frame dengan `push_u32_be(0)`, lalu byte body, lalu `put_u32_be(a
 
 Bab ini melewati bagian Raw I/O di kartu bytes. `std.os.filter(report)` membutuhkan `std.os.Libc` dan gagal dengan `std.os.Errno`. [Verified at the pin: guide bytes, "Raw I/O"]
 
-`std.os.Libc` adalah akses C mentah. Paket membutuhkan `ffi: Ffi {}` di `package.blood` untuk memakainya. [Verified at the pin: skills/blood/examples/bytes.blood at 37743b7]
+`std.os.Libc` adalah akses C mentah. Paket membutuhkan `ffi: Ffi {}` di `package.blood` untuk memakainya. [Verified at the pin: skills/blood/examples/bytes.blood at 427981f]
 
 Sample tidak memakai raw I/O dan tidak memakai `std.os.Libc`. [Verified at the pin: sample bytes.blood]
 
@@ -85,7 +85,7 @@ Sample tidak memakai raw I/O dan tidak memakai `std.os.Libc`. [Verified at the p
 Sample ada di `samples/16-bytes-utf8/bytes.blood`:
 
 ```blood
-// Syntax source: docs/guide/bytes.md and skills/blood/examples/par_bytes_tests.blood at commit 37743b7.
+// Syntax source: docs/guide/bytes.md and skills/blood/examples/par_bytes_tests.blood at commit 427981f.
 namespace bytes_demo
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {

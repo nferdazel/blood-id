@@ -50,8 +50,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # UNTESTED: this job has not run in CI. It installs Blood v0.0.21 from the
-  # pinned commit 37743b7, verifies the samples, and renders the book.
+  # This job installs Blood v0.0.25 from the pinned commit 427981f, verifies
+  # the samples, and renders the book. The job name is a required check name,
+  # so it stays as it is.
   verify:
     name: "Verify: samples and build (untested)"
     needs: [preflight]
@@ -67,12 +68,12 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.blood
-          key: blood-0.0.21-${{ runner.os }}-${{ runner.arch }}
+          key: blood-0.0.25-${{ runner.os }}-${{ runner.arch }}
 
-      - name: "Install pinned Blood 0.0.21 (untested)"
+      - name: "Install pinned Blood 0.0.25"
         env:
-          BLOOD_PIN: 37743b769c9addf5c6ed0357caede6d6e8979992
-          BLOOD_TOOLCHAIN_VERSION: 0.0.21
+          BLOOD_PIN: 427981f4d5a53da52eaa1f70b75170bd23c2de46
+          BLOOD_TOOLCHAIN_VERSION: 0.0.25
         run: |
           curl -fsSL -o /tmp/blood-install.sh \
             "https://raw.githubusercontent.com/anomalyco/blood/$BLOOD_PIN/tools/install/install.sh"

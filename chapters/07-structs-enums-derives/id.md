@@ -2,11 +2,11 @@
 chapter: 07
 title: Structs, Enums, and Derives
 job: Model data with structs that carry field defaults and enums that carry payloads, and get `Copy` and `Eq` from `@derive`.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/07-structs-enums-derives/shapes.blood"]
 glossary_added: ["derive", "refined type"]
@@ -57,7 +57,7 @@ Struct dengan `pub open: bool` dan `pub locked: bool` bisa terbuka dan terkunci 
 Sample ada di `samples/07-structs-enums-derives/shapes.blood`.
 
 ```blood
-// Syntax source: docs/guide/language.md and skills/blood/examples/tour.blood at commit 37743b7.
+// Syntax source: docs/guide/language.md and skills/blood/examples/tour.blood at commit 427981f.
 namespace shapes_demo
 
 @derive(Copy, Eq)

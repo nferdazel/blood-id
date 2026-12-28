@@ -1,6 +1,6 @@
 # Blood {.unnumbered}
 
-Blood is a systems programming language. This book teaches it against one fixed release, `v0.0.21`, at commit `37743b769c9addf5c6ed0357caede6d6e8979992`.
+Blood is a systems programming language. This book teaches it against one fixed release, `v0.0.25`, at commit `427981f4d5a53da52eaa1f70b75170bd23c2de46`.
 
 Every code sample is compiled and run by `tools/verify-samples.sh` at that pin. A sample that works only on another compiler version does not count.
 

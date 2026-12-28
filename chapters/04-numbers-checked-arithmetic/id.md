@@ -2,11 +2,11 @@
 chapter: 04
 title: Numbers and Checked Arithmetic
 job: Use the integer and float types, give literals a type, and know that `+ - *` trap on overflow while conversions wrap.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/04-numbers-checked-arithmetic/numbers.blood"]
 glossary_added: ["checked arithmetic", "overflow wrap"]
@@ -22,7 +22,7 @@ Bab ini memperkenalkan tipe integer dan float, literal bertipe, dan konversi. Ba
 
 Blood punya tipe integer bertanda `i8`, `i16`, `i32`, dan `i64`, dan tipe integer tanpa tanda `u8`, `u16`, `u32`, dan `u64`. Blood punya tipe float `f32` dan `f64`. [Verified at the pin: guide language, "Types & ownership"]
 
-Beri tipe pada literal dengan akhiran, misalnya `250u8` atau `1.5f64`, atau dengan anotasi seperti `let n: i64 = -4`. Literal mengambil tipe dari slot-nya. [Verified at the pin: skills/blood/examples/ints.blood at 37743b7; Verified at the pin: guide traps, "CLI and refusals"]
+Beri tipe pada literal dengan akhiran, misalnya `250u8` atau `1.5f64`, atau dengan anotasi seperti `let n: i64 = -4`. Literal mengambil tipe dari slot-nya. [Verified at the pin: skills/blood/examples/ints.blood at 427981f; Verified at the pin: guide traps, "CLI and refusals"]
 
 ## Konversi
 
@@ -43,7 +43,7 @@ Sample menandai `wrap_add` dengan `@overflow(wrap)`. Panggilan `wrap_add(250u8, 
 Sample ada di `samples/04-numbers-checked-arithmetic/numbers.blood`:
 
 ```blood
-// Syntax source: skills/blood/examples/ints.blood at commit 37743b7.
+// Syntax source: skills/blood/examples/ints.blood at commit 427981f.
 namespace numbers_demo
 
 @overflow(wrap)

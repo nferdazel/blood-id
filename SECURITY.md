@@ -21,7 +21,7 @@ Include the commit, the file, the command you ran, and the result.
 
 ## What belongs somewhere else
 
-A compiler bug at the pin belongs to the Blood project at commit `37743b7`. A statement that is
+A compiler bug at the pin belongs to the Blood project at commit `427981f`. A statement that is
 wrong at the pin, a broken sample, or a typo is an ordinary issue.
 
 ## How the repository is protected

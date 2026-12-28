@@ -2,11 +2,11 @@
 chapter: 04
 title: Numbers and Checked Arithmetic
 job: Use the integer and float types, give literals a type, and know that `+ - *` trap on overflow while conversions wrap.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/04-numbers-checked-arithmetic/numbers.blood"]
 glossary_added: ["checked arithmetic", "overflow wrap"]
@@ -22,7 +22,7 @@ This chapter introduces the integer and float types, typed literals, and convers
 
 Blood has the signed integer types `i8`, `i16`, `i32`, and `i64`, and the unsigned integer types `u8`, `u16`, `u32`, and `u64`. It has the float types `f32` and `f64`. [Verified at the pin: guide language, "Types & ownership"]
 
-Give a literal a type with a suffix, such as `250u8` or `1.5f64`, or with an annotation such as `let n: i64 = -4`. A literal takes the type of its slot. [Verified at the pin: skills/blood/examples/ints.blood at 37743b7; Verified at the pin: guide traps, "CLI and refusals"]
+Give a literal a type with a suffix, such as `250u8` or `1.5f64`, or with an annotation such as `let n: i64 = -4`. A literal takes the type of its slot. [Verified at the pin: skills/blood/examples/ints.blood at 427981f; Verified at the pin: guide traps, "CLI and refusals"]
 
 ## Conversion
 
@@ -43,7 +43,7 @@ The sample marks `wrap_add` with `@overflow(wrap)`. The call `wrap_add(250u8, 10
 The sample is `samples/04-numbers-checked-arithmetic/numbers.blood`:
 
 ```blood
-// Syntax source: skills/blood/examples/ints.blood at commit 37743b7.
+// Syntax source: skills/blood/examples/ints.blood at commit 427981f.
 namespace numbers_demo
 
 @overflow(wrap)

@@ -2,11 +2,11 @@
 chapter: 08
 title: Pattern Matching
 job: Take values apart with exhaustive `match`, `if x is`, and `let ... else`, and know which patterns do not exist.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/08-pattern-matching/matching.blood"]
 glossary_added: ["exhaustive match", "pattern guard"]
@@ -53,7 +53,7 @@ Blood tidak punya range pattern dan tidak punya slice pattern. [Verified at the 
 Sample ada di `samples/08-pattern-matching/matching.blood`:
 
 ```blood
-// Syntax source: skills/blood/examples/tour.blood and docs/guide/language.md at commit 37743b7.
+// Syntax source: skills/blood/examples/tour.blood and docs/guide/language.md at commit 427981f.
 namespace matching_demo
 
 @derive(Copy, Eq)

@@ -1,6 +1,6 @@
 # Blood: A Pinned Guide, outline
 
-- Pin: blood 0.0.21 @ commit 37743b769c9addf5c6ed0357caede6d6e8979992 (release v0.0.21)
+- Pin: blood 0.0.25 @ commit 427981f4d5a53da52eaa1f70b75170bd23c2de46 (release v0.0.25). Edition 0.1.0 used 0.0.21 (ADR-014).
 - Sample runner: samples run through `blood run FILE.blood` via `tools/verify-samples.sh` at `$BLOOD_HOME` (default `~/.blood`)
 - Language policy: one id/en pair per chapter. `en` is the manuscript of record and `id` is the mirror. The `id.md` heading is the Indonesian title. The `title:` frontmatter stays English in both files.
 - Reader: an experienced programmer who has never used Blood. This is not a learn-to-program book.
@@ -11,11 +11,11 @@
 
 **Status:** adopted into the repository on 2026-12-24 as the phase 2 plan. The owner defaults in section E apply, except E4, which stays open.
 
-**What this outline covers:** the chapter sequence for the whole book at pin `v0.0.21`, commit `37743b7`. It keeps chapters 1 and 2 as they are. It proposes chapters 3 to 20 and four appendices.
+**What this outline covers:** the chapter sequence for the whole book at pin `v0.0.25`, commit `427981f`. Edition 0.1.0 at `v0.0.21` stays as shipped (ADR-014). Chapters 1 and 2 keep the 0.1.0 structure. It proposes chapters 3 to 20 and four appendices.
 
 **What it does not cover:**
 
-- Releases after `v0.0.21`.
+- Releases after `v0.0.25`.
 - Compiler internals.
 - Five topics that the pinned guide covers but that this book defers (see section D): concurrency, native and terminal UI, FFI and WebAssembly, performance tooling, and `pkg/verify`.
 - Blood's first-party packages (`csv`, `http`, `regex`, and the rest). Using one needs `blood pkg add`, which fetches over the network.

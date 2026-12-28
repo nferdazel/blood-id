@@ -2,11 +2,11 @@
 chapter: 14
 title: Services and provide
 job: Declare the services a function uses with `needs`, and wire them at the root with `provide`.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/14-services-provide/services.blood"]
 glossary_added: ["service", "needs", "provide", "layer"]
@@ -32,18 +32,18 @@ Root, seperti `main` atau blok `test`, menyambungkan layer dengan `provide { L }
 
 Hukum 4 di overview menaruh `provide { std.sys.Host } { .. }` di puncak. `std.os.Libc` terpisah. [Verified at the pin: guide overview, "5 core laws"]
 
-Berkas upstream `memfs.blood` menaruh `provide { std.sys.MemFs }` dan layer test lain di dalam blok `test`. [Verified at the pin: skills/blood/examples/memfs.blood at 37743b7]
+Berkas upstream `memfs.blood` menaruh `provide { std.sys.MemFs }` dan layer test lain di dalam blok `test`. [Verified at the pin: skills/blood/examples/memfs.blood at 427981f]
 
 Fungsi `main` di sample menulis `provide { std.sys.Clock.Fixed } { .. }` dan memanggil `stamp()`. Hasilnya mencetak `now=0`. [Verified at the pin: guide effects, "Services and provide"; Verified at the pin: sample services.blood]
 
-Contoh guide upstream memastikan bahwa `std.sys.Clock.now()` bernilai 0 di bawah `std.sys.Clock.Fixed`. [Verified at the pin: docs/guide/examples.blood at 37743b7]
+Contoh guide upstream memastikan bahwa `std.sys.Clock.now()` bernilai 0 di bawah `std.sys.Clock.Fixed`. [Verified at the pin: docs/guide/examples.blood at 427981f]
 
 ## Sample
 
 Sample ada di `samples/14-services-provide/services.blood`:
 
 ```blood
-// Syntax source: docs/guide/effects.md at commit 37743b7, and blood guide overview (served by the pinned binary).
+// Syntax source: docs/guide/effects.md at commit 427981f, and blood guide overview (served by the pinned binary).
 namespace services_demo
 
 /// `stamp` declares the `std.sys.Clock` service in its signature.
@@ -86,7 +86,7 @@ Sample menjalankan `provide { std.sys.Clock.Fixed }` dari `main`. Pada run ini, 
 
 `service_wiring` adalah penolakan untuk kapabilitas `provide` yang tidak bisa dipegang fungsi, atau untuk provider yang tidak ada. `missing_provider` adalah penolakan untuk layer yang membutuhkan service yang tidak disediakan. [Verified at the pin: guide effects, "Diagnostic codes"]
 
-Kartu effects menyebut `main` sebagai root. Kartu itu menandai `provide { std.sys.Host }` sebagai roots-only. Di `docs/guide/examples.blood` pada pin, `provide { std.sys.Clock.Fixed }` muncul di dalam `test "clock"`. [Verified at the pin: guide effects, "Services and provide"; Verified at the pin: docs/guide/examples.blood at 37743b7]
+Kartu effects menyebut `main` sebagai root. Kartu itu menandai `provide { std.sys.Host }` sebagai roots-only. Di `docs/guide/examples.blood` pada pin, `provide { std.sys.Clock.Fixed }` muncul di dalam `test "clock"`. [Verified at the pin: guide effects, "Services and provide"; Verified at the pin: docs/guide/examples.blood at 427981f]
 
 ## Cek
 

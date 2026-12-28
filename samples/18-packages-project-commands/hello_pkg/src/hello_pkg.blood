@@ -1,4 +1,4 @@
-// Syntax source: docs/guide/packages.md, docs/guide/testing.md, and skills/blood/examples/hello.blood at commit 37743b7.
+// Syntax source: docs/guide/packages.md, docs/guide/testing.md, and skills/blood/examples/hello.blood at commit 427981f.
 namespace hello_pkg
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {

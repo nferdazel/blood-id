@@ -2,11 +2,11 @@
 chapter: 09
 title: Functions, Methods, and Closures
 job: Define functions with tail returns, write `T.f` methods, pass inline closures, and state `requires`/`ensures` as runtime checks.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/09-functions-methods-closures/functions.blood"]
 glossary_added: ["tail return", "method", "inline closure", "runtime contract"]
@@ -36,7 +36,7 @@ The sample defines `Line.total(l: Line)`. It calls `l.total()`, which returns `1
 
 ## Closures
 
-Closures are second-class and inline only. The form `xs.filter { x => x % 2 == 0 }` passes an inline closure. [Verified at the pin: guide language, "Functions, failures, closures"; Verified at the pin: sample functions.blood]
+A closure goes straight into a call. The form `xs.filter { x => x % 2 == 0 }` passes an inline closure. A stored closure has the type `fn(T) -> R` and captures nothing. [Verified at the pin: guide language, "Functions, failures, closures"; Verified at the pin: sample functions.blood]
 
 The sample filters `[1, 2, 3, 4]` to two even values and prints `evens=2`. [Verified at the pin: sample functions.blood]
 
@@ -46,7 +46,7 @@ A closure with no arguments writes `retry() { refresh() }` or `{ => refresh() }`
 
 A function signature may carry `requires` and `ensures`. The sample writes `requires l.qty > 0` and `ensures { r => r >= l.qty }`. [Verified at the pin: guide language, "Functions, failures, closures"; Verified at the pin: sample functions.blood]
 
-`requires` and `ensures` are checked while the program runs. They are not proofs. [Verified at the pin: .github/SECURITY.md at 37743b7]
+`requires` and `ensures` are checked while the program runs. They are not proofs. [Verified at the pin: .github/SECURITY.md at 427981f]
 
 In the sample, `Line.total` returns `12` for `qty: 2` and `price: 3`. [Verified at the pin: sample functions.blood]
 
@@ -55,7 +55,7 @@ In the sample, `Line.total` returns `12` for `qty: 2` and `price: 3`. [Verified 
 The sample is `samples/09-functions-methods-closures/functions.blood`:
 
 ```blood
-// Syntax source: docs/guide/language.md and skills/blood/examples/tour.blood at commit 37743b7.
+// Syntax source: docs/guide/language.md and skills/blood/examples/tour.blood at commit 427981f.
 namespace functions_demo
 
 pub struct Line {
@@ -112,9 +112,11 @@ $BLOOD run samples/09-functions-methods-closures/functions.blood
 
 This book does not run a sample with a second-class closure that names a failure. Second-class closures cannot name failures. Pass closure literals directly. [Verified at the pin: guide traps, "Not here yet"]
 
-The language card writes a function type as `A -> B`. `skills/blood/examples/idioms.blood` writes `fn(T) -> u64`. [Verified at the pin: docs/guide/language.md at 37743b7; Verified at the pin: skills/blood/examples/idioms.blood at 37743b7]
+The language card writes a function type as `A -> B`. `skills/blood/examples/idioms.blood` writes `T -> u64` and `(u64, u64) -> u64` in `fold_two`. [Verified at the pin: docs/guide/language.md at 427981f; Verified at the pin: skills/blood/examples/idioms.blood at 427981f]
 
 In the scratch package, `$BLOOD check src/arrow.blood` accepts `f: u64 -> u64` and exits 0. `$BLOOD check src/fn.blood` accepts `f: fn(u64) -> u64` and exits 0. [Verified at the pin: run in this batch, $BLOOD check src/arrow.blood; Verified at the pin: run in this batch, $BLOOD check src/fn.blood]
+
+In the scratch package, `$BLOOD check src/cap.blood` rejects `let f: fn(u64) -> u64 = { y => y + k }`, where the closure captures `k`. The refusal is `unsupported closure`. Exit code: 1. [Verified at the pin: run in this batch, $BLOOD check src/cap.blood]
 
 ## Checks
 

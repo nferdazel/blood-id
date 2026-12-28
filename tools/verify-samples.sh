@@ -3,7 +3,7 @@
 #
 # Toolchain install (fixed path, outside the system temp directory):
 #   $BLOOD_HOME (default: ~/.blood)
-# Pinned release: v0.0.21, commit 37743b769c9addf5c6ed0357caede6d6e8979992
+# Pinned release: v0.0.25, commit 427981f4d5a53da52eaa1f70b75170bd23c2de46
 #
 # Usage: tools/verify-samples.sh
 # Exit: 0 all samples pass, 1 a sample failed or no sample exists, 2 toolchain problem.
@@ -13,7 +13,7 @@ set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BLOOD_HOME="${BLOOD_HOME:-$HOME/.blood}"
 BLOOD="$BLOOD_HOME/bin/blood"
-PIN_VERSION="0.0.21"
+PIN_VERSION="0.0.25"
 
 if [ ! -x "$BLOOD" ]; then
   echo "FAIL toolchain missing: $BLOOD (default ~/.blood/bin/blood)"

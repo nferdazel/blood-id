@@ -2,11 +2,11 @@
 chapter: 20
 title: Traps and Current Gaps
 job: Recognize the common refusal codes and runtime traps, and name what Blood does not have at this pin.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/20-traps-current-gaps/gaps.blood"]
 glossary_added: ["trap", "refusal"]
@@ -38,19 +38,19 @@ Blood tidak punya tipe `String` atau `Substring`. Sample memakai `str` dan `view
 
 ## Yang dikatakan kebijakan keamanan
 
-Kebijakan keamanan di pin menyebut operasi memori tidak aman membutuhkan `std.Unsafe`. Hanya `std`, compiler, dan paket lokal yang mendeklarasikan `ffi` yang boleh memakainya. Paket yang diunduh tidak boleh, bahkan dengan `allow_ffi`. [Verified at the pin: .github/SECURITY.md at 37743b7]
+Kebijakan keamanan di pin menyebut operasi memori tidak aman membutuhkan `std.Unsafe`. Hanya `std`, compiler, dan paket lokal yang mendeklarasikan `ffi` yang boleh memakainya. Paket yang diunduh tidak boleh, bahkan dengan `allow_ffi`. [Verified at the pin: .github/SECURITY.md at 427981f]
 
-Kebijakan menyebut pemeriksa kepemilikan masih early pre-alpha dan masih menerima sebagian program tidak aman. Kebijakan juga menyebut keamanan bergantung pada compiler, runtime, `std`, LLVM, dan kode native yang Anda tautkan. [Verified at the pin: .github/SECURITY.md at 37743b7]
+Kebijakan menyebut pemeriksa kepemilikan masih early pre-alpha dan masih menerima sebagian program tidak aman. Kebijakan juga menyebut keamanan bergantung pada compiler, runtime, `std`, LLVM, dan kode native yang Anda tautkan. [Verified at the pin: .github/SECURITY.md at 427981f]
 
-Kebijakan menyebut kode native dipercaya. `allow_ffi: true` membuat paket menjalankan kode native dengan hak akses program. Kode native bukan sandbox. [Verified at the pin: .github/SECURITY.md at 37743b7]
+Kebijakan menyebut kode native dipercaya. `allow_ffi: true` membuat paket menjalankan kode native dengan hak akses program. Kode native bukan sandbox. [Verified at the pin: .github/SECURITY.md at 427981f]
 
-Kebijakan memperingatkan folder `.blood/` dari repositori yang tidak Anda percayai. [Verified at the pin: .github/SECURITY.md at 37743b7]
+Kebijakan memperingatkan folder `.blood/` dari repositori yang tidak Anda percayai. [Verified at the pin: .github/SECURITY.md at 427981f]
 
-`requires` dan `ensures` diperiksa saat program berjalan. Keduanya bukan proof. [Verified at the pin: .github/SECURITY.md at 37743b7]
+`requires` dan `ensures` diperiksa saat program berjalan. Keduanya bukan proof. [Verified at the pin: .github/SECURITY.md at 427981f]
 
-`std.Map` punya hash yang bisa diprediksi. Pakai `std.SecureMap` untuk kunci yang tidak dipercaya. [Verified at the pin: .github/SECURITY.md at 37743b7]
+`std.Map` punya hash yang bisa diprediksi. Pakai `std.SecureMap` untuk kunci yang tidak dipercaya. [Verified at the pin: .github/SECURITY.md at 427981f]
 
-Dukungan Windows eksperimental di seluruh `0.x`. Log perintah `~/.blood/calls.jsonl` nonaktif kecuali Anda mengatur `BLOOD_CALLS`. [Verified at the pin: .github/SECURITY.md at 37743b7]
+Dukungan Windows eksperimental di seluruh `0.x`. Log perintah `~/.blood/calls.jsonl` nonaktif kecuali Anda mengatur `BLOOD_CALLS`. [Verified at the pin: .github/SECURITY.md at 427981f]
 
 Bab ini mencatat pernyataan tersebut dan tidak mengklaim bahwa Blood aman.
 
@@ -59,7 +59,7 @@ Bab ini mencatat pernyataan tersebut dan tidak mengklaim bahwa Blood aman.
 Sample ada di `samples/20-traps-current-gaps/gaps.blood`:
 
 ```blood
-// Syntax source: docs/guide/traps.md and skills/blood/examples/top3.blood at commit 37743b7, and blood guide std (served by the pinned binary).
+// Syntax source: docs/guide/traps.md and skills/blood/examples/top3.blood at commit 427981f, and blood guide std (served by the pinned binary).
 namespace gaps_demo
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
@@ -120,12 +120,12 @@ Buku ini tidak menjalankan sample untuk penolakan atau trap runtime di bawah ini
 
 `blood --json check` mencetak `{ ok, diagnostics }`. Di luar pohon `package.blood` atau `workspace.blood`, `check`, `test`, dan `build` keluar dengan kode 2 dan `no_project`. Perintah paket dibahas di bab 18. [Verified at the pin: guide traps, "CLI and refusals"]
 
-`--frozen` membutuhkan head yang diterima. Jalankan `blood check` dulu. [Verified at the pin: guide traps, "CLI and refusals"]
+`--read-only-store` membutuhkan head yang diterima. Jalankan `blood check` dulu. `--frozen` adalah flag terpisah di pin. Teks 0.1.0 memakainya untuk penolakan ini. [Verified at the pin: guide traps, "CLI and refusals"; Verified at the pin: compiler/drive/admit/pipeline.blood at 427981f]
 
 - `untyped_literal`: beri anotasi atau suffix pada literal, seperti `let x: u64 = 5` atau `5u64`. [Verified at the pin: guide traps, "CLI and refusals"]
 - `unbound_name`, `dot_call`: periksa ejaan. Pakai `.Some(x)` atau `.None` untuk nilai. [Verified at the pin: guide traps, "CLI and refusals"]
-- `syntax_error`: Blood tidak punya komentar `/* */`. Pakai `//` atau `///`. `region` dan `recur` adalah keyword, jadi tulis `r#region`. Beri tanda kurung pada closure dengan kurung kurawal di ekor header `if`, `while`, `for`, atau `match`. [Verified at the pin: guide traps, "CLI and refusals"]
-- `loop_arity_mismatch`, `infinite_loop_without_type`: `continue(..)` meneruskan semua state. Sebuah `loop` membutuhkan `break` atau `return`. [Verified at the pin: guide traps, "CLI and refusals"]
+- `syntax_error`: Blood tidak punya komentar `/* */`. Pakai `//` atau `///`. `region` dan `recur` adalah keyword, jadi tulis `r#region`. Beri tanda kurung pada nilai atau closure `{ .. }` di header `if`, `while`, `for`, atau `match`. [Verified at the pin: guide traps, "CLI and refusals"]
+- `loop_arity_mismatch`, `infinite_loop_without_type`: `continue(..)` meneruskan semua state. Sebuah `loop` membutuhkan `break` atau `return`, atau pakai `while true { .. }`. [Verified at the pin: guide traps, "CLI and refusals"]
 - `moved_read_param`, `region_escape_return`: parameter baca membutuhkan `move` atau clone. View tidak boleh hidup melewati blok `provide { std.mem.Arena }`-nya. [Verified at the pin: guide traps, "CLI and refusals"]
 - `totality_violation`: untuk `requires a < b` pada `K: Ord`, `blood check` memeriksa signature trait. Saat spesialisasi, `build`, `run`, dan `test` harus membuktikan method konkret berhenti tanpa efek. [Verified at the pin: guide traps, "CLI and refusals"]
 - `service_wiring`: deklarasikan `fn f() needs { std.os.Libc }`. Pakai `provide` di root, atau di helper yang punya service tersebut. [Verified at the pin: guide traps, "CLI and refusals"]
@@ -159,15 +159,15 @@ Blood tidak punya jaminan tail call. Pakai `loop` dengan `continue(...)`. Kunci 
 - `Map.keys`, `values`, dan `entries`: utamakan `keys_view()`, `values_view()`, `for_each`, atau `into_entries()`. [Verified at the pin: guide traps, "Clone and ownership traps"]
 - `std.buf.get<T>` meminjam dan trap. `Vec.get`, `std.json.Value.get`, dan `at` menyalin. Pakai `get_view` atau `at_view`. `to_str()` sudah dimiliki, jadi buang `.clone()`. [Verified at the pin: guide traps, "Clone and ownership traps"]
 - Hindari alokasi slice. Tulis `let tail: view str = s[a..b]`. [Verified at the pin: guide traps, "Clone and ownership traps"]
-- `for x in vec` meminjam. `for x in move xs` memiliki. Untuk menguras `Vec` berurutan FIFO, pakai `v.reverse()` dan `v.pop()`. Setelah `v[last]`, pakai `v.truncate(last)`. Tanpa `move v[i]`: pakai `std.Vec.replace(mut v, i, move x)` atau `std.Vec.take(mut v, i)`. [Verified at the pin: guide traps, "Clone and ownership traps"]
+- `for x in vec` meminjam. `for x in move v` memiliki dan menguras berurutan FIFO. Untuk antrean, pakai `std.VecDeque`. Setelah `v[last]`, pakai `v.truncate(last)`. Tanpa `move v[i]`: pakai `std.Vec.replace(mut v, i, move x)` atau `std.Vec.take(mut v, i)`. [Verified at the pin: guide traps, "Clone and ownership traps"]
 
 ### Belum ada saat ini
 
 - Tanpa import: hanya item `@prelude` yang bisa ditulis langsung. Pakai path penuh untuk `std`, `bind`, `cli`, `abi`, dan `ws`. [Verified at the pin: guide traps, "Not here yet"]
-- Tanpa shared implisit: `Box<T>` memiliki satu nilai. Tanpa overload aritmetika atau `as`: `==` dan `!=` memakai `std.Eq`, dan perbandingan memakai `std.Ord`. Tulis `x.to_u8()`, `to_i64()`, atau `to_u64()`. [Verified at the pin: guide traps, "Not here yet"]
+- Tanpa shared implisit: `Box<T>` memiliki satu nilai. Tanpa overload aritmetika atau `as`. Tulis `x.to_u8()` atau `x.to_u64()`. [Verified at the pin: guide traps, "Not here yet"]
 - Tanpa `Map.iter()` atau `Vec.iter()`: pakai `for_each`, `Vec.map`, `Vec.filter`, atau `Vec.fold`. [Verified at the pin: guide traps, "Not here yet"]
 - Closure second-class tidak bisa menyebut kegagalan. Lewatkan literal closure langsung. Callback inline `Shared.with_mutex` boleh memakai `fail` atau `?` lewat `fails E`. [Verified at the pin: guide traps, "Not here yet"]
-- Tanpa `String` atau `Substring`: pakai `str` atau `std.bytes.Bytes`. Encoding biner memakai `@derive(bind.Pack)`. [Verified at the pin: guide traps, "Not here yet"]
+- Tanpa `String` atau `Substring`: pakai `str` atau `std.bytes.Bytes`. [Verified at the pin: guide traps, "Not here yet"]
 
 ## Cek
 

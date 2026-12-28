@@ -1,7 +1,7 @@
 # Contributing
 
-This repository is the source of *Blood: A Pinned Guide*. The book is pinned to Blood `v0.0.21`
-at commit `37743b769c9addf5c6ed0357caede6d6e8979992`.
+This repository is the source of *Blood: A Pinned Guide*. The book is pinned to Blood `v0.0.25`
+at commit `427981f4d5a53da52eaa1f70b75170bd23c2de46`.
 
 ## Before you send a change
 
@@ -27,7 +27,7 @@ Do not add a secret, a token, or a private URL. Report a leaked credential as de
 ## Provenance
 
 A claim about compiler behavior is either verified at the pin or stated by the project. A verified
-claim cites the run at `v0.0.21`, or a file and line at commit `37743b7`. A stated claim cites the
+claim cites the run at `v0.0.25`, or a file and line at commit `427981f`. A stated claim cites the
 README or the website, and says that it was not tested. Never present a stated claim as verified.
 
 ## License

@@ -2,11 +2,11 @@
 chapter: 18
 title: Packages and the Project Commands
 job: Create a package with `blood new`, read `package.blood`, and run `blood check`, `blood build`, and `blood run` on it.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/18-packages-project-commands/hello_pkg"]
 glossary_added: []
@@ -32,7 +32,7 @@ Only `name` is required. A name holds up to 128 ASCII letters, digits, `_`, `-`,
 
 The sample `package.blood` sets `name: "hello_pkg"` and `entry: "hello_pkg.main"`. [Verified at the pin: sample samples/18-packages-project-commands/hello_pkg]
 
-The `entry` field in `package.blood` names the item that `blood run` starts, for example `app.main`. [Verified at the pin: guide packages, "Manifest (`package.blood`)"]
+The `entry` field in `package.blood` names the item that `blood run` starts by default, for example `app.main`. [Verified at the pin: guide packages, "Manifest (`package.blood`)"]
 
 In the sample run, `entry: "hello_pkg.main"` starts `pub fn main()`. [Verified at the pin: sample samples/18-packages-project-commands/hello_pkg]
 
@@ -60,7 +60,7 @@ Package {
 
 ```blood
 // src/hello_pkg.blood
-// Syntax source: docs/guide/packages.md, docs/guide/testing.md, and skills/blood/examples/hello.blood at commit 37743b7.
+// Syntax source: docs/guide/packages.md, docs/guide/testing.md, and skills/blood/examples/hello.blood at commit 427981f.
 namespace hello_pkg
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
@@ -94,7 +94,7 @@ A project runs `blood check`, then `blood test`, then `blood build app.main -o .
 
 `blood --json check` prints `{ ok, diagnostics }`. Outside a `package.blood` or `workspace.blood` tree, `check`, `test`, and `build` exit 2 with `no_project`. [Verified at the pin: guide traps, "CLI and refusals"]
 
-`--frozen` needs an accepted head. Run `blood check` first. [Verified at the pin: guide traps, "CLI and refusals"]
+`--read-only-store` needs an accepted head. Run `blood check` first. The refusal text is `--read-only-store needs an accepted head`. `--frozen` is a separate flag at the pin. The 0.1.0 text used it for this refusal. [Verified at the pin: guide traps, "CLI and refusals"; Verified at the pin: compiler/drive/admit/pipeline.blood at 427981f]
 
 A dependency source is `.Blood`, `.Path { path: "../shared" }`, or `.Git`. Without a source, a workspace member is found by name. [Verified at the pin: guide packages, "Manifest (`package.blood`)"]
 
@@ -104,7 +104,7 @@ A dependency source is `.Blood`, `.Path { path: "../shared" }`, or `.Git`. Witho
 
 `toolchain: "X.Y.Z"` pins the compiler. It goes in `workspace.blood`, or in `package.blood` when there is no workspace. [Verified at the pin: guide packages, "Compiler version"]
 
-`blood` looks in the current folder and the folders above for a toolchain pin. It switches to that version before it loads the project, and downloads the version if it is missing. [Verified at the pin: guide packages, "Compiler version"]
+`blood` looks in the current folder and the folders above for a toolchain pin. It switches to that version before it loads the project, and asks before it downloads a missing version. [Verified at the pin: guide packages, "Compiler version"]
 
 Test files use a sibling name such as `foo_tests.blood`, `*_spec.blood`, or `tests.blood`. Inline `test` blocks also work. Without `batches`, test files go in their own batch that builds skip. [Verified at the pin: guide packages, "Workspace and tests"]
 

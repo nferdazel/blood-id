@@ -1,4 +1,4 @@
-// Syntax source: docs/guide/ownership.md, docs/guide/effects.md, and skills/blood/examples/defer.blood at commit 37743b7.
+// Syntax source: docs/guide/ownership.md, docs/guide/effects.md, and skills/blood/examples/defer.blood at commit 427981f.
 namespace linear_defer_demo
 
 /// `defer` actions run in reverse order on a normal exit.

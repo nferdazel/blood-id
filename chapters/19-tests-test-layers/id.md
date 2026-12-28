@@ -2,11 +2,11 @@
 chapter: 19
 title: Tests and Test Layers
 job: Write `test` blocks with `assert`, replace host services with test layers such as `std.sys.MemFs`, and run them with `blood test`.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/19-tests-test-layers/memfs_pkg"]
 glossary_added: []
@@ -46,7 +46,7 @@ Package {
 
 ```blood
 // src/memfs_pkg.blood
-// Syntax source: docs/guide/testing.md and skills/blood/examples/memfs.blood at commit 37743b7, and blood guide std (served by the pinned binary).
+// Syntax source: docs/guide/testing.md and skills/blood/examples/memfs.blood at commit 427981f, and blood guide std (served by the pinned binary).
 namespace memfs_pkg
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
@@ -79,15 +79,15 @@ Dari akar paket, `$BLOOD check`, `$BLOOD test`, dan `$BLOOD run` masing-masing k
 
 ## Tidak dijalankan oleh buku ini
 
-`test "name" { ... }` di `*_tests.blood` adalah blok test di batch `tests`. Blok itu mengizinkan `provide { ... }` dan `?`. [Verified at the pin: guide testing, "Tests and assertions"]
+Blok test di `*_tests.blood` mengizinkan `provide { ... }` dan `?`. [Verified at the pin: guide testing, "Tests and assertions"]
 
-`assert <bool>` memakai `RecordAsserts` di test. Sebuah helper yang memakainya membutuhkan `needs { std.test.Asserts }`. Di tempat lain `assert` trap. Perbandingan `a == b` bisa menampilkan kedua nilai. [Verified at the pin: guide testing, "Tests and assertions"]
+`assert` memakai pemeriksaan bawaan di test, atau dengan `std.test.Asserts` lewat `needs` atau `provide` leksikal. Di tempat lain `assert` trap. Perbandingan `a == b` bisa menampilkan kedua nilai. [Verified at the pin: guide testing, "Tests and assertions"]
 
-Helper-nya adalah `std.test.assert_eq(label, got, want)` dan `fail_msg(label)`. `dbg(expr)` mengembalikan nilai lalu mencetak ke stderr. Di Wasm fungsi ini tidak melakukan apa pun, dan di `--release` ia dibuang dengan `dbg_in_release`. [Verified at the pin: guide testing, "Tests and assertions"]
+Helper-nya adalah `std.test.assert_eq(label, got, want)` dan `fail_msg(label)`. `dbg(expr)` mengembalikan nilai. Fungsi ini mencetak ke stderr, kecuali di Wasm atau di `--release`. [Verified at the pin: guide testing, "Tests and assertions"]
 
 `std.r#test.MemFs.new()` yang dimiliki punya `write`, `read_text`, `list`, dan `remove_tree`. [Verified at the pin: guide testing, "Test layers"]
 
-`std.r#test.TempDir` adalah lapisan disk linear. Method `new()`, `with_prefix(p)`, dan `new_in(base, p)` membutuhkan `Fs`, dan dua yang pertama juga membutuhkan `Env`. Ketiganya gagal dengan `IoError`. Lapisan ini juga punya `t.path()`, `t.join(rel)`, `close(move t)`, dan `keep(move t) -> str`. [Verified at the pin: guide testing, "Test layers"]
+`std.r#test.TempDir` adalah lapisan linear. Method `new()`, `with_prefix(p)`, dan `new_in(base, p)` membutuhkan `Fs`, dan dua yang pertama juga membutuhkan `Env`. Ketiganya gagal dengan `IoError`. Lapisan ini juga punya `t.path()`, `t.join(rel)`, `close(move t)`, dan `keep(move t) -> str`. [Verified at the pin: guide testing, "Test layers"; Verified at the pin: std/test/temp_dir.blood at 427981f]
 
 Setiap `provide` mendapat state baru untuk `std.sys.Clock.Test`, `Env.Test`, dan `Stdio.Capture`. Kontrolnya adalah `Clock.TestControl`, `Env.TestControl`, dan `Stdio.CaptureControl`. [Verified at the pin: guide testing, "Test layers"]
 
@@ -103,7 +103,7 @@ Dengan `batches`, deklarasikan `Batch { name: "tests", marks: [.Test, .Leaf], in
 
 `--replay TOKEN` memutar ulang token `bt1_`. [Verified at the pin: guide testing, "`blood test` flags"]
 
-`--dev` adalah default dengan `-O0`. `--release` memakai `-O3`. [Verified at the pin: guide testing, "`blood test` flags"]
+`--dev` adalah default dengan `-O0`. `--release` memakai `-O3`. `--guard`, `--asan`, `--tsan`, dan `--ubsan` menyertainya. [Verified at the pin: guide testing, "`blood test` flags"]
 
 `--show-output`, `--slowest N`, `--last`, `--failed`, dan `--update` mengatur output dan laporan eksekusi. `--update` dapat mengubah berkas sumber. [Verified at the pin: guide testing, "`blood test` flags"]
 

@@ -2,11 +2,11 @@
 chapter: 02
 title: The Pinned Toolchain
 job: Install the pinned Blood toolchain, and show how ./task verify proves the samples.
-blood_version: 0.0.21
-blood_commit: 37743b769c9addf5c6ed0357caede6d6e8979992
+blood_version: 0.0.25
+blood_commit: 427981f4d5a53da52eaa1f70b75170bd23c2de46
 toolchain: $BLOOD_HOME
 status: frozen
-tech_review: "kori/deepseek/deepseek-v4-1-flash, 2026-12-24"
+tech_review: "claude subagent sonnet (T-033 writer and reviewer), 2026-12-28"
 editorial_pass:
 samples: ["samples/02-pinned-toolchain/hello.blood"]
 glossary_added: []
@@ -20,20 +20,20 @@ This chapter installs the pinned Blood toolchain and runs one sample. It also sh
 
 ## Install the pinned toolchain
 
-Run these commands. The installer comes from commit `37743b7`, not from the `HEAD` branch, which can change. [Verified at the pin: tools/install/install.sh at 37743b7]
+Run these commands. The installer comes from commit `427981f`, not from the `HEAD` branch, which can change. [Verified at the pin: tools/install/install.sh at 427981f]
 
 ```sh
-curl -fsSL -o /tmp/blood-install.sh https://raw.githubusercontent.com/anomalyco/blood/37743b769c9addf5c6ed0357caede6d6e8979992/tools/install/install.sh
-sh /tmp/blood-install.sh --version 0.0.21
+curl -fsSL -o /tmp/blood-install.sh https://raw.githubusercontent.com/anomalyco/blood/427981f4d5a53da52eaa1f70b75170bd23c2de46/tools/install/install.sh
+sh /tmp/blood-install.sh --version 0.0.25
 ~/.blood/bin/blood --version
 ```
 
-The installer writes the toolchain under `~/.blood`. It does not edit your shell profile. It prints a `PATH` line. Add that line yourself if you want to type `blood` without the full path. [Verified at the pin: tools/install/install.sh at 37743b7]
+The installer writes the toolchain under `~/.blood`. It does not edit your shell profile. It prints a `PATH` line. Add that line yourself if you want to type `blood` without the full path. [Verified at the pin: tools/install/install.sh at 427981f]
 
-The last command prints the version line. The first part is `blood 0.0.21`. The hash in parentheses is an open question, explained in chapter 1. [Verified at the pin: run in this batch, $BLOOD --version]
+The last command prints the version line. The first part is `blood 0.0.25`. The text in parentheses is the store vintage. Chapter 1 covers the missing build hash. [Verified at the pin: run in this batch, $BLOOD --version]
 
 ```text
-blood 0.0.21 (#6a1e4800, store vintage #84dcf744)
+blood 0.0.25 (store vintage #e480e909)
 ```
 
 ## Set the toolchain path
@@ -61,15 +61,15 @@ The package command is `blood new`. The help output has no `create` command. [Ve
 The sample is `samples/02-pinned-toolchain/hello.blood`:
 
 ```blood
-// Syntax source: skills/blood/examples/hello.blood at commit 37743b7.
+// Syntax source: skills/blood/examples/hello.blood at commit 427981f.
 namespace hello
 
 pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
-    std.sys.Stdio.write_out("hello from Blood 0.0.21\n")?
+    std.sys.Stdio.write_out("hello from Blood 0.0.25\n")?
 }
 ```
 
-The upstream example at commit `37743b7` also defines a `greet` function and a `test` block. This sample leaves both out. It keeps the syntax of `main` and prints one fixed line. [Verified at the pin: skills/blood/examples/hello.blood at 37743b7]
+The upstream example at commit `427981f` also defines a `greet` function and a `test` block. This sample leaves both out. It keeps the syntax of `main` and prints one fixed line. [Verified at the pin: skills/blood/examples/hello.blood at 427981f]
 
 Run it:
 
@@ -80,14 +80,14 @@ Run it:
 The output is:
 
 ```text
-hello from Blood 0.0.21
+hello from Blood 0.0.25
 ```
 
 ## How `./task verify` checks the samples
 
 The script `tools/verify-samples.sh` does the checks in four steps:
 
-1. It runs `$BLOOD_HOME/bin/blood --version`. If the binary is missing, or the version does not contain `0.0.21`, it exits with code 2.
+1. It runs `$BLOOD_HOME/bin/blood --version`. If the binary is missing, or the version does not contain `0.0.25`, it exits with code 2.
 2. It finds every file under `samples/*/`. If no sample file exists, it exits with code 1, so an empty run never passes.
 3. It runs each file with `blood run`. It prints `PASS <path> exit=0` or `FAIL <path> exit=<n>`.
 4. It prints `SUMMARY <passed>/<total> passed, <failed> failed`.
@@ -113,9 +113,9 @@ SUMMARY 23/23 passed, 0 failed
 
 ## Checks
 
-1. Run `~/.blood/bin/blood --version`. The output starts with `blood 0.0.21`. A different version is not the pin.
+1. Run `~/.blood/bin/blood --version`. The output starts with `blood 0.0.25`. A different version is not the pin.
 2. From the root of this repository, run `./task verify`. Expected: `PASS` for `samples/02-pinned-toolchain/hello.blood` and a final `SUMMARY` line that ends in `0 failed`. Exit code 0.
-3. Run `~/.blood/bin/blood run samples/02-pinned-toolchain/hello.blood`. Expected output: `hello from Blood 0.0.21`, and exit code 0.
+3. Run `~/.blood/bin/blood run samples/02-pinned-toolchain/hello.blood`. Expected output: `hello from Blood 0.0.25`, and exit code 0.
 
 ## Chapter checklist
 

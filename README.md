@@ -3,8 +3,8 @@
 `blood-id` is the source of *Blood: A Pinned Guide* (*Learning the language against one fixed
 release*). The book teaches the Blood language against one fixed toolchain release:
 
-- Version: `v0.0.21`
-- Commit: `37743b769c9addf5c6ed0357caede6d6e8979992`
+- Version: `v0.0.25`
+- Commit: `427981f4d5a53da52eaa1f70b75170bd23c2de46`
 
 The book ships two editions, Indonesian and English. Each chapter has an `en.md` file and an
 `id.md` file with the same frontmatter and the same sample list. A chapter change touches both

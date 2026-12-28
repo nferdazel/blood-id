@@ -119,9 +119,9 @@
   [One fixed commit, one toolchain.]
 }
 #let doc-keywords = if doc-lang == "id" {
-  ("Blood", "Blood v0.0.21", "pemrograman", "buku", "bahasa Indonesia")
+  ("Blood", "Blood v0.0.25", "pemrograman", "buku", "bahasa Indonesia")
 } else {
-  ("Blood", "Blood v0.0.21", "programming", "book", "English")
+  ("Blood", "Blood v0.0.25", "programming", "book", "English")
 }
 
 // --- Cover -----------------------------------------------------------------
@@ -131,7 +131,7 @@
 // taller in the accent colour, and the hash is set beneath it. Type and
 // hairlines only: no image, no second typeface, no field of colour. The
 // direction is recorded in DESIGN.md.
-#let pin-hash = "37743b769c9addf5c6ed0357caede6d6e8979992"
+#let pin-hash = "427981f4d5a53da52eaa1f70b75170bd23c2de46"
 #let pin-short = pin-hash.slice(0, 7)
 // 40 ticks across the 134 mm measure, each in the middle of its own slot, so
 // the strip is evenly spaced without measuring text.
