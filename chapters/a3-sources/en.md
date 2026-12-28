@@ -83,7 +83,7 @@ The `std` and `overview` guide files are not present at the pin. The pinned bina
 
 The upstream tag `v0.0.25` resolves to commit `427981f4d5a53da52eaa1f70b75170bd23c2de46`. [Verified at the pin: run in this batch, git rev-parse v0.0.25^{commit} in a clone of the upstream repository]
 
-This run read no GitHub release record for `v0.0.25`. [Open: the `target_commitish` of the release `v0.0.25` was not read, because this run had no network access]
+The GitHub release record for `v0.0.25` names the same commit, and it was published at `2026-12-27T06:47:00Z`. [Verified at the pin: the `gh api` command below returned `target_commitish` `427981f4d5a53da52eaa1f70b75170bd23c2de46`, read on 2026-12-28]
 
 Run:
 
@@ -91,7 +91,7 @@ Run:
 gh api repos/anomalyco/blood/releases/tags/v0.0.25 --jq '{target_commitish, published_at, tag_name}'
 ```
 
-The edition 0.1.0 text used the record of `v0.0.21`. That record named commit `37743b769c9addf5c6ed0357caede6d6e8979992` as its `target_commitish`, and it was published at `2026-12-23T22:05:32Z`. [Open: not run again at `v0.0.25`]
+The edition 0.1.0 text used the record of `v0.0.21`. That record named commit `37743b769c9addf5c6ed0357caede6d6e8979992` as its `target_commitish`, and it was published at `2026-12-23T22:05:32Z`. [Verified at the pin: `gh api` on the `v0.0.21` release returned the same `target_commitish` and `published_at`, read on 2026-12-28]
 
 ## Licences
 

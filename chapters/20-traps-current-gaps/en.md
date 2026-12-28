@@ -142,6 +142,8 @@ Integer conversions never trap. A value that does not fit wraps: with `let n: i6
 
 `bounds_check`: use `v.get(i)?`. [Verified at the pin: guide traps, "Runtime traps"]
 
+`utf8_boundary`: a `str` slice `s[a..b]` that cuts a character in two traps. The runtime hint names `s.is_char_boundary` and `s.floor_char_boundary`. For text from outside, collect bytes in a `std.bytes.Bytes`, then use `bytes.to_str()?`. [Verified at the pin: guide traps, "Runtime traps"; run with v0.0.25 on `"héllo"`, `s[0..2]` exits 101 with `blood trap: utf8_boundary`]
+
 Contracts report `requires_violation` or `ensures_violation`. An assertion reports `assertion_failed`. [Verified at the pin: guide traps, "Runtime traps"]
 
 Ownership traps include `empty_read`, `use_after_free`, `double_free`, and `change_under_view`. [Verified at the pin: guide traps, "Runtime traps"]
@@ -168,6 +170,7 @@ Blood has no guaranteed tail calls. Use `loop` with `continue(...)`. Hostile key
 - No `Map.iter()` or `Vec.iter()`: use `for_each`, `Vec.map`, `Vec.filter`, or `Vec.fold`. [Verified at the pin: guide traps, "Not here yet"]
 - Second-class closures cannot name failures. Pass closure literals directly. Inline `Shared.with_mutex` callbacks may `fail` or use `?` via `fails E`. [Verified at the pin: guide traps, "Not here yet"]
 - No `String` or `Substring`: use `str` or `std.bytes.Bytes`. [Verified at the pin: guide traps, "Not here yet"]
+- No `dyn`, associated types, or generic trait methods: use an `enum`, `<T: Trait>`, or a `service` with a `layer` per case. [Verified at the pin: guide traps, "Not here yet"]
 
 ## Checks
 
