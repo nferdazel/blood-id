@@ -50,8 +50,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # UNTESTED: this job has not run in CI. It installs Blood v0.0.25 from the
-  # pinned commit 427981f, verifies the samples, and renders the book.
+  # This job installs Blood v0.0.25 from the pinned commit 427981f, verifies
+  # the samples, and renders the book. The job name is a required check name,
+  # so it stays as it is.
   verify:
     name: "Verify: samples and build (untested)"
     needs: [preflight]
@@ -69,7 +70,7 @@ jobs:
           path: ~/.blood
           key: blood-0.0.25-${{ runner.os }}-${{ runner.arch }}
 
-      - name: "Install pinned Blood 0.0.25 (untested)"
+      - name: "Install pinned Blood 0.0.25"
         env:
           BLOOD_PIN: 427981f4d5a53da52eaa1f70b75170bd23c2de46
           BLOOD_TOOLCHAIN_VERSION: 0.0.25
